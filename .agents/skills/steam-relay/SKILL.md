@@ -1,26 +1,36 @@
 ---
 name: steam-relay
-description: 协调四人 Steam 数据挖掘项目的任务领取、接续、暂停交接、提交与同伴验收。用于本项目的 GitHub 接力协作，不固定成员职责。
+description: 仅在 zuoqing098/data_mining_group_project 仓库内使用。指导 Steam 数据挖掘小组首次接手、领取、上传审核、交接及同伴验收。
 ---
 
 # Steam 项目接力协作
 
-让任何有空的成员从明确的任务接手，不依赖上一人的私聊和 agent 记忆。采用 GitHub 仓库，四人各自独立工作区。代码在 `main` 与任务分支；权威任务状态在独立 `relay-state` 分支的 `state.json`，不将此分支合入代码分支。
+四人各自在独立工作区接力。项目成果在 `main` 与任务分支，任务状态和交接记录在独立的 `relay-state` 分支。保留两类分支各自的用途。
 
-本项目的共享仓库由 GitHub 账号 `zuoqing098` 管理。克隆、同步或推送前，核对 `origin` 指向这个仓库。 [zuoqing098/data_mining_group_project](https://github.com/zuoqing098/data_mining_group_project)
+## 适用项目
 
-## 开工入口
+唯一共享仓库由 `zuoqing098` 管理。 [zuoqing098/data_mining_group_project](https://github.com/zuoqing098/data_mining_group_project)
 
-首次 clone、重新打开项目或同步仓库后，先读取 `AGENTS.md`、`HANDOFF.md`、项目 README、共同决定和最新远端任务状态。**在修改任何项目文件前，向当前成员发出接手简报**：逐项说明上次工作是否完整、审核结论、未完成/失败/未验证项，以及下一步。发现不完整工作必须先明确提醒，不能静默接着做。具体格式见 [上传审核与接手提醒](references/upload-and-arrival.md)。
+Skill 随仓库放在根目录下的 `.agents/skills/steam-relay/`，随 clone 和 pull 获取。安装和运行都限定在该仓库工作区。禁止复制到用户级、系统级或其他仓库的 skill 目录。首次加载用 `git rev-parse --show-toplevel` 确认仓库根目录、用 `git remote get-url origin` 核对地址（HTTPS 或 SSH 均可）。当前工作区与目标仓库不匹配时，提醒成员打开正确项目，停止执行本 skill 的流程。推送前也核对 `git remote get-url --push origin`。
 
-使用此 skill 附带的 `scripts/relay.py`；它只依赖 Python 3.10+ 和标准 Git，不替你编辑、提交、合并代码，也不调用 GitHub API。
+项目整体框架由仓库所有者后续上传。在框架缺席的阶段，以仓库中的协作文件为准。仅报告已经确认的状态，等待所有者上传框架和确认成员名单再开展相应工作。框架上传后先读取最新说明，按真实目录和项目要求接续。
+
+## 第一次加载就按这个顺序工作
+
+1. 核对当前仓库，读取根目录的 `AGENTS.md`、`README.md`、`HANDOFF.md` 及已存在的项目说明。运行 `python .agents/skills/steam-relay/scripts/relay.py status`，再用 `status --task <任务ID>` 查看相关待接手任务。成员名单待定或 `relay-state` 尚未初始化时，先报告这一状态，由仓库所有者确认后初始化。
+2. 首次 clone、重新打开或同步后，修改前先向成员说明上次工作的状态、遗漏的原始要求或片面理解、审核证据缺口、准确检查点和下一步。远端无法读取时标为“尚未确认”。
+3. 用已确认的成员 ID 按依赖领取。优先处理有资格审查的成果，其次接续可继续任务，再领取新任务。从返回的准确提交创建任务分支，按已确认范围执行。
+4. 上传前审核“原始要求—交付—证据”及全部待上传变更。工作有缺口时登记准确提交和接手提醒，发布为 `paused` 或 `blocked`。工作完整时发 PR 请求另一成员验收。
+5. 独立审查确认要求都被回应后，普通合并到 `main`，执行合并后检查，再登记 `done`。下一位成员从已发布状态接续。
+
+协调脚本随 skill 提供，运行需要 Python 3.10+ 和 Git。按当前阶段读取对应参考文档。
 
 - 首次配置、领取竞争、异常接管或状态冲突：读取 [协议](references/protocol.md)。
 - 需要实际命令：读取 [命令与记录格式](references/commands.md)。
 - 选题、数据、评估、实验、报告或版本变化：读取 [Steam 研究规范](references/steam-research.md)。
 - 每次上传、暂停、提交验收，以及首次 clone 后接手：读取 [上传审核与接手提醒](references/upload-and-arrival.md)。
 
-开工时让用户给出本次可用时间即可，不重复询问已经明确的成员身份和目标。优先选择自己有资格审查的待验收任务，再看可接续任务，最后选依赖齐全的新任务。任务太大时拆出能独立验收的小任务；时间不足时可以保存并交接。
+复用已知的成员身份、可用时间和目标。任务太大时拆成能独立验收的工作，时间不足时保存并交接。
 
 ## 核心工作约定
 
@@ -44,4 +54,4 @@ description: 协调四人 Steam 数据挖掘项目的任务领取、接续、暂
 - 只引用真正 completed 且通过校验的实验。脚本能检查记录结构、声明范围、版本、提交祖先和状态竞争，不能证明证据内容真实或科学结论正确。
 - 新建/发送 GitHub Issue、PR、评论等外部内容前，确认已有项目授权；本 skill 本身不扩张授权。用户授权在该仓库完成任务时，按授权执行规范内的提交与交接。
 
-结束时报告：本次任务与状态、代码/状态提交、实际运行结果、交接入口、下一步。没有提供真实仓库或数据时，交付方案、模板或本地验证结果，不宣称已部署或完成正式实验。
+结束时报告本次任务与状态、代码和状态提交、实际验证结果、交接入口及下一步。

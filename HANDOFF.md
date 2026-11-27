@@ -4,7 +4,7 @@
 
 ## Agent 在首次 clone / 重新打开 / 同步后的必做动作
 
-1. 读取 `AGENTS.md` 和 `skills/steam-relay/SKILL.md`。
+1. 读取 `AGENTS.md` 和 `.agents/skills/steam-relay/SKILL.md`。
 2. 查询远端任务池，再查询每个非完成任务及当前需要依赖的任务详情；不能只看 main 或最后一条提交消息。
 3. 读取原始要求与后续更正，以及交接记录中的任务理解、需求覆盖表、遗漏/理解假设、审核结论、检查点和下一步。不能只看上人自拟清单；重点判断是否只完成局部而遗漏真实目标。
 4. **在第一次修改前，用当前会话直接提醒成员。** 用下面的格式，按实际记录填写；没有可靠记录写“状态未知”，不能推断已完成。
@@ -26,8 +26,8 @@
 ## 查询方式
 
 ```text
-python skills/steam-relay/scripts/relay.py status
-python skills/steam-relay/scripts/relay.py status --task T01
+python .agents/skills/steam-relay/scripts/relay.py status
+python .agents/skills/steam-relay/scripts/relay.py status --task T01
 ```
 
 把 `T01` 替换为实际任务。汇总状态不会显示完整交接，必须继续读取需要接手任务的详情。已有脚本保留交接中的扩展审核字段，但不自动验证其真实性。

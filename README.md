@@ -1,38 +1,42 @@
 # Steam 四人接力协作包
 
-四人不固定职责，谁有空谁领取、接续或验收任务。项目采用 GitHub；每人使用自己的工作区与 agent。包内提供可加载的项目 skill、标准 Git 协调脚本、任务与交接模板，以及完整方案。
+四名成员各自使用工作区，按空闲时间领取、接续或验收任务。当前仓库提供项目级 skill、协调脚本和交接模板。项目整体框架由仓库所有者后续上传。
 
 **Clone 或同步后先读 [HANDOFF.md](HANDOFF.md)。修改前先提醒成员哪些原始要求尚未覆盖、是否有片面理解，以及从哪里接续。上传前核对原始目标、后续更正与课程要求，按“要求—交付—证据”检查完成程度，再审阅实际提交的变更。**
 
 共享仓库由 GitHub 账号 `zuoqing098` 管理。组员使用自己的 GitHub 账号访问。Steam 数据盘点和选题由小组从任务池领取。 [项目仓库](https://github.com/zuoqing098/data_mining_group_project)
 
-- [项目 skill](skills/steam-relay/SKILL.md)
-- [实际命令与记录格式](skills/steam-relay/references/commands.md)
-- [研究任务图与质量要求](skills/steam-relay/references/steam-research.md)
-- [并发、交接与验收协议](skills/steam-relay/references/protocol.md)
-- [上传审核与接手提醒](skills/steam-relay/references/upload-and-arrival.md)
+- [项目 skill](.agents/skills/steam-relay/SKILL.md)
+- [实际命令与记录格式](.agents/skills/steam-relay/references/commands.md)
+- [研究任务图与质量要求](.agents/skills/steam-relay/references/steam-research.md)
+- [并发、交接与验收协议](.agents/skills/steam-relay/references/protocol.md)
+- [上传审核与接手提醒](.agents/skills/steam-relay/references/upload-and-arrival.md)
 
 ## 首次使用
 
-1. 仓库所有者收到其余三人的 GitHub 用户名后邀请他们加入。成员接受邀请后各自克隆，确认能推送自己的分支和拉取更新。
-2. 每人准备 Python 3.10+、Git 和能读写文件、运行命令的 agent。
-3. 名单确定后，选择四个固定成员 ID，再由一人执行一次初始化并添加初始任务。ID 用于标识成员，任务按空闲时间领取。
+1. 克隆共享仓库并在仓库目录打开 agent。Codex 从仓库内的 `.agents/skills/steam-relay/` 发现 skill。成员也可以输入 `$steam-relay`，或让其他 agent 直接读取 [SKILL.md](.agents/skills/steam-relay/SKILL.md)。
+2. Skill 随这个仓库获取和更新。安装范围限定在项目目录。每人准备 Python 3.10+ 和 Git，使用自己的账号。
+3. 仓库所有者收到用户名后邀请组员。成员确认推送权限和四个固定成员 ID 后，由所有者或指定成员初始化一次任务状态。框架上传后，再按实际材料添加研究任务。
 
 ```text
-python skills/steam-relay/scripts/relay.py init --members m1 m2 m3 m4 --member m1
-python skills/steam-relay/scripts/relay.py add --member m1 --spec skills/steam-relay/assets/task-data-audit.json
-python skills/steam-relay/scripts/relay.py add --member m1 --spec skills/steam-relay/assets/task-course-requirements.json
-python skills/steam-relay/scripts/relay.py add --member m1 --spec skills/steam-relay/assets/task-environment.json
-python skills/steam-relay/scripts/relay.py status
+git clone https://github.com/zuoqing098/data_mining_group_project.git
+```
+
+下面是确定名单与任务后使用的命令示例。
+
+```text
+python .agents/skills/steam-relay/scripts/relay.py init --members m1 m2 m3 m4 --member m1
+python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-data-audit.json
+python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-course-requirements.json
+python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-environment.json
+python .agents/skills/steam-relay/scripts/relay.py status
 ```
 
 将上述 `m1 m2 m3 m4` 换成真实成员 ID。`relay-state` 是独立协调分支，不要合并到 `main`。初始化后的任务仍需实际数据、课程材料或环境条件才能开展；缺少条件就记录阻塞，不能凭空补齐。
 
 每人可以直接给自己的 agent：
 
-> 先读取 AGENTS.md、HANDOFF.md 和 skills/steam-relay/SKILL.md。我是成员〔固定ID〕，今天有〔时间〕。先查询远端任务状态并提醒我未完成、未验证和审核缺口，再处理我可以验收的任务、接续暂停任务或领取依赖齐全的新任务。领取成功后再修改；每次上传前审核全部上传内容和工作完整性，结束时规范提交或暂停交接。
-
-不要求相同品牌的 agent。项目 skill 保存在仓库中，四人使用同一版本；显式要求读取即可，不依赖某款工具自动发现。需要工具内的 `$steam-relay` 入口时，再各自按该工具的安装方式安装 `skills/steam-relay/`，后续同步更新。本包没有修改本机全局配置。
+> 先读取 AGENTS.md、HANDOFF.md 和 .agents/skills/steam-relay/SKILL.md。我是成员〔固定ID〕，今天有〔时间〕。先查询远端任务状态并提醒我未完成、未验证和审核缺口，再处理我可以验收的任务、接续暂停任务或领取依赖齐全的新任务。领取成功后再修改；每次上传前审核全部上传内容和工作完整性，结束时规范提交或暂停交接。
 
 ## 日常体验
 
