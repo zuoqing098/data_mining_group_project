@@ -1,0 +1,4 @@
+interface:
+  display_name: "Steam 小组接力"
+  short_description: "围绕共同任务池领取、接续、交接与验收，让四人按空闲时间推进 Steam 数据挖掘项目"
+  default_prompt: "使用 $steam-relay 查看当前任务池，结合我本次可用时间领取或接续一个任务，按项目规范完成、验证并交接。"

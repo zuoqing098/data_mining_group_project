@@ -1,0 +1,11 @@
+{
+  "id": "T01",
+  "title": "核对本组实际 Steam 数据文件并建立数据清单",
+  "deps": [],
+  "scopes": ["docs/data-audit.md", "src/data_audit/"],
+  "deliverables": ["真实文件清单、来源版本、读取入口、字段与行为含义、规模和可关联ID的说明"],
+  "acceptance": ["另一成员可以按说明读取同一份样本", "明确区分样本统计与全量统计", "不假定缺失字段或把Bundle组成当用户购买记录"],
+  "estimate_minutes": 60,
+  "inputs": {},
+  "produces": {"data_catalog": "v1"}
+}
