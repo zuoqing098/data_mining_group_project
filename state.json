@@ -1,0 +1,21 @@
+{
+  "events": [
+    {
+      "at": "2026-12-02T08:19:34+00:00",
+      "id": "78d01871657e4ec9874def5cce23ab3a",
+      "member": "zuoqing098",
+      "operation": "init"
+    }
+  ],
+  "format": 1,
+  "main": "main",
+  "members": [
+    "zuoqing098",
+    "zheruizhang1018",
+    "kryptomere",
+    "qianchen060816-crypto"
+  ],
+  "revision": 1,
+  "tasks": {},
+  "versions": {}
+}
