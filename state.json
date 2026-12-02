@@ -82,6 +82,13 @@
       "member": "zuoqing098",
       "operation": "add",
       "task": "P08b1"
+    },
+    {
+      "at": "2026-12-02T08:36:06+00:00",
+      "id": "0cd609e096424e2ea38172e717d92afe",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08b2"
     }
   ],
   "format": 1,
@@ -92,7 +99,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 12,
+  "revision": 13,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -514,6 +521,45 @@
       "status": "ready",
       "submission": null,
       "title": "在统一划分上运行参考基线"
+    },
+    "P08b2": {
+      "acceptance": [
+        "方法与课程依据吻合，预处理与选择不使用测试结果；数据、划分、评价协议和指标指纹与 P08a 一致。",
+        "输出足以复核模型实施、可比较评价和解释依据。缺少实际运行或输出时登记缺口及下一步，保留失败记录。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "按 P04b 选定的课程模型完成实现、训练及约定的调参和评估，复用 P08a 的划分与共同评分。",
+        "在 reports/formal/course-model/ 记录模型原理、参数与选择依据、输入限制、共同格式的指标及可复查的解释证据和运行清单。"
+      ],
+      "deps": [
+        "P08a"
+      ],
+      "estimate_minutes": 90,
+      "handoff": null,
+      "id": "P08b2",
+      "inputs": {
+        "analysis_data": "v1",
+        "evaluation_protocol": "v1",
+        "evaluation_runner": "v1",
+        "model_split": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "course_model_results": "v1"
+      },
+      "scopes": [
+        "steam_project/formal_model.py",
+        "tests/test_formal_model.py",
+        "reports/formal/course-model/"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "在相同划分上实施课程模型"
     }
   },
   "versions": {}
