@@ -89,6 +89,13 @@
       "member": "zuoqing098",
       "operation": "add",
       "task": "P08b2"
+    },
+    {
+      "at": "2026-12-02T08:36:12+00:00",
+      "id": "75e2359758b0435baabeb83922b0e486",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08c"
     }
   ],
   "format": 1,
@@ -99,7 +106,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 13,
+  "revision": 14,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -560,6 +567,49 @@
       "status": "ready",
       "submission": null,
       "title": "在相同划分上实施课程模型"
+    },
+    "P08c": {
+      "acceptance": [
+        "两类运行均有真实验证，数据、划分、协议与指标可比，不能拼接不同测试集或省略失败方法。",
+        "课程要求的原理、实施、效果、对比和解释逐项有证据；关联和预测表现的解释各自限于可核实的数据与假设。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "在 reports/formal/model-comparison/ 汇总同划分指标与差异、校准、主要局限、模型原理及实施对照。",
+        "结合既定关联方法产出适用的概率差、区间或非线性解释证据，并明确覆盖、拟合限制及可支持的结论。",
+        "保存结论到运行的索引，记录给 P09/P10 的分层、权重、时间和异常检查线索，供 P11 和展示引用。"
+      ],
+      "deps": [
+        "P08b1",
+        "P08b2"
+      ],
+      "estimate_minutes": 80,
+      "handoff": null,
+      "id": "P08c",
+      "inputs": {
+        "analysis_data": "v1",
+        "baseline_results": "v1",
+        "course_model_results": "v1",
+        "evaluation_protocol": "v1",
+        "model_split": "v1",
+        "research_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "model_evaluation": "v1"
+      },
+      "scopes": [
+        "reports/formal/model-comparison/",
+        "steam_project/association.py",
+        "tests/test_association.py"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "比较模型并形成可复核的解释证据"
     }
   },
   "versions": {}
