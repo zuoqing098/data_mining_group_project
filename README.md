@@ -1,6 +1,43 @@
-# Steam 四人接力协作包
+# 游戏时长越长，用户就越满意吗？
 
-四名成员各自使用工作区，按空闲时间领取、接续或验收任务。当前仓库提供项目级 skill、协调脚本和交接模板。项目整体框架由仓库所有者后续上传。
+Steam 玩家参与度与口碑评价的关系研究。以 Steam 公开评论的推荐选择作为口碑指标，研究评价时游玩时长的连续关联、四象限、游戏内差异与口径敏感性。四名成员按空闲时间领取、接续或验收任务。
+
+## 研究入口
+
+- [实际数据审计](docs/DATA_AUDIT.md)覆盖 UCSD 原始文件、时点与匹配损失、Valve 试采和历史替代源。
+- [研究设计](docs/RESEARCH_DESIGN.md)包含问题、非线性与游戏内对照、不确定性、稳健性和扩展。
+- [数据契约](docs/DATA_CONTRACT.md)定义来源、样本、字段、单位、排除与公开范围。
+- [候选任务池](docs/TASK_POOL.md)按依赖与验收组织，可随进展更新。
+- [试采成果](reports/pilot/README.md)提供实际聚合表、图和运行记录。
+- [报告和答辩框架](docs/REPORT_OUTLINE.md)列出从问题到图表证据与交付的对应关系。
+
+## 复现小规模试采
+
+在仓库根目录用 Python 3.11–3.13 创建独立虚拟环境。测试过的版本为 Python 3.13.9。使用同一快照可重跑分析。再次调用接口将得到新的快照，历史评论也可能因编辑或删除产生差异。
+
+```sh
+python -m venv .venv
+# 激活 .venv 后运行下列命令
+python -m pip install -r requirements.txt
+python -m steam_project.fetch --config configs/pilot.json --output data/raw/valve-pilot.jsonl.gz
+python -m steam_project.audit valve --input data/raw/valve-pilot.jsonl.gz --out data/processed/valve-pilot
+python -m steam_project.analysis --input data/processed/valve-pilot/reviews.csv --out runs/pilot-descriptive
+python -m steam_project.association --input data/processed/valve-pilot/reviews.csv --out runs/pilot-association
+python -m pytest -q
+```
+
+需要代理时在 `fetch` 加 `--proxy` 和本机代理地址。使用新的原始快照路径及运行目录，保存旁边的采集记录与输出清单。运行目录、原始评论和评论者级记录留本地。项目仓库保存聚合证据。
+
+UCSD 审计可从 [官方页面](https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data) 下载 `australian_user_reviews.json.gz`、`australian_users_items.json.gz`、`bundle_data.json.gz` 和 `steam_games.json.gz` 放进 `data/raw/ucsd` 后运行。
+
+```sh
+python -m steam_project.audit ucsd --input data/raw/ucsd --out data/processed/ucsd-v1
+python -m steam_project.analysis --input data/processed/ucsd-v1/reviews.csv --out runs/ucsd-v1 --skip-models
+```
+
+`configs/pilot.json` 记录了实际试采的游戏、窗口和页数。正式取样和模型协议由小组按审计后的研究设计确认。源码在 `steam_project/`，本地检查在 `tests/`。对外输出按 [报告框架](docs/REPORT_OUTLINE.md) 连接数据和证据。
+
+## 小组协作
 
 **Clone 或同步后先读 [HANDOFF.md](HANDOFF.md)。修改前先提醒成员哪些原始要求尚未覆盖、是否有片面理解，以及从哪里接续。上传前核对原始目标、后续更正与课程要求，按“要求—交付—证据”检查完成程度，再审阅实际提交的变更。**
 
@@ -15,8 +52,8 @@
 ## 首次使用
 
 1. 克隆共享仓库并在仓库目录打开 agent。Codex 从仓库内的 `.agents/skills/steam-relay/` 发现 skill。成员也可以输入 `$steam-relay`，或让其他 agent 直接读取 [SKILL.md](.agents/skills/steam-relay/SKILL.md)。
-2. Skill 随这个仓库获取和更新。安装范围限定在项目目录。每人准备 Python 3.10+ 和 Git，使用自己的账号。
-3. 仓库所有者收到用户名后邀请组员。成员确认推送权限和四个固定成员 ID 后，由所有者或指定成员初始化一次任务状态。框架上传后，再按实际材料添加研究任务。
+2. Skill 随这个仓库获取和更新。安装范围限定在项目目录。每人准备 Python 3.11–3.13 和 Git，使用自己的账号。
+3. 仓库所有者收到用户名后邀请组员。成员确认推送权限和四个固定成员 ID 后，由所有者或指定成员初始化一次任务状态，再按当前进展分批添加与调整任务。
 
 ```text
 git clone https://github.com/zuoqing098/data_mining_group_project.git

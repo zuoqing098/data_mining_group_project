@@ -1,0 +1,433 @@
+{
+  "source": "valve_app_reviews",
+  "playtime_basis": "at_review",
+  "counts": {
+    "raw_rows": 2400,
+    "missing_at_review": 0,
+    "missing_snapshot_minutes": 0,
+    "missing_recommendation": 0,
+    "missing_keys": 0,
+    "missing_created": 0,
+    "missing_updated": 0,
+    "edited_observed": 262,
+    "updated_before_created": 0,
+    "lifetime_gt_at_review": 2217,
+    "lifetime_lt_at_review": 0,
+    "lifetime_eq_at_review": 183,
+    "duplicate_review_rows": 0
+  },
+  "record_field_presence": {
+    "recommendationid": 2400,
+    "author": 2400,
+    "language": 2400,
+    "review": 2400,
+    "timestamp_created": 2400,
+    "timestamp_updated": 2400,
+    "voted_up": 2400,
+    "votes_up": 2400,
+    "votes_funny": 2400,
+    "weighted_vote_score": 2400,
+    "comment_count": 2400,
+    "steam_purchase": 2400,
+    "received_for_free": 2400,
+    "written_during_early_access": 2400,
+    "primarily_steam_deck": 2400,
+    "refunded": 2400,
+    "hardware": 5
+  },
+  "author_field_presence": {
+    "steamid": 2400,
+    "num_reviews": 2400,
+    "playtime_forever": 2400,
+    "playtime_last_two_weeks": 2400,
+    "playtime_at_review": 2400,
+    "last_played": 2400,
+    "deck_playtime_at_review": 60
+  },
+  "pages": [
+    {
+      "app_id": "570",
+      "title": "Dota 2",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 22572,
+      "fetched_utc": "2026-12-02T07:25:23.939143+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "570",
+      "title": "Dota 2",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 18866,
+      "fetched_utc": "2026-12-02T07:25:25.837521+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "570",
+      "title": "Dota 2",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 20309,
+      "fetched_utc": "2026-12-02T07:25:27.664886+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "620",
+      "title": "Portal 2",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 3083,
+      "fetched_utc": "2026-12-02T07:25:30.049585+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "620",
+      "title": "Portal 2",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 3922,
+      "fetched_utc": "2026-12-02T07:25:31.783233+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "620",
+      "title": "Portal 2",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 2758,
+      "fetched_utc": "2026-12-02T07:25:33.695631+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "730",
+      "title": "Counter-Strike 2",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 109810,
+      "fetched_utc": "2026-12-02T07:25:35.503340+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "730",
+      "title": "Counter-Strike 2",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 55059,
+      "fetched_utc": "2026-12-02T07:25:37.299780+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "730",
+      "title": "Counter-Strike 2",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 82715,
+      "fetched_utc": "2026-12-02T07:25:39.140526+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "105600",
+      "title": "Terraria",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 13742,
+      "fetched_utc": "2026-12-02T07:25:40.973344+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "105600",
+      "title": "Terraria",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 8993,
+      "fetched_utc": "2026-12-02T07:25:43.226941+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "105600",
+      "title": "Terraria",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 9326,
+      "fetched_utc": "2026-12-02T07:25:45.294386+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "413150",
+      "title": "Stardew Valley",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 7496,
+      "fetched_utc": "2026-12-02T07:25:47.265558+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "413150",
+      "title": "Stardew Valley",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 13483,
+      "fetched_utc": "2026-12-02T07:25:49.365885+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "413150",
+      "title": "Stardew Valley",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 10595,
+      "fetched_utc": "2026-12-02T07:25:51.317956+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "646570",
+      "title": "Slay the Spire",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 1713,
+      "fetched_utc": "2026-12-02T07:25:53.341803+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "646570",
+      "title": "Slay the Spire",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 1788,
+      "fetched_utc": "2026-12-02T07:25:55.185997+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "646570",
+      "title": "Slay the Spire",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 1992,
+      "fetched_utc": "2026-12-02T07:25:57.220010+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "1086940",
+      "title": "Baldur's Gate 3",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 33186,
+      "fetched_utc": "2026-12-02T07:25:59.328608+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "1086940",
+      "title": "Baldur's Gate 3",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 9025,
+      "fetched_utc": "2026-12-02T07:26:01.331843+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "1086940",
+      "title": "Baldur's Gate 3",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 6512,
+      "fetched_utc": "2026-12-02T07:26:04.567672+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "1245620",
+      "title": "Elden Ring",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 12608,
+      "fetched_utc": "2026-12-02T07:26:06.432702+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "1245620",
+      "title": "Elden Ring",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 10764,
+      "fetched_utc": "2026-12-02T07:26:08.827616+00:00",
+      "out_of_window": 0
+    },
+    {
+      "app_id": "1245620",
+      "title": "Elden Ring",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 5142,
+      "fetched_utc": "2026-12-02T07:26:10.810090+00:00",
+      "out_of_window": 0
+    }
+  ],
+  "analysis_table": {
+    "rows": 2400,
+    "games": 8,
+    "distinct_users": 2388,
+    "date_range_known": [
+      "2023-10-30T14:31:14+00:00",
+      "2025-10-31T23:59:55+00:00"
+    ],
+    "date_missing": 0,
+    "hour_quantiles": {
+      "0": 0.08333333333333333,
+      "0.25": 16.970833333333335,
+      "0.5": 74.64166666666668,
+      "0.75": 238.99166666666667,
+      "0.9": 858.1616666666653,
+      "0.99": 5028.370166666655,
+      "1": 12068.016666666666
+    },
+    "per_game": {
+      "105600": {
+        "rows": 300,
+        "recommended": 285,
+        "nonrecommended": 15,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 12,
+        "timestamp_changed": 25
+      },
+      "1086940": {
+        "rows": 300,
+        "recommended": 291,
+        "nonrecommended": 9,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 8,
+        "timestamp_changed": 33
+      },
+      "1245620": {
+        "rows": 300,
+        "recommended": 285,
+        "nonrecommended": 15,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 13,
+        "timestamp_changed": 36
+      },
+      "413150": {
+        "rows": 300,
+        "recommended": 292,
+        "nonrecommended": 8,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 5,
+        "timestamp_changed": 18
+      },
+      "570": {
+        "rows": 300,
+        "recommended": 217,
+        "nonrecommended": 83,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 77,
+        "timestamp_changed": 67
+      },
+      "620": {
+        "rows": 300,
+        "recommended": 296,
+        "nonrecommended": 4,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 1,
+        "timestamp_changed": 26
+      },
+      "646570": {
+        "rows": 300,
+        "recommended": 290,
+        "nonrecommended": 10,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 6,
+        "timestamp_changed": 21
+      },
+      "730": {
+        "rows": 300,
+        "recommended": 219,
+        "nonrecommended": 81,
+        "zero_minutes": 0,
+        "long_nonrecommended_at_10h": 78,
+        "timestamp_changed": 36
+      }
+    }
+  },
+  "time_basis_comparison": {
+    "both_available": 2400,
+    "thresholds": {
+      "2": {
+        "changed_class": 27,
+        "at_review_long_nonrecommended": 218,
+        "snapshot_long_nonrecommended": 219
+      },
+      "5": {
+        "changed_class": 132,
+        "at_review_long_nonrecommended": 211,
+        "snapshot_long_nonrecommended": 215
+      },
+      "10": {
+        "changed_class": 252,
+        "at_review_long_nonrecommended": 200,
+        "snapshot_long_nonrecommended": 207
+      },
+      "20": {
+        "changed_class": 329,
+        "at_review_long_nonrecommended": 191,
+        "snapshot_long_nonrecommended": 199
+      },
+      "50": {
+        "changed_class": 436,
+        "at_review_long_nonrecommended": 174,
+        "snapshot_long_nonrecommended": 190
+      },
+      "100": {
+        "changed_class": 468,
+        "at_review_long_nonrecommended": 157,
+        "snapshot_long_nonrecommended": 178
+      }
+    }
+  }
+}

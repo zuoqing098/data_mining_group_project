@@ -1,0 +1,165 @@
+{
+  "playtime_basis": "at_review",
+  "coverage": {
+    "n_reviews": 2400,
+    "n_games": 8,
+    "n_reviewers": 2388,
+    "n_repeated_user_game_rows": 0,
+    "n_reviewers_with_multiple_rows": 11,
+    "zero_playtime_rows": 0,
+    "games_with_at_least_20_reviews": 8,
+    "largest_game_review_share": 0.125,
+    "playtime_hours_quantiles": {
+      "0": 0.08333333333333333,
+      "0.25": 16.970833333333335,
+      "0.5": 74.64166666666668,
+      "0.75": 238.99166666666667,
+      "0.9": 858.1616666666653,
+      "0.99": 5028.370166666655,
+      "1": 12068.016666666666
+    },
+    "n_recommended": 2175,
+    "recommendation_rate": 0.90625,
+    "wilson_low": 0.8939306038400985,
+    "wilson_high": 0.9172709805425316,
+    "equal_game_recommendation_rate": 0.90625,
+    "equal_game_bootstrap_low": 0.83978125,
+    "equal_game_bootstrap_high": 0.9695833333333332,
+    "created_at_missing_rows": 0,
+    "language_missing_rows": 0,
+    "steam_purchase_missing_rows": 0
+  },
+  "models": {
+    "status": "completed",
+    "seed": 20261202,
+    "split_unit": "user_id",
+    "temporal_split": false,
+    "interpretation": "Retrospective held-out-reviewer classification; not forecasting or a causal effect.",
+    "playtime_basis": "at_review",
+    "controls": [
+      "game_id"
+    ],
+    "unmeasured_confounding_remains": true,
+    "selection_metric": "validation_log_loss",
+    "candidate_C": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "average_precision_labels": {
+      "average_precision": "recommended",
+      "average_precision_nonrecommended": "not recommended"
+    },
+    "partitions": {
+      "train": {
+        "n_reviews": 1440,
+        "n_reviewers": 1432,
+        "n_games": 8,
+        "n_recommended": 1300,
+        "n_not_recommended": 140
+      },
+      "validation": {
+        "n_reviews": 479,
+        "n_reviewers": 478,
+        "n_games": 8,
+        "n_recommended": 436,
+        "n_not_recommended": 43
+      },
+      "test": {
+        "n_reviews": 481,
+        "n_reviewers": 478,
+        "n_games": 8,
+        "n_recommended": 439,
+        "n_not_recommended": 42
+      }
+    },
+    "test_unseen_game_share": 0.0,
+    "tuning": {
+      "game_only": [
+        {
+          "C": 0.1,
+          "validation_log_loss": 0.2558181449062522,
+          "converged": true
+        },
+        {
+          "C": 1.0,
+          "validation_log_loss": 0.24886576865248755,
+          "converged": true
+        },
+        {
+          "C": 10.0,
+          "validation_log_loss": 0.2493879400767685,
+          "converged": true
+        }
+      ],
+      "playtime_spline": [
+        {
+          "C": 0.1,
+          "validation_log_loss": 0.2772244087604912,
+          "converged": true
+        },
+        {
+          "C": 1.0,
+          "validation_log_loss": 0.26838217398564684,
+          "converged": true
+        },
+        {
+          "C": 10.0,
+          "validation_log_loss": 0.2684023733072842,
+          "converged": true
+        }
+      ],
+      "playtime_spline_game_controls": [
+        {
+          "C": 0.1,
+          "validation_log_loss": 0.24932858196896407,
+          "converged": true
+        },
+        {
+          "C": 1.0,
+          "validation_log_loss": 0.24517303807202878,
+          "converged": true
+        },
+        {
+          "C": 10.0,
+          "validation_log_loss": 0.24694976231697743,
+          "converged": true
+        }
+      ]
+    },
+    "refit_on_train_validation": false,
+    "test_used_for_tuning": false
+  },
+  "caveats": [
+    "Population is the supplied curated reviews, not all Steam users or owners; upstream sampling matters.",
+    "Recommendation is an observed reviewer label, not a direct satisfaction measure.",
+    "This is observational association; long playtime does not establish liking, addiction, or a causal effect.",
+    "Wilson intervals approximate independent rows; repeated reviewers and games create dependence.",
+    "Equal-game bootstrap intervals resample games only; reviewers spanning games remain a dependency.",
+    "Each bin's equal-game mean uses games represented in that bin; its game composition can change.",
+    "Fixed thresholds are descriptive conventions; quantile thresholds are exploratory sensitivity analyses.",
+    "Equal-to-cutoff rows count as long, including ties at within-game quantile cutoffs.",
+    "Full-data descriptive summaries are distinct from held-out-reviewer prediction metrics.",
+    "A finite selected sample cannot establish absence or prevalence in the wider Steam population.",
+    "Playtime-at-review still does not identify temporal changes within a reviewer or causal effects."
+  ],
+  "fixed_bin_edges_hours": [
+    0,
+    1,
+    5,
+    10,
+    20,
+    50,
+    100,
+    null
+  ],
+  "quantile_bin_edges_hours": [
+    0.0,
+    16.970833333333335,
+    74.64166666666668,
+    238.99166666666667,
+    null
+  ],
+  "long_rule": "hours >= threshold; short is strictly below threshold",
+  "within_game_quantile_minimum_reviews": 20
+}

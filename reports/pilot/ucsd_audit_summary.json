@@ -1,0 +1,88 @@
+{
+  "source": "ucsd_v1_join_and_related_files",
+  "playtime_basis": "snapshot",
+  "counts": {
+    "raw_review_user_rows": 25799,
+    "raw_reviews": 59305,
+    "review_dates_unknown": 10119,
+    "recommendation_missing": 0,
+    "raw_item_user_rows": 88310,
+    "raw_user_items": 5153209,
+    "item_playtime_invalid": 0,
+    "bundles": 615,
+    "bundle_item_rows": 3525,
+    "v2_game_metadata_rows": 32135,
+    "review_users_unique": 25458,
+    "item_users_unique": 87626,
+    "item_games_unique": 10978,
+    "review_users_in_items": 25454,
+    "candidate_review_pairs": 58431,
+    "matched_pairs_before_filters": 44186,
+    "matched_item_pairs_with_inconsistent_playtime": 0,
+    "matched_negative_rows_before_filters": 4993,
+    "matched_positive_rows_before_filters": 39897,
+    "eligible_negative_rows_before_join": 6832,
+    "eligible_positive_rows_before_join": 52473,
+    "review_duplicates_same_fields": 874
+  },
+  "fields": {
+    "review": {
+      "funny": 59305,
+      "posted": 59305,
+      "last_edited": 59305,
+      "item_id": 59305,
+      "helpful": 59305,
+      "recommend": 59305,
+      "review": 59305
+    },
+    "item": {
+      "item_id": 5153209,
+      "item_name": 5153209,
+      "playtime_forever": 5153209,
+      "playtime_2weeks": 5153209
+    },
+    "bundle": {
+      "bundle_final_price": 615,
+      "bundle_url": 615,
+      "bundle_price": 615,
+      "bundle_name": 615,
+      "bundle_id": 615,
+      "items": 615,
+      "bundle_discount": 615
+    },
+    "v2_game_metadata": {
+      "publisher": 24083,
+      "genres": 28852,
+      "app_name": 32133,
+      "title": 30085,
+      "url": 32135,
+      "release_date": 30068,
+      "tags": 31972,
+      "discount_price": 225,
+      "reviews_url": 32133,
+      "specs": 31465,
+      "price": 30758,
+      "early_access": 32135,
+      "id": 32133,
+      "developer": 28836,
+      "sentiment": 24953,
+      "metascore": 2677
+    }
+  },
+  "analysis_table": {
+    "rows": 44186,
+    "games": 3097,
+    "distinct_users": 19913,
+    "date_range_known": [
+      "2010-10-16",
+      "2015-12-31"
+    ],
+    "date_missing": 7893
+  },
+  "descriptive_quadrants_fixed_10h": {
+    "short_recommended": 11223,
+    "short_not_recommended": 2667,
+    "long_recommended": 28046,
+    "long_not_recommended": 2250
+  }
+}

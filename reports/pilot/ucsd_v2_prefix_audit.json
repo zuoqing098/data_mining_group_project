@@ -1,0 +1,28 @@
+{
+  "source": "ucsd_v2_review_schema_probe",
+  "scope": "truncated_compressed_prefix",
+  "compressed_bytes": 1048576,
+  "counts": {
+    "readable_rows": 4703,
+    "hours_invalid_or_missing": 7
+  },
+  "fields": {
+    "username": 4703,
+    "hours": 4696,
+    "products": 4695,
+    "product_id": 4703,
+    "page_order": 4703,
+    "date": 4703,
+    "text": 4703,
+    "early_access": 4703,
+    "page": 4703,
+    "found_funny": 1043,
+    "compensation": 231,
+    "user_id": 1978
+  },
+  "games_observed": 83,
+  "dates_as_stored": [
+    "2010-11-20",
+    "2018-01-04"
+  ]
+}

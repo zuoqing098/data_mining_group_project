@@ -6,7 +6,7 @@
 
 首次 clone、重新打开或同步后，按 `upload-and-arrival.md` 和根目录 `HANDOFF.md` 执行接手检查；先用 status 读列表，再逐一读取未完成/失效任务详情，向当前成员提醒后才编辑。所有任务分支 push 之前，同样按该规范审核全部上传范围与工作完整性。
 
-从 [项目仓库](https://github.com/zuoqing098/data_mining_group_project) 克隆并在仓库内使用 `.agents/skills/steam-relay/`。成员名单确认后，由仓库所有者或指定成员初始化 `relay-state`。按已上传的项目框架及实际材料建立任务。`relay-state` 作为独立的协调分支。
+从 [项目仓库](https://github.com/zuoqing098/data_mining_group_project) 克隆并在仓库内使用 `.agents/skills/steam-relay/`。成员名单确认后，由仓库所有者或指定成员初始化 `relay-state`。按 `docs/TASK_POOL.md` 和实际材料分批建立、拆分与修订任务。`relay-state` 作为独立的协调分支。
 
 以下是仓库根目录中的命令。把 `m1 m2 m3 m4` 替换为四人的固定 ID；它们标识真实成员，不代表固定职责。
 

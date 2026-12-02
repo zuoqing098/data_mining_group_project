@@ -1,0 +1,137 @@
+{
+  "model_status": "fitted",
+  "population": {
+    "n_input_reviews": 2400,
+    "n_input_games": 8,
+    "n_fit_reviews": 2100,
+    "n_fit_games": 7,
+    "min_game_reviews": 30,
+    "min_game_observations_per_class": 5,
+    "year_control": true,
+    "missing_or_invalid_review_date_rows": 0,
+    "support_strata": [
+      "game_id",
+      "review_year"
+    ],
+    "n_reviewers": 2090
+  },
+  "playtime_basis": "at_review",
+  "uncertainty": "95% delta-method intervals using reviewer-cluster sandwich covariance with small-sample correction",
+  "interpretation": "Adjusted observational association in the selected observed reviews; not causal or a direct satisfaction measure.",
+  "support_rule": {
+    "quantile_bounds": [
+      0.05,
+      0.95
+    ],
+    "min_stratum_reviews": 20,
+    "min_neighbor_reviews": 5,
+    "neighborhood_factor": 1.5,
+    "minimum_supported_games": 2
+  },
+  "contrasts_hours": [
+    [
+      10.0,
+      2.0
+    ],
+    [
+      20.0,
+      10.0
+    ],
+    [
+      50.0,
+      10.0
+    ]
+  ],
+  "curve_hours": [
+    10.0,
+    10.837983867343679,
+    11.746189430880191,
+    12.730501155464234,
+    13.79729661461215,
+    14.953487812212204,
+    16.20656596692762,
+    17.564650049460276,
+    19.036539387158783,
+    20.63177067680795,
+    22.360679774997894,
+    24.23446866642653,
+    26.26527804403767,
+    28.466265971257645,
+    30.851693136000485,
+    33.4370152488211,
+    36.23898318388476,
+    39.27575151158822,
+    42.56699612603924,
+    46.13404172952942,
+    50.0
+  ],
+  "limitations": [
+    "Game and review-year fixed effects do not remove unmeasured confounding or reviewer selection.",
+    "Reviewer clustering allows repeated reviewer dependence, not arbitrary game-level shocks; few selected games prevent reliable game-cluster inference.",
+    "The cluster sandwich and delta method are asymptotic; sparse negatives may still give unstable estimates.",
+    "Support checks reduce extrapolation but are not proof of positivity or identification.",
+    "Point-specific standardized populations can differ; only the common-support curve and each paired contrast hold population weights fixed.",
+    "Standardization weights strata by observed review counts, not equally by game and not by the Steam owner population.",
+    "Intervals describe model-based uncertainty in this nonprobability review sample; they do not repair sampling bias or justify Steam-wide prevalence claims.",
+    "The model shares one playtime function across included games; fixed effects adjust baselines, not game-specific playtime slopes."
+  ],
+  "fit_attempts": [
+    {
+      "basis": "cubic_bspline_df4",
+      "formula": "recommended ~ bs(log_hours, df=4, degree=3, include_intercept=False) + C(game_id) + C(review_year)",
+      "status": "fitted",
+      "n_parameters": 13,
+      "design_rank": 13
+    }
+  ],
+  "fitted_formula": "recommended ~ bs(log_hours, df=4, degree=3, include_intercept=False) + C(game_id) + C(review_year)",
+  "curve_population": {
+    "n_reviews": 1100,
+    "n_games": 5,
+    "n_strata": 11,
+    "fit_review_coverage": 0.5238095238095238
+  },
+  "curve_status": "estimated",
+  "contrast_estimates": [
+    {
+      "high_hours": 10.0,
+      "low_hours": 2.0,
+      "n_reviews": 0,
+      "n_games": 0,
+      "n_strata": 0,
+      "fit_review_coverage": 0.0,
+      "status": "not_estimable",
+      "reason": "no common support in at least two games; do not extrapolate this contrast"
+    },
+    {
+      "high_hours": 20.0,
+      "low_hours": 10.0,
+      "n_reviews": 1400,
+      "n_games": 7,
+      "n_strata": 14,
+      "fit_review_coverage": 0.6666666666666666,
+      "status": "estimated",
+      "probability_high": 0.949074169547572,
+      "probability_low": 0.9405476479263911,
+      "risk_difference": 0.008526521621180838,
+      "standard_error": 0.004479683070507601,
+      "ci_low": -0.00025349585916786474,
+      "ci_high": 0.01730653910152954
+    },
+    {
+      "high_hours": 50.0,
+      "low_hours": 10.0,
+      "n_reviews": 1400,
+      "n_games": 6,
+      "n_strata": 14,
+      "fit_review_coverage": 0.6666666666666666,
+      "status": "estimated",
+      "probability_high": 0.9642691991438095,
+      "probability_low": 0.9531868486397996,
+      "risk_difference": 0.011082350504009852,
+      "standard_error": 0.007847651949468569,
+      "ci_low": -0.004298764680154086,
+      "ci_high": 0.02646346568817379
+    }
+  ]
+}

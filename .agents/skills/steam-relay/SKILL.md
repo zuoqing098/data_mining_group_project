@@ -13,7 +13,7 @@ description: 仅在 zuoqing098/data_mining_group_project 仓库内使用。指�
 
 Skill 随仓库放在根目录下的 `.agents/skills/steam-relay/`，随 clone 和 pull 获取。安装和运行都限定在该仓库工作区。禁止复制到用户级、系统级或其他仓库的 skill 目录。首次加载用 `git rev-parse --show-toplevel` 确认仓库根目录、用 `git remote get-url origin` 核对地址（HTTPS 或 SSH 均可）。当前工作区与目标仓库不匹配时，提醒成员打开正确项目，停止执行本 skill 的流程。推送前也核对 `git remote get-url --push origin`。
 
-项目整体框架由仓库所有者后续上传。在框架缺席的阶段，以仓库中的协作文件为准。仅报告已经确认的状态，等待所有者上传框架和确认成员名单再开展相应工作。框架上传后先读取最新说明，按真实目录和项目要求接续。
+已选题目为 Steam 游玩时长与评论推荐。开工前读取仓库的 `docs/DATA_AUDIT.md`、`docs/RESEARCH_DESIGN.md` 和 `docs/TASK_POOL.md`。任务池文件用于提出和调整候选工作。按进展用 `add` 增补，用 `revise` 修订允许状态的任务。活动任务先协调暂停，完成任务保留历史，另立后续任务。真实领取与完成状态以 `relay-state` 为准。
 
 ## 第一次加载就按这个顺序工作
 
