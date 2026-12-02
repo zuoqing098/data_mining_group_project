@@ -75,6 +75,13 @@
       "member": "zuoqing098",
       "operation": "add",
       "task": "P08a"
+    },
+    {
+      "at": "2026-12-02T08:35:59+00:00",
+      "id": "a9aa1a42f6b7461eae46d20776d9d250",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08b1"
     }
   ],
   "format": 1,
@@ -85,7 +92,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 11,
+  "revision": 12,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -468,6 +475,45 @@
       "status": "ready",
       "submission": null,
       "title": "实现统一划分与评价入口"
+    },
+    "P08b1": {
+      "acceptance": [
+        "逐一核对预定基线及覆盖，使用共同评分入口，拟合和预处理只用协议允许的分区。",
+        "保存数据、划分、指标和运行指纹。输出格式可直接与 P08b2 比较，保留低表现或失败证据。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "按 P04b 定义复用已有基线，在 P08a 固定划分上运行协议约定的对照，例如无信息、仅游戏、仅时长与组合基线。",
+        "在 reports/formal/baselines/ 留下模型原理、实际方案、共同格式的指标、支持范围、失败项和运行清单，供 P08c 比较。"
+      ],
+      "deps": [
+        "P08a"
+      ],
+      "estimate_minutes": 70,
+      "handoff": null,
+      "id": "P08b1",
+      "inputs": {
+        "analysis_data": "v1",
+        "evaluation_protocol": "v1",
+        "evaluation_runner": "v1",
+        "model_split": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "baseline_results": "v1"
+      },
+      "scopes": [
+        "steam_project/formal_baselines.py",
+        "tests/test_formal_baselines.py",
+        "reports/formal/baselines/"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "在统一划分上运行参考基线"
     }
   },
   "versions": {}
