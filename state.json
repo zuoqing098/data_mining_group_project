@@ -26,6 +26,13 @@
       "member": "zuoqing098",
       "operation": "add",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-02T08:35:11+00:00",
+      "id": "94dbf70e8fb747d18a1c833867f658a8",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P03"
     }
   ],
   "format": 1,
@@ -36,7 +43,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 4,
+  "revision": 5,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -145,6 +152,45 @@
       "status": "blocked",
       "submission": null,
       "title": "复验项目环境与最小读取入口"
+    },
+    "P03": {
+      "acceptance": [
+        "每个核心字段能追溯到 P01 的实际文件及字段核验。口径与 P00 的课程要求相符，未明确的 99M 单位单列。",
+        "用无个人标识的例子说明纳入、排除、去重和时间口径，配置可决定相同输入下的同一分析总体。",
+        "区分正式来源、Valve 试采和 UCSD 快照。合同确定前未读取或比较正式关系结果。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "用 docs/DATA_CONTRACT.md 固定观测单位、来源版本、推荐值、评价时长和累计时长、ID、时间、去重冲突、缺失和异常处理。",
+        "用 configs/formal-sample.json 固定游戏与时间窗、筛选顺序、抽样键与种子、上限、总体、权重及需要记录的流转计数，给 P05 作为输入。",
+        "给 P04a/P04b 交接经过审计的可用字段、覆盖限制和不能回答的问题。"
+      ],
+      "deps": [
+        "P00",
+        "P01"
+      ],
+      "estimate_minutes": 75,
+      "handoff": null,
+      "id": "P03",
+      "inputs": {
+        "course_requirements": "v1",
+        "raw_data": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "data_contract": "v1"
+      },
+      "scopes": [
+        "docs/DATA_CONTRACT.md",
+        "configs/formal-sample.json"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "定稿字段契约和正式样本方案"
     }
   },
   "versions": {}
