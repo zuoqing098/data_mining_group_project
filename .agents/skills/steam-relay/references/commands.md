@@ -6,7 +6,7 @@
 
 首次 clone、重新打开或同步后，按 `upload-and-arrival.md` 和根目录 `HANDOFF.md` 执行接手检查；先用 status 读列表，再逐一读取未完成/失效任务详情，向当前成员提醒后才编辑。所有任务分支 push 之前，同样按该规范审核全部上传范围与工作完整性。
 
-从 [项目仓库](https://github.com/zuoqing098/data_mining_group_project) 克隆并在仓库内使用 `.agents/skills/steam-relay/`。成员名单确认后，由仓库所有者或指定成员初始化 `relay-state`。按已上传的项目框架及实际材料建立任务。`relay-state` 作为独立的协调分支。
+从 [项目仓库](https://github.com/zuoqing098/data_mining_group_project) 克隆并在仓库内使用 `.agents/skills/steam-relay/`。成员名单确认后，由仓库所有者或指定成员初始化 `relay-state`。按 `docs/TASK_POOL.md` 和实际材料分批建立、拆分与修订任务。`relay-state` 作为独立的协调分支。
 
 以下是仓库根目录中的命令。把 `m1 m2 m3 m4` 替换为四人的固定 ID；它们标识真实成员，不代表固定职责。
 
@@ -18,11 +18,15 @@ python .agents/skills/steam-relay/scripts/relay.py status
 
 默认远端为 `origin`，代码主分支为 `main`。其他名称可在初始化时指定 `--main`；全局参数 `--repo`、`--remote` 写在子命令前。初始化只创建独立状态分支；不会改变当前检出分支或索引。
 
+任务所需材料或代码基线尚不可用时，登记时加 `--blocked-reason`，写清障碍和解除条件。此时任务没有领取人或检查点，成员可用 `status --task` 查询。确认条件满足后用 `unblock` 释放。
+
 ## 领取与接手
 
 ```text
 python .agents/skills/steam-relay/scripts/relay.py claim T01 --member m1
 ```
+
+先看 `status` 中的 `waiting_on`、`version_problems` 和 `blocked_reason`。已登记的 `ready` 任务在上游成果验收有效、输入版本匹配时才能领取。`status --task` 可继续查看上游和交付物。
 
 保存返回的 `operation_id`、`task.lease.token`、分支名与起点 SHA。按返回的 `next` 命令建立分支。领取成功后才开工；若竞争失败，刷新状态再选任务。不要用强推处理状态冲突。
 
@@ -97,6 +101,8 @@ python .agents/skills/steam-relay/scripts/relay.py complete T01 --member m2 --ev
 
 工具确认有效同伴批准、代码分支未改变、检查点已进入远端 main、输入/依赖版本有效、合并后证据结构与 SHA 正确，然后登记 `done` 并发布本任务 `produces` 版本。它不能证明证据中所写的命令真的执行过。
 
+`complete` 返回的 `downstream` 列出直接依赖该任务或消费其产出键的卡片，包含等待的上游和版本缺口。也可用 `status --task T01` 随时查询。根据实际交付选择接续、`revise` 或登记短探查。
+
 合并后验证失败时保留失败记录，不执行 complete。可以重新领取审查并退回修改，或登记明确修复任务；受影响依赖不应继续开展。原批准与提交仍可在状态分支历史追溯。
 
 ## 任务规格与版本
@@ -115,7 +121,7 @@ python .agents/skills/steam-relay/scripts/relay.py complete T01 --member m2 --ev
 python .agents/skills/steam-relay/scripts/relay.py revise --member m2 --spec 更新后的任务文件 --reason 变更原因
 ```
 
-它不清除已有检查点。接手后应确认旧代码与新版本的兼容性。已经 done 的任务保留历史，另建迁移任务。
+`revise` 读取完整规格，填写时保留仍有效的字段。暂停任务会接续已有检查点，接手时要核对旧改动能否用于新范围。目标改到无法接续时另建任务。已有 `done` 记录保留供追溯。方向待决时可按 [探查卡模板](../assets/task-probe.example.json) 改写并登记，先换成唯一 ID、真实问题、依赖和文件范围。
 
 ## 网络异常与显式恢复
 

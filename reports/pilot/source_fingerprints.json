@@ -1,0 +1,54 @@
+{
+  "verified_on": "2026-12-02",
+  "sources": {
+    "australian_user_reviews.json.gz": {
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/australian_user_reviews.json.gz",
+      "scope": "full",
+      "bytes": 6935922,
+      "sha256": "a934bf74d8579bb25bc7bf24e652a87e2ccc91064e429a4cb4af5809178687a8"
+    },
+    "australian_users_items.json.gz": {
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/australian_users_items.json.gz",
+      "scope": "full",
+      "bytes": 74035391,
+      "sha256": "0b329f79ddf450aba0aad923c8cb6d1affac0c98efaf70242d22fd10987a8d99"
+    },
+    "bundle_data.json.gz": {
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/bundle_data.json.gz",
+      "scope": "full",
+      "bytes": 92498,
+      "sha256": "a68a3f24f9dd377afb3459508c31db22407f0f342e55602775b579db5cd3fdb2"
+    },
+    "steam_games.json.gz": {
+      "url": "https://cseweb.ucsd.edu/~wckang/steam_games.json.gz",
+      "scope": "full",
+      "bytes": 2740516,
+      "sha256": "717f4653a26585fec8f463f59311a654127c2ed66b07b9f78b4c0ce64961c740"
+    },
+    "steam_reviews.prefix.gz": {
+      "url": "https://cseweb.ucsd.edu/~wckang/steam_reviews.json.gz",
+      "scope": "HTTP Range bytes 0-1048575",
+      "bytes": 1048576,
+      "sha256": "c73c30d64b079d36886d93a730efe10e09a470148b94de229b863e0ead454664"
+    },
+    "valve-pilot.jsonl.gz": {
+      "url": "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/",
+      "scope": "24 configured pages",
+      "bytes": 266918,
+      "sha256": "bf15f3fcac6b69e6dd4893d7b6c59233a9792134d65b072ce41cc475cac9435f"
+    },
+    "probe_2.json": {
+      "url": "https://datasets-server.huggingface.co/first-rows?dataset=GianLucaSpagnolo%2FSteam_Reviews_Dataset_2021&config=default&split=train",
+      "scope": "first 100 rows, schema preview",
+      "bytes": 77955,
+      "sha256": "031ea0a7084793331f9226ca5fc07a02db0c5cc5e41d2f88bd934f1c383926ee"
+    }
+  },
+  "implementation_sha256": {
+    "steam_project/__init__.py": "5bef6080e699e5f482e1e1f7b7356dd11e8f0ccebe032b70e4b4387671ddbe0d",
+    "steam_project/analysis.py": "619411e3b5726b7573326495f974533acf0201b893b7d40f75ce4e9a0fccfb08",
+    "steam_project/association.py": "b5b0b3089594cf96c5d252e726a26369fb53ae6ff43f7b13de6a0bc0d90cbff4",
+    "steam_project/audit.py": "1cd63ea05891567e3443266ce079957b60cedff21facd34d0f188a931b8c2840",
+    "steam_project/fetch.py": "0b82a8fd75395952c37e8b3e0a8073265a9ee5667e3e01b13a7bb0c37c9513f3"
+  }
+}
