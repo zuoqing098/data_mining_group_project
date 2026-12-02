@@ -4,12 +4,29 @@ Steam 玩家参与度与口碑评价的关系研究。以 Steam 公开评论的�
 
 ## 研究入口
 
+- [课程要求与验收](docs/course/REQUIREMENTS.md)以 `final.pdf` 为唯一来源，覆盖规模、模型评估、展示、报告和成员分工。
 - [实际数据审计](docs/DATA_AUDIT.md)覆盖 UCSD 原始文件、时点与匹配损失、Valve 试采和历史替代源。
 - [研究设计](docs/RESEARCH_DESIGN.md)包含问题、非线性与游戏内对照、不确定性、稳健性和扩展。
 - [数据契约](docs/DATA_CONTRACT.md)定义来源、样本、字段、单位、排除与公开范围。
 - [候选任务池](docs/TASK_POOL.md)按依赖与验收组织，可随进展更新。
 - [试采成果](reports/pilot/README.md)提供实际聚合表、图和运行记录。
 - [报告和答辩框架](docs/REPORT_OUTLINE.md)列出从问题到图表证据与交付的对应关系。
+
+## 开工顺序
+
+展示于 2026 年 12 月 15 日举行，约 7–8 分钟展示、3–4 分钟问答。报告暂定 2027 年 1 月 9 日提交。正式开工先核验真实数据集规模大于 `99M` 的口径与实际文件，再冻结样本和模型评估方案。现有 2,400 条 Valve 试采用于复现开发流程。
+
+首选正式来源为 Steam Reviews Dataset 2021。原平台列出约 8.17 GB 的 CSV，镜像约 2,175 万条，实际正式数据尚待读取和验收。分层选样、时长口径和备用来源见 [数据契约](docs/DATA_CONTRACT.md)。完成正式分析后，展示和报告都记录各成员实际分工。
+
+## 正式数据导入
+
+从 [Steam Reviews Dataset 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) 取得 `steam_reviews.csv` 后放在 `data/raw/steam2021/`。运行下面的示例会流式扫源文件，记录实际大小、行数、各游戏覆盖与排除项，并在本地生成有上限的导入样本。
+
+```sh
+python -m steam_project.import_2021 --input data/raw/steam2021/steam_reviews.csv --out data/processed/steam2021 --hash-modulus 100 --hash-residue 0 --per-app-cap 5000 --max-output-rows 100000
+```
+
+以上采样参数用于验证流程。正式运行前依据 `import_coverage.json` 固定纳入游戏、时间与筛选规则，所需游戏可逐个添加 `--app-id`。`--max-source-rows` 只用于限定前缀试读。样本上限和源文件顺序会影响覆盖，逐项报告其影响。用 `import_manifest.json` 说明实际输入规模与扫描范围。正式选样确认后，以生成的本地 `reviews.csv` 作为下方两条分析命令的输入，并设置新运行目录。
 
 ## 复现小规模试采
 
@@ -59,7 +76,7 @@ python -m steam_project.analysis --input data/processed/ucsd-v1/reviews.csv --ou
 git clone https://github.com/zuoqing098/data_mining_group_project.git
 ```
 
-确定名单后按需登记三张启动任务卡。`P00` 核对课程要求，`P01` 复核已有数据审计，`P02` 验证运行环境。其他任务可随进度增补或修订。
+确定名单后按需登记三张启动任务卡。`P00` 按 `final.pdf` 核查规模与交付，`P01` 验证正式来源、时点与数据覆盖，`P02` 验证运行环境。后续工作按实际进展增补或修订。
 
 ```text
 python .agents/skills/steam-relay/scripts/relay.py init --members m1 m2 m3 m4 --member m1

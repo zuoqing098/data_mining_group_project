@@ -4,12 +4,16 @@
 
 | 来源 | 支持的研究 | 下载与复现 |
 |---|---|---|
-| Valve `IUserReviewsService/GetAppReviews/v1/` | 当前主路径。使用 `author.playtime_at_review` 与 `voted_up` | `configs/pilot.json` 固定试采参数。`steam_project.fetch` 保存响应、请求单元和时间戳。正式研究另建配置，保留试采版本。 [接口文档](https://partner.steamgames.com/doc/webapi/IUserReviewsService?l=english) |
+| Valve `IUserReviewsService/GetAppReviews/v1/` | 已跑通的独立试采和来源对照。使用 `author.playtime_at_review` 与 `voted_up` | `configs/pilot.json` 固定试采参数。`steam_project.fetch` 保存响应、请求单元和时间戳。正式研究另建配置，保留试采版本。 [接口文档](https://partner.steamgames.com/doc/webapi/IUserReviewsService?l=english) |
 | UCSD v1 评论与用户游戏 | 历史敏感性对照。按同一 `user_id × item_id` 连接后得到累计游玩时长 | 下载 `australian_user_reviews.json.gz` 和 `australian_users_items.json.gz`。审计同时读取 `bundle_data.json.gz` 和 v2 `steam_games.json.gz` 作来源盘点。 [UCSD 下载页](https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data) |
 | UCSD v2 评论 | 评估字段和备选可行性。当前抽查无法确认推荐标签及 `hours` 的时点 | `steam_reviews.json.gz` 可用 HTTP Range 取得压缩前缀用于模式审计。完整压缩包约 1.3 GB。 [UCSD 下载页](https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data) |
-| Steam Reviews Dataset 2021 | 历史主样本候选，具备评价时长、累计时长、推荐、创建及更新时间 | 优先从原始来源核对版本、许可及采集说明。镜像只用于实际字段核验。接入全量前先确定覆盖、不重复抽样及资源预算。 [Kaggle 原源](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) · [镜像字段](https://huggingface.co/datasets/GianLucaSpagnolo/Steam_Reviews_Dataset_2021) |
+| Steam Reviews Dataset 2021 | 正式主库优先候选。具备评价时长、累计时长、推荐、创建及更新时间 | `steam_reviews.csv`，Kaggle v1 公布解压 CSV 为 8,171,787,229 字节，镜像压缩包为 3,193,406,910 字节，镜像统计 21,747,371 行。字段已用预览核验，整库尚未下载、逐行核验或建模。 [Kaggle 原源](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) · [镜像规模](https://datasets-server.huggingface.co/size?dataset=GianLucaSpagnolo%2FSteam_Reviews_Dataset_2021) |
 
 共享仓库公开。只上传代码、配置、审计统计、说明和经过复核的聚合结果。原始评论、用户标识、用户级分析表和真实文本编码留在本机或小组明确约定的数据位置。第三方平台注明的许可、数据本身的使用条件及课程提交要求需要在重新发布之前各自核对。
+
+规模验收以 `final.pdf` 原文的 `>99M` 为准。记录实际下载字节、解压字节和数据行数。若课程方按百万条记录核验，2021 版约 2,175 万条，需要重新选源。可核查 Kaggle 上声明约 1.14 亿条的全量 Steam 数据及其评价时长字段，按有用度筛过的子表另计。 [课程验收](course/REQUIREMENTS.md) · [备选数据](https://www.kaggle.com/datasets/kieranpoc/steam-reviews)
+
+正式候选 CSV 用 `steam_project.import_2021` 流式审计及导入。源表的 `app_id`、`author.steamid`、`review_id`、`recommended`、`author.playtime_at_review` 直接映射到下表字段。`import_manifest.json` 记录实际字节、扫描行数与筛选规则，`import_coverage.json` 记录游戏覆盖及排除。输出上限只约束本地分析样本，来源统计按实际扫描范围呈现。按源文件先后达到上限的组需检查选择偏差，正式采样规则单独登记。 [运行方法](../README.md#正式数据导入)
 
 ## 分析表
 

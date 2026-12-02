@@ -1,6 +1,6 @@
 # Steam 数据审计与选题可行性
 
-审计日期为 2026 年 12 月 2 日。题目《游戏时长越长，用户就越满意吗？——Steam 玩家参与度与口碑评价的关系研究》**有条件可行**。主分析测量的是样本中**评价时游玩时长与公开评论的推荐选择**。Valve 接口提供这两个字段，并可核查评价创建、修改以及抓取时间。推荐选择能描述口碑，真实满意度需要另外的测量。研究设计用关联、组间差异和阈值敏感性回答题目，避免将时长解释成满意度的因果驱动。
+审计日期为 2026 年 12 月 2 日。题目《游戏时长越长，用户就越满意吗？——Steam 玩家参与度与口碑评价的关系研究》**有条件可行**。主分析测量的是样本中**评价时游玩时长与公开评论的推荐选择**。Valve 接口提供这两个字段，并可核查评价创建、修改以及抓取时间。`final.pdf` 另要求真实数据集规模大于 `99M`，已采 2,400 条用于验证路径。正式分析优先核验 Steam Reviews Dataset 2021 的实际文件、样本和规模。 [课程验收](course/REQUIREMENTS.md)推荐选择能描述口碑，真实满意度需要另外的测量。研究设计用关联、组间差异和阈值敏感性回答题目，避免将时长解释成满意度的因果驱动。
 
 ## 审查范围与结果
 
@@ -12,7 +12,7 @@
 | UCSD v2 元数据 | 完整读取 32,135 个条目，其中 32,133 个有 `id` 键 | 存在游戏类别、标签、是否抢先体验等字段，有字段缺失。列出的是条目与键出现次数。跨版本连接前仍要验证有效 ID、重复和覆盖。游戏聚合 `sentiment` 有标签泄漏风险。 |
 | UCSD v2 评论 | 1 MiB 压缩前缀，读到 4,703 个完整记录、83 个游戏 | `hours` 出现在 4,696 条。可见 `product_id`、`date`、`text` 和 `early_access`。抽查没有发现显式 `recommend` 或 `voted_up` 键，来源也未证明 `hours` 记录于评价时。未扫描完整 1.3 GB 文件。 |
 | Valve 当前评论接口 | 实际请求 8 个游戏 × 3 个时间窗，24 个响应，每个 100 条 | 得到 2,400 条可用评价和 2,388 名评论者。关键 ID、标签、时长、发表和更新时间均齐全，试采未发现重复评价 ID 或越窗评论。具备主分析所需的直接字段。 |
-| Steam Reviews Dataset 2021 | 实际核验同名镜像的字段和前 100 行，未下载全量 | 存在 `author.playtime_at_review`、`author.playtime_forever`、`recommended` 和创建、更新时间。可作为历史扩展候选。全库覆盖、许可、抽样及版本仍需独立核对。 |
+| Steam Reviews Dataset 2021 | 实际核验同名镜像的字段和前 100 行，未下载全量 | 正式主库优先候选。平台列出原始 CSV 8,171,787,229 字节，镜像报告 21,747,371 行。存在评价时与累计时长、推荐和创建、更新时间。实际文件、全库覆盖、许可、抽样及版本仍需核对。 |
 
 主要来源见 [UCSD 官方下载页](https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data)、[SASRec 数据说明](https://github.com/kang205/SASRec#steam-dataset)、[Valve 当前接口](https://partner.steamgames.com/doc/webapi/IUserReviewsService?l=english) 与 [2021 数据原页](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021)。Valve 旧 `appreviews` 路径正在弃用，项目采用新接口及其 `input_json` 参数。
 

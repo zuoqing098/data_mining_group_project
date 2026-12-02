@@ -10,6 +10,6 @@
 - 任务状态以远端 `relay-state` 为准，Issue 标签、聊天与本地文档不充当领取锁。
 - 代码与小型最终结果通过任务分支和 PR 汇入 `main`；状态分支不合入 `main`。
 - 大型原始数据使用统一来源和版本，仓库只保留清单、处理入口和复现说明。
-- 选题已确定为 Steam 游玩时长与评论推荐。先读 `docs/DATA_AUDIT.md`、`docs/DATA_CONTRACT.md` 和 `docs/RESEARCH_DESIGN.md`，确认评价时长、快照口径和目标总体。课程评分与截止要求以课程材料为准。
+- 选题已确定为 Steam 游玩时长与评论推荐。先读 `docs/DATA_AUDIT.md`、`docs/DATA_CONTRACT.md` 和 `docs/RESEARCH_DESIGN.md`，确认评价时长、快照口径和目标总体。课程要求的唯一来源是 `final.pdf`，项目中的规模、展示、报告与验收要求见 `docs/course/REQUIREMENTS.md`。
 
 `docs/TASK_POOL.md` 是可调整的候选工作图。实际领取与交接以远端状态为准。按进展补充、拆分或修订任务。调整研究协议时登记理由、受影响产出和需要复跑的结果。
