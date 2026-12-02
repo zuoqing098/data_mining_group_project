@@ -1,10 +1,10 @@
 {
-  "id": "T00",
-  "title": "建立经实际验证的最小运行环境",
+  "id": "P02",
+  "title": "复验项目环境与最小读取入口",
   "deps": [],
-  "scopes": ["docs/environment.md", "requirements.txt", "src/smoke/"],
+  "scopes": ["docs/environment.md", "README.md", "requirements.txt"],
   "deliverables": ["Python与必要依赖版本、最小读取入口、真实运行说明及资源限制"],
-  "acceptance": ["至少另一成员可按说明运行同一最小入口", "数据尚不可访问时明确记录阻塞，不把人工示例描述为真实Steam数据", "不提前预设最终算法与不存在的字段"],
+  "acceptance": ["从项目根目录按说明运行审计读取入口与测试", "记录 Python 与依赖版本、路径及实际运行结果", "区分仿真测试和真实数据验证"],
   "estimate_minutes": 45,
   "inputs": {},
   "produces": {"environment": "v1"}

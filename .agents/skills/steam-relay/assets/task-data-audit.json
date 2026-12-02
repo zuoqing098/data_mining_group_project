@@ -1,11 +1,11 @@
 {
-  "id": "T01",
-  "title": "核对本组实际 Steam 数据文件并建立数据清单",
+  "id": "P01",
+  "title": "复核 Steam 数据来源、评价时点与试采覆盖",
   "deps": [],
-  "scopes": ["docs/data-audit.md", "src/data_audit/"],
-  "deliverables": ["真实文件清单、来源版本、读取入口、字段与行为含义、规模和可关联ID的说明"],
-  "acceptance": ["另一成员可以按说明读取同一份样本", "明确区分样本统计与全量统计", "不假定缺失字段或把Bundle组成当用户购买记录"],
+  "scopes": ["docs/DATA_AUDIT.md", "docs/DATA_CONTRACT.md", "docs/data/", "steam_project/audit.py", "tests/test_audit.py"],
+  "deliverables": ["复核数据来源、关键字段、版本和时间口径", "核对试采覆盖及历史库连接损失，记录仍需核实的事项"],
+  "acceptance": ["以已提交的数据审计为起点，验证样本范围和实际字段", "明确评价时长与累计时长的差异", "提供可由另一成员复查的证据或命令"],
   "estimate_minutes": 60,
   "inputs": {},
-  "produces": {"data_catalog": "v1"}
+  "produces": {"raw_data": "v1"}
 }

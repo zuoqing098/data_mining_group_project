@@ -6,6 +6,8 @@
 
 下列任务可在数据审计、课程要求、成员 ID 与目录框架确认后，转换成任务 JSON 并分批添加。不要为“任务列表完整”一次性把有缺条件的工作都标为可执行。原始任务、后续更正和课程约束优先于自设清单；验收通过还须另一真实成员审查、普通合并、远端 `main` 检查和完成登记。
 
+已有三张可编辑启动卡。完成成员登记后按实际条件选用。 [P00 课程要求](../.agents/skills/steam-relay/assets/task-course-requirements.json) · [P01 数据复核](../.agents/skills/steam-relay/assets/task-data-audit.json) · [P02 环境复验](../.agents/skills/steam-relay/assets/task-environment.json)
+
 任务一般拆到约 30–90 分钟可交付或清楚暂停；这只是拆解建议，不是工期承诺。长计算拆成实现、启动与登记、结果核验、解释四种工作，不把正在运行的进程当作 Git 同步成果。
 
 ## 2. 空闲成员的接手顺序

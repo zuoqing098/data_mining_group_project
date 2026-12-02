@@ -1,8 +1,8 @@
 {
-  "id": "T02",
+  "id": "P00",
   "title": "整理课程作业要求与可交付约束",
   "deps": [],
-  "scopes": ["docs/course-requirements.md"],
+  "scopes": ["docs/course/"],
   "deliverables": ["可追溯到实际课程材料的要求、评分点、截止时间、交付格式和已知设备约束"],
   "acceptance": ["区分课程明确要求、小组自行决定与尚未知的信息", "另一成员可核对关键要求的材料出处"],
   "estimate_minutes": 30,

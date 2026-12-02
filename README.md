@@ -41,7 +41,7 @@ python -m steam_project.analysis --input data/processed/ucsd-v1/reviews.csv --ou
 
 **Clone 或同步后先读 [HANDOFF.md](HANDOFF.md)。修改前先提醒成员哪些原始要求尚未覆盖、是否有片面理解，以及从哪里接续。上传前核对原始目标、后续更正与课程要求，按“要求—交付—证据”检查完成程度，再审阅实际提交的变更。**
 
-共享仓库由 GitHub 账号 `zuoqing098` 管理。组员使用自己的 GitHub 账号访问。Steam 数据盘点和选题由小组从任务池领取。 [项目仓库](https://github.com/zuoqing098/data_mining_group_project)
+共享仓库由 GitHub 账号 `zuoqing098` 管理。组员使用自己的 GitHub 账号访问。选题已确定，优先复核课程要求、已有数据审计和本地环境。 [项目仓库](https://github.com/zuoqing098/data_mining_group_project)
 
 - [项目 skill](.agents/skills/steam-relay/SKILL.md)
 - [实际命令与记录格式](.agents/skills/steam-relay/references/commands.md)
@@ -59,12 +59,12 @@ python -m steam_project.analysis --input data/processed/ucsd-v1/reviews.csv --ou
 git clone https://github.com/zuoqing098/data_mining_group_project.git
 ```
 
-下面是确定名单与任务后使用的命令示例。
+确定名单后按需登记三张启动任务卡。`P00` 核对课程要求，`P01` 复核已有数据审计，`P02` 验证运行环境。其他任务可随进度增补或修订。
 
 ```text
 python .agents/skills/steam-relay/scripts/relay.py init --members m1 m2 m3 m4 --member m1
-python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-data-audit.json
 python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-course-requirements.json
+python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-data-audit.json
 python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-environment.json
 python .agents/skills/steam-relay/scripts/relay.py status
 ```
