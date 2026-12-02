@@ -78,7 +78,7 @@ cd data_mining_group_project
 python .agents/skills/steam-relay/scripts/relay.py status
 ```
 
-首批任务为 P00 课程要求复核、P01 正式数据审计、P02 环境复验。成员按当前状态接手，后续任务按进展增补或修订。 [实时任务记录](https://github.com/zuoqing098/data_mining_group_project/blob/relay-state/state.json)
+先看 P00 课程要求复核、P01 正式数据审计和 P02 环境复验，再按 [任务衔接表](docs/TASK_POOL.md) 接续 P03 至 P08c。成员按当前状态和上游交付接手，后续任务按进展增补或修订。 [实时任务记录](https://github.com/zuoqing098/data_mining_group_project/blob/relay-state/state.json)
 
 每人可以直接给自己的 agent：
 

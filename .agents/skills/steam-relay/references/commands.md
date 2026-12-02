@@ -26,6 +26,8 @@ python .agents/skills/steam-relay/scripts/relay.py status
 python .agents/skills/steam-relay/scripts/relay.py claim T01 --member m1
 ```
 
+先看 `status` 中的 `waiting_on`、`version_problems` 和 `blocked_reason`。已登记的 `ready` 任务在上游成果验收有效、输入版本匹配时才能领取。`status --task` 可继续查看上游和交付物。
+
 保存返回的 `operation_id`、`task.lease.token`、分支名与起点 SHA。按返回的 `next` 命令建立分支。领取成功后才开工；若竞争失败，刷新状态再选任务。不要用强推处理状态冲突。
 
 新任务的起点是当时远端 `main`；暂停任务的起点是上次准确检查点。接续后如需同步 `main`，普通合并，保留已有检查点的祖先关系，并验证兼容性。

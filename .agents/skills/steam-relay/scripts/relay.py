@@ -106,6 +106,10 @@ def effective_done(state, task_id, visiting=None):
             and all(effective_done(state, d, visiting) for d in t["deps"]))
 
 
+def waiting_on(state, task):
+    return [dep for dep in task["deps"] if not effective_done(state, dep)]
+
+
 def validate_graph(state):
     def visit(task_id, path):
         require(task_id in state["tasks"], f"Unknown dependency: {task_id}")
@@ -252,7 +256,7 @@ def task_of(state, task_id):
 def available(state, task, member):
     require(not version_problems(state, task), "Task input versions are stale: "
             + "; ".join(version_problems(state, task)))
-    require(all(effective_done(state, dep) for dep in task["deps"]),
+    require(not waiting_on(state, task),
             "Dependencies are unfinished or no longer valid.")
     for other in state["tasks"].values():
         if other["status"] in HELD and other.get("lease", {}).get("member") == member:
@@ -321,7 +325,7 @@ def transition(repo, state, args):
         h = load_handoff(args.handoff, final=op == "submit")
         if op == "submit":
             require(not version_problems(state, task), "Inputs changed; revise/reconcile before submission.")
-            require(all(effective_done(state, d) for d in task["deps"]), "Dependencies became stale.")
+            require(not waiting_on(state, task), "Dependencies became stale.")
             require(nonempty(args.pr), "Record the GitHub PR URL or a durable review locator.")
         if op == "block":
             require(nonempty(args.reason), "Blocked task needs a specific reason.")
@@ -360,7 +364,7 @@ def transition(repo, state, args):
         session(task, member, args.token, "reviewing")
         if op == "approve":
             require(not version_problems(state, task)
-                    and all(effective_done(state, d) for d in task["deps"]),
+                    and not waiting_on(state, task),
                     "Input/dependency versions changed during review.")
             require(repo.tip(task["code_branch"]) == task["checkpoint"],
                     "Code changed after submission; previous checks are invalid.")
@@ -384,7 +388,7 @@ def transition(repo, state, args):
                 and approval["by"] != task["submission"]["by"]
                 and approval["inputs"] == task["inputs"], "Approval does not match this submission.")
         require(not version_problems(state, task)
-                and all(effective_done(state, d) for d in task["deps"]),
+                and not waiting_on(state, task),
                 "Task inputs or dependencies are stale.")
         source = repo.tip(task["code_branch"], required=False)
         require(source is None or source == task["checkpoint"], "Source branch changed after approval.")
@@ -511,12 +515,16 @@ def main(argv=None):
             elif args.task:
                 t = task_of(state, args.task)
                 result = {"task": t, "effective_done": effective_done(state, args.task),
+                          "waiting_on": waiting_on(state, t),
                           "version_problems": version_problems(state, t, t["status"] == "done")}
             else:
                 result = {"revision": state["revision"], "versions": state["versions"],
                           "tasks": [{"id": t["id"], "title": t["title"], "status": t["status"],
                                      "holder": (t.get("lease") or {}).get("member"),
                                      "approved": bool(t["approval"]),
+                                     "waiting_on": waiting_on(state, t),
+                                     "version_problems": version_problems(state, t, t["status"] == "done"),
+                                     "blocked_reason": t.get("blocked_reason") if t["status"] == "blocked" else None,
                                      "effective_done": effective_done(state, t["id"])}
                                     for t in state["tasks"].values()]}
         else:
