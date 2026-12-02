@@ -103,6 +103,13 @@
       "member": "zuoqing098",
       "operation": "revise",
       "task": "P04b"
+    },
+    {
+      "at": "2026-12-02T08:45:05+00:00",
+      "id": "5ebb9458c3f84b3e8e4ff9cfb5dfae94",
+      "member": "zuoqing098",
+      "operation": "revise",
+      "task": "P05"
     }
   ],
   "format": 1,
@@ -113,7 +120,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 15,
+  "revision": 16,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -344,7 +351,8 @@
       "acceptance": [
         "输入与产出行数和排除计数闭合，实际数据上的唯一性、时点、非负时长、标签及覆盖核验通过，或记录阻断差异。",
         "同一已核验输入和配置可复建同口径分析表；公开清单不含个人绝对路径、原始评论、用户标识或逐行样本。",
-        "记录真实扫描范围和样本规模；运行超出工作块时先交接可复现检查点和运行状态。"
+        "记录真实扫描范围和样本规模；运行超出工作块时先交接可复现检查点和运行状态。",
+        "交接的统一字段、版本、质量清单和重建命令与 P03 一致。若来源或字段语义需要变更，先登记证据并暂停，按实际影响修订 P03 及相关任务。"
       ],
       "approval": null,
       "checkpoint": null,
@@ -352,7 +360,7 @@
       "completion": null,
       "contributors": [],
       "deliverables": [
-        "使用 P02 已验证的环境和 P03 样本配置，以正式数据生成组内本地 reviews.csv；沿用已有流式导入入口。",
+        "根据 P03 验收的数据来源和样本配置，使用 P02 复验的环境生成组内本地 reviews.csv。来源兼容时复用原流式入口。已验收来源需要其他格式时，可用独立的 formal_import 入口按同一契约转换。",
         "在 reports/formal/data/ 保存脱敏的导入清单、覆盖和排除流转统计，登记数据与配置指纹、扫描范围、复验命令和约定的相对输出路径。",
         "交给 P06/P07/P08a 相同的分析表版本、字段、纳入单位、权重规则与质量报告。"
       ],
@@ -372,10 +380,13 @@
       "produces": {
         "analysis_data": "v1"
       },
+      "revision_reason": "按已确认的滚动计划，根据 P03 验收后的来源选导入入口。P06、P07 和 P08a 继续消费约定的分析表。接手先核对数据契约。",
       "scopes": [
         "steam_project/import_2021.py",
         "tests/test_import_2021.py",
-        "reports/formal/data/"
+        "reports/formal/data/",
+        "steam_project/formal_import.py",
+        "tests/test_formal_import.py"
       ],
       "status": "ready",
       "submission": null,
