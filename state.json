@@ -61,6 +61,13 @@
       "member": "zuoqing098",
       "operation": "add",
       "task": "P06"
+    },
+    {
+      "at": "2026-12-02T08:35:45+00:00",
+      "id": "0206434c54d94a8cb37594c47cf88e06",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P07"
     }
   ],
   "format": 1,
@@ -71,7 +78,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 9,
+  "revision": 10,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -375,6 +382,45 @@
       "status": "ready",
       "submission": null,
       "title": "发布连续时长的描述性结果和覆盖证据"
+    },
+    "P07": {
+      "acceptance": [
+        "各阈值下四格计数与有效分母闭合，阈值等值、缺失与时长间隔的计算规则可复验。",
+        "规则全列，说明阈值敏感性与中性象限名称，数据不支持的动机推断不作为结论。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "按 P04a 的主阈值、并列和对照阈值规则，在 P05 的同一分析版本计算四格计数、比例和覆盖。",
+        "将汇总表、阈值敏感性说明与运行清单放入 reports/formal/quadrants/，供 P11 和展示使用。",
+        "复用现有四象限统计逻辑，在独立运行目录产生并核对所需结果。"
+      ],
+      "deps": [
+        "P04a",
+        "P05"
+      ],
+      "estimate_minutes": 60,
+      "handoff": null,
+      "id": "P07",
+      "inputs": {
+        "analysis_data": "v1",
+        "research_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "quadrant_results": "v1"
+      },
+      "scopes": [
+        "reports/formal/quadrants/",
+        "steam_project/formal_quadrants.py",
+        "tests/test_formal_quadrants.py"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "发布四象限统计与阈值敏感性"
     }
   },
   "versions": {}
