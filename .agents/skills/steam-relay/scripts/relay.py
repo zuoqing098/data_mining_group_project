@@ -110,6 +110,29 @@ def waiting_on(state, task):
     return [dep for dep in task["deps"] if not effective_done(state, dep)]
 
 
+def task_summary(state, task):
+    return {
+        "id": task["id"],
+        "title": task["title"],
+        "status": task["status"],
+        "holder": (task.get("lease") or {}).get("member"),
+        "approved": bool(task["approval"]),
+        "waiting_on": waiting_on(state, task),
+        "version_problems": version_problems(state, task, task["status"] == "done"),
+        "blocked_reason": task.get("blocked_reason") if task["status"] == "blocked" else None,
+        "effective_done": effective_done(state, task["id"]),
+    }
+
+
+def downstream_tasks(state, upstream):
+    return [
+        task_summary(state, task)
+        for task in state["tasks"].values()
+        if task["id"] != upstream["id"]
+        and (upstream["id"] in task["deps"] or upstream["produces"].keys() & task["inputs"].keys())
+    ]
+
+
 def validate_graph(state):
     def visit(task_id, path):
         require(task_id in state["tasks"], f"Unknown dependency: {task_id}")
@@ -400,7 +423,8 @@ def transition(repo, state, args):
                     completion={"by": member, "at": now(), "main_sha": main_sha,
                                 "evidence": evidence})
         state["versions"].update(task["produces"])
-        return {"task": task, "published_versions": task["produces"]}
+        return {"task": task, "published_versions": task["produces"],
+                "downstream": downstream_tasks(state, task)}
 
     if op == "recover":
         require(task["status"] in HELD, "Recover only an interrupted active/reviewing session.")
@@ -516,17 +540,11 @@ def main(argv=None):
                 t = task_of(state, args.task)
                 result = {"task": t, "effective_done": effective_done(state, args.task),
                           "waiting_on": waiting_on(state, t),
-                          "version_problems": version_problems(state, t, t["status"] == "done")}
+                          "version_problems": version_problems(state, t, t["status"] == "done"),
+                          "downstream": downstream_tasks(state, t)}
             else:
                 result = {"revision": state["revision"], "versions": state["versions"],
-                          "tasks": [{"id": t["id"], "title": t["title"], "status": t["status"],
-                                     "holder": (t.get("lease") or {}).get("member"),
-                                     "approved": bool(t["approval"]),
-                                     "waiting_on": waiting_on(state, t),
-                                     "version_problems": version_problems(state, t, t["status"] == "done"),
-                                     "blocked_reason": t.get("blocked_reason") if t["status"] == "blocked" else None,
-                                     "effective_done": effective_done(state, t["id"])}
-                                    for t in state["tasks"].values()]}
+                          "tasks": [task_summary(state, t) for t in state["tasks"].values()]}
         else:
             result = mutate(repo, args)
         print(json.dumps(result, ensure_ascii=False, indent=2))

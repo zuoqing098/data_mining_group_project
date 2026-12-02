@@ -101,6 +101,8 @@ python .agents/skills/steam-relay/scripts/relay.py complete T01 --member m2 --ev
 
 工具确认有效同伴批准、代码分支未改变、检查点已进入远端 main、输入/依赖版本有效、合并后证据结构与 SHA 正确，然后登记 `done` 并发布本任务 `produces` 版本。它不能证明证据中所写的命令真的执行过。
 
+`complete` 返回的 `downstream` 列出直接依赖该任务或消费其产出键的卡片，包含等待的上游和版本缺口。也可用 `status --task T01` 随时查询。根据实际交付选择接续、`revise` 或登记短探查。
+
 合并后验证失败时保留失败记录，不执行 complete。可以重新领取审查并退回修改，或登记明确修复任务；受影响依赖不应继续开展。原批准与提交仍可在状态分支历史追溯。
 
 ## 任务规格与版本
@@ -119,7 +121,7 @@ python .agents/skills/steam-relay/scripts/relay.py complete T01 --member m2 --ev
 python .agents/skills/steam-relay/scripts/relay.py revise --member m2 --spec 更新后的任务文件 --reason 变更原因
 ```
 
-它不清除已有检查点。接手后应确认旧代码与新版本的兼容性。已经 done 的任务保留历史，另建迁移任务。
+`revise` 读取完整规格，填写时保留仍有效的字段。暂停任务会接续已有检查点，接手时要核对旧改动能否用于新范围。目标改到无法接续时另建任务。已有 `done` 记录保留供追溯。方向待决时可按 [探查卡模板](../assets/task-probe.example.json) 改写并登记，先换成唯一 ID、真实问题、依赖和文件范围。
 
 ## 网络异常与显式恢复
 
