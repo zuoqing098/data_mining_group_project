@@ -277,9 +277,15 @@ def transition(repo, state, args):
         spec = validate_spec(read_json(args.spec))
         if op == "add":
             require(spec["id"] not in state["tasks"], "Task already exists.")
-            task = {**spec, "status": "ready", "checkpoint": None, "code_branch": None,
+            blocked_reason = args.blocked_reason
+            require(blocked_reason is None or nonempty(blocked_reason),
+                    "An initial block needs a specific reason.")
+            task = {**spec, "status": "blocked" if blocked_reason else "ready",
+                    "checkpoint": None, "code_branch": None,
                     "lease": None, "handoff": None, "submission": None, "approval": None,
                     "contributors": [], "completion": None}
+            if blocked_reason:
+                task["blocked_reason"] = blocked_reason
             state["tasks"][spec["id"]] = task
         else:
             task = task_of(state, spec["id"])
@@ -457,6 +463,8 @@ def parser():
         s = sub.add_parser(name)
         s.add_argument("--member", required=True)
         s.add_argument("--spec", required=True)
+        if name == "add":
+            s.add_argument("--blocked-reason", help="Register a task that cannot be claimed yet.")
         if name == "revise":
             s.add_argument("--reason", required=True)
     for name in ("claim", "pause", "block", "unblock", "submit", "begin-review", "approve",

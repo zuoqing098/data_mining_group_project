@@ -70,23 +70,15 @@ python -m steam_project.analysis --input data/processed/ucsd-v1/reviews.csv --ou
 
 1. 克隆共享仓库并在仓库目录打开 agent。Codex 从仓库内的 `.agents/skills/steam-relay/` 发现 skill。成员也可以输入 `$steam-relay`，或让其他 agent 直接读取 [SKILL.md](.agents/skills/steam-relay/SKILL.md)。
 2. Skill 随这个仓库获取和更新。安装范围限定在项目目录。每人准备 Python 3.11–3.13 和 Git，使用自己的账号。
-3. 仓库所有者收到用户名后邀请组员。成员确认推送权限和四个固定成员 ID 后，由所有者或指定成员初始化一次任务状态，再按当前进展分批添加与调整任务。
+3. 使用自己的 GitHub 账号接受仓库邀请。按 [HANDOFF.md](HANDOFF.md) 查询当前任务，先查看受阻原因和领取条件。
 
 ```text
 git clone https://github.com/zuoqing098/data_mining_group_project.git
-```
-
-确定名单后按需登记三张启动任务卡。`P00` 按 `final.pdf` 核查规模与交付，`P01` 验证正式来源、时点与数据覆盖，`P02` 验证运行环境。后续工作按实际进展增补或修订。
-
-```text
-python .agents/skills/steam-relay/scripts/relay.py init --members m1 m2 m3 m4 --member m1
-python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-course-requirements.json
-python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-data-audit.json
-python .agents/skills/steam-relay/scripts/relay.py add --member m1 --spec .agents/skills/steam-relay/assets/task-environment.json
+cd data_mining_group_project
 python .agents/skills/steam-relay/scripts/relay.py status
 ```
 
-将上述 `m1 m2 m3 m4` 换成真实成员 ID。`relay-state` 是独立协调分支，不要合并到 `main`。初始化后的任务仍需实际数据、课程材料或环境条件才能开展；缺少条件就记录阻塞，不能凭空补齐。
+首批任务为 P00 课程要求复核、P01 正式数据审计、P02 环境复验。成员按当前状态接手，后续任务按进展增补或修订。 [实时任务记录](https://github.com/zuoqing098/data_mining_group_project/blob/relay-state/state.json)
 
 每人可以直接给自己的 agent：
 

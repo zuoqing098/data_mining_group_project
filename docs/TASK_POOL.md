@@ -2,11 +2,11 @@
 
 ## 1. 这是一份候选工作图，不是实时状态
 
-本文件把 [研究设计](RESEARCH_DESIGN.md) 拆成可验收成果。四名成员不分固定岗位，可以实施、接续和审查不同任务。**此处的编号与依赖是建议，不表示任务已创建、已领取或已完成；远端 `relay-state` 尚未由本文初始化或修改。** 实际状态、检查点、占用与交接必须查询协调脚本。
+本文件把 [研究设计](RESEARCH_DESIGN.md) 拆成可验收成果。四名成员不分固定岗位，可以实施、接续和审查不同任务。实际任务状态、检查点、占用与交接以远端 `relay-state` 为准。按 [接手入口](../HANDOFF.md) 查询各任务的实际进度。
 
 下列任务在数据审计、成员 ID 与目录框架确认后，转换成任务 JSON 并分批添加。课程要求现已从用户提供的 `final.pdf` 第 1 页取得，仓库内统一引用 [课程要求与出处](course/REQUIREMENTS.md)。不要为“任务列表完整”一次性把有缺条件的工作都标为可执行。原始任务、后续更正和课程约束优先于自设清单；验收通过还须另一真实成员审查、普通合并、远端 `main` 检查和完成登记。
 
-已有三张可编辑启动卡。完成成员登记后按实际条件选用。 [P00 课程要求](../.agents/skills/steam-relay/assets/task-course-requirements.json) · [P01 数据复核](../.agents/skills/steam-relay/assets/task-data-audit.json) · [P02 环境复验](../.agents/skills/steam-relay/assets/task-environment.json)
+首批登记 P00、P01 和 P02。阻塞原因与领取条件见 [远端任务记录](https://github.com/zuoqing098/data_mining_group_project/blob/relay-state/state.json)。后续卡片可以分批增补或修订。启动卡模板如下。 [P00 课程要求](../.agents/skills/steam-relay/assets/task-course-requirements.json) · [P01 数据复核](../.agents/skills/steam-relay/assets/task-data-audit.json) · [P02 环境复验](../.agents/skills/steam-relay/assets/task-environment.json)
 
 任务一般拆到约 30–90 分钟可交付或清楚暂停；这只是拆解建议，不是工期承诺。长计算拆成实现、启动与登记、结果核验、解释四种工作，不把正在运行的进程当作 Git 同步成果。
 

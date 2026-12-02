@@ -18,6 +18,8 @@ python .agents/skills/steam-relay/scripts/relay.py status
 
 默认远端为 `origin`，代码主分支为 `main`。其他名称可在初始化时指定 `--main`；全局参数 `--repo`、`--remote` 写在子命令前。初始化只创建独立状态分支；不会改变当前检出分支或索引。
 
+任务所需材料或代码基线尚不可用时，登记时加 `--blocked-reason`，写清障碍和解除条件。此时任务没有领取人或检查点，成员可用 `status --task` 查询。确认条件满足后用 `unblock` 释放。
+
 ## 领取与接手
 
 ```text
