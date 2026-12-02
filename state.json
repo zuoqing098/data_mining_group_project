@@ -5,6 +5,13 @@
       "id": "78d01871657e4ec9874def5cce23ab3a",
       "member": "zuoqing098",
       "operation": "init"
+    },
+    {
+      "at": "2026-12-02T08:25:28+00:00",
+      "id": "09aec9d28b8542adabeb811f49e7265a",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P00"
     }
   ],
   "format": 1,
@@ -15,7 +22,46 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 1,
-  "tasks": {},
+  "revision": 2,
+  "tasks": {
+    "P00": {
+      "acceptance": [
+        "另一真实成员可对照 final.pdf 第1页复核全部要求；不再把已取得课程说明写成未知",
+        "展示日期与时长、问答时长、10%和35%权重准确；报告日期明确保留暂定，不擅自升级为正式通知",
+        "99M未被擅自解释成99MB、99MiB或9900万条；原始规模证据与分析样本范围分开，不添加所有实验必须全量的要求",
+        "建模、模型简要原理和实施、效果评估及对比、结果可解释性均标为必需；纯探索与四象限图不能代替",
+        "展示与最终报告均逐条覆盖内容清单并注明真实成员实际分工；动态接力不等于省略最终贡献说明",
+        "课程明确要求、小组自行决定和未说明事项分别记录；内部日期不冒充课程规定，未有研究结果不填造统计或模型表现"
+      ],
+      "approval": null,
+      "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 开工前确认领取者可以查阅 final.pdf。",
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "docs/course/REQUIREMENTS.md：以用户提供的 final.pdf 第1页为唯一课程依据，逐条保留原文含义与出处",
+        "记录总成绩45%=团队展示10%+最终报告35%；展示2026-12-15，约7–8分钟展示与3–4分钟问答；报告暂定2027-01-09",
+        "记录真实数据集大于99M要求及单位、压缩/解压口径尚未说明的歧义；关联实际来源、字节大小与记录数证据，待确认时不宣称满足",
+        "建立展示和报告的双份内容映射：标题摘要、背景动机意义、问题、数据来源构成字段、预处理探索、建模原理实施、效果评价对比解释、结论不足改进、实践价值展望、各成员实际分工",
+        "区分课程日期与建议内部里程碑，列出尚未知的提交格式、确切提交时间和具体授课方法等信息"
+      ],
+      "deps": [],
+      "estimate_minutes": 45,
+      "handoff": null,
+      "id": "P00",
+      "inputs": {},
+      "lease": null,
+      "produces": {
+        "course_requirements": "v1"
+      },
+      "scopes": [
+        "docs/course/"
+      ],
+      "status": "blocked",
+      "submission": null,
+      "title": "核对 final.pdf 并登记课程要求、时间与交付门槛"
+    }
+  },
   "versions": {}
 }
