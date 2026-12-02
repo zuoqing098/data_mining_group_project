@@ -68,6 +68,13 @@
       "member": "zuoqing098",
       "operation": "add",
       "task": "P07"
+    },
+    {
+      "at": "2026-12-02T08:35:52+00:00",
+      "id": "17e51effca904484aea153b8e3a3632c",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08a"
     }
   ],
   "format": 1,
@@ -78,7 +85,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 10,
+  "revision": 11,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -421,6 +428,46 @@
       "status": "ready",
       "submission": null,
       "title": "发布四象限统计与阈值敏感性"
+    },
+    "P08a": {
+      "acceptance": [
+        "在实际分析表上复现划分并检查按协议隔离的用户或游戏没有跨集合，同一输入生成稳定指纹。",
+        "指标、正负类、极端情况与评估协议一致，评分接口使用简单可核验结果复验，无逐行预测或 ID 上库。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "复用已有分组划分和指标逻辑，按 P04b 及 P05 实现可复现的划分和统一评分入口；保存可在组内重建的划分。",
+        "给 P08b1/P08b2 同一分析表、划分指纹、种子和评分接口，明确训练、验证和最终测试的使用方式。",
+        "在 reports/formal/evaluation/ 保存版本、重建命令、划分计数、类别覆盖和无泄漏检查的聚合证据。"
+      ],
+      "deps": [
+        "P04b",
+        "P05"
+      ],
+      "estimate_minutes": 80,
+      "handoff": null,
+      "id": "P08a",
+      "inputs": {
+        "analysis_data": "v1",
+        "evaluation_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "evaluation_runner": "v1",
+        "model_split": "v1"
+      },
+      "scopes": [
+        "steam_project/formal_evaluation.py",
+        "tests/test_formal_evaluation.py",
+        "reports/formal/evaluation/"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "实现统一划分与评价入口"
     }
   },
   "versions": {}
