@@ -110,6 +110,13 @@
       "member": "zuoqing098",
       "operation": "revise",
       "task": "P05"
+    },
+    {
+      "at": "2026-12-08T11:15:45+00:00",
+      "id": "736bf17e007341ea9b92e2bafc5523ab",
+      "member": "zheruizhang1018",
+      "operation": "unblock",
+      "task": "P01"
     }
   ],
   "format": 1,
@@ -120,7 +127,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 16,
+  "revision": 17,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -186,6 +193,7 @@
       "produces": {
         "raw_data": "v1"
       },
+      "resolution": "PR #1 已合并到 main（7b1e0b6），框架进入 main；正式数据已取得 Steam 2021 parquet 分片并完成校验",
       "scopes": [
         "docs/DATA_AUDIT.md",
         "docs/DATA_CONTRACT.md",
@@ -193,7 +201,7 @@
         "steam_project/audit.py",
         "tests/test_audit.py"
       ],
-      "status": "blocked",
+      "status": "ready",
       "submission": null,
       "title": "核验正式 Steam 数据来源、规模、评价时点与覆盖"
     },
