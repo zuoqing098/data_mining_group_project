@@ -5,5 +5,7 @@ scikit-learn==1.7.2
 statsmodels==0.14.5
 patsy==1.0.1
 matplotlib==3.10.6
-pyarrow==21.0.0
+# pyarrow 21 publishes no cp314 wheels; Python 3.14 needs 23 or newer.
+pyarrow==21.0.0; python_version < "3.14"
+pyarrow>=23; python_version >= "3.14"
 pytest>=8,<10
