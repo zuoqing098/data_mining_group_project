@@ -288,13 +288,216 @@ def ucsd_v2_prefix(path, output):
     (output / 'audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
+STEAM2021_SOURCE = {
+    'dataset': 'Steam Reviews Dataset 2021 (najzeko, Kaggle) via HuggingFace mirror',
+    'page': 'https://www.kaggle.com/datasets/najzeko/steam-reviews-2021',
+    'mirror': 'https://huggingface.co/datasets/GianLucaSpagnolo/Steam_Reviews_Dataset_2021',
+    'parquet_url': 'https://huggingface.co/datasets/GianLucaSpagnolo/Steam_Reviews_Dataset_2021/resolve/refs%2Fconvert%2Fparquet/default/train',
+    'license': 'not stated on the mirror page; confirm before redistribution',
+    'original_archive_bytes': 7771724101,
+    'original_archive_note': 'zip size reported by the mirror API for Steam_Reviews_Dataset_2021.zip',
+}
+
+PLAYTIME_EDGES_HOURS = [0, 1, 2, 5, 10, 20, 50, 100, 500, 1000, 5000, math.inf]
+
+
+def sha256_file(path, chunk=1 << 22):
+    import hashlib
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for block in iter(lambda: stream.read(chunk), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def steam2021(directory, output):
+    """Stream every parquet shard: source scale, coverage, label and time semantics."""
+    import numpy as np
+    import pandas as pd
+    import pyarrow.parquet as pq
+
+    directory = Path(directory)
+    shards = sorted(directory.glob('*.parquet'))
+    if not shards:
+        raise SystemExit('no parquet shards under %s' % directory)
+
+    numeric = ['timestamp_created', 'timestamp_updated', 'votes_helpful', 'votes_funny',
+               'comment_count', 'author.num_games_owned', 'author.num_reviews',
+               'author.playtime_forever', 'author.playtime_at_review']
+    flags = ['recommended', 'steam_purchase', 'received_for_free', 'written_during_early_access']
+    columns = ['review_id', 'author.steamid', 'app_id', 'language', 'app_name'] + numeric + flags
+
+    totals = Counter()
+    nulls = Counter()
+    languages = Counter()
+    year_counts = {}
+    files = []
+    app_frames = []
+    id_chunks, user_chunks, playtime_chunks, rec_chunks = [], [], [], []
+    created_min = created_max = updated_min = updated_max = None
+
+    for shard in shards:
+        frame = pq.read_table(shard, columns=columns).to_pandas()
+        files.append({'file': shard.name, 'bytes': shard.stat().st_size,
+                      'rows': int(len(frame)), 'sha256': sha256_file(shard)})
+        totals['rows'] += len(frame)
+        for column in columns:
+            nulls[column] += int(frame[column].isna().sum())
+        for flag in flags:
+            totals[flag + '_true'] += int(frame[flag].fillna(False).sum())
+        languages.update(frame['language'].fillna('missing').value_counts().to_dict())
+        created = pd.to_numeric(frame['timestamp_created'], errors='coerce')
+        updated = pd.to_numeric(frame['timestamp_updated'], errors='coerce')
+        if created.notna().any():
+            created_min = int(created.min()) if created_min is None else min(created_min, int(created.min()))
+            created_max = int(created.max()) if created_max is None else max(created_max, int(created.max()))
+        if updated.notna().any():
+            updated_min = int(updated.min()) if updated_min is None else min(updated_min, int(updated.min()))
+            updated_max = int(updated.max()) if updated_max is None else max(updated_max, int(updated.max()))
+        year = pd.to_datetime(created, unit='s', errors='coerce', utc=True).dt.year
+        year_stats = (pd.DataFrame({'year': year, 'rec': frame['recommended'].fillna(False).astype(int)})
+                      .groupby('year', dropna=True)['rec'].agg(['size', 'sum']))
+        for year_value, stat in year_stats.iterrows():
+            previous = year_counts.get(year_value, (0, 0))
+            year_counts[year_value] = (int(previous[0]) + int(stat['size']), int(previous[1]) + int(stat['sum']))
+        forever = pd.to_numeric(frame['author.playtime_forever'], errors='coerce')
+        at_review = pd.to_numeric(frame['author.playtime_at_review'], errors='coerce')
+        totals['forever_gt_at_review'] += int((forever > at_review).sum())
+        totals['forever_eq_at_review'] += int((forever == at_review).sum())
+        totals['forever_lt_at_review'] += int((forever < at_review).sum())
+        totals['timestamp_changed'] += int((frame['timestamp_created'] != frame['timestamp_updated']).sum())
+        id_chunks.append(frame['review_id'].to_numpy())
+        user_chunks.append(frame['author.steamid'].to_numpy())
+        playtime_chunks.append(at_review.to_numpy())
+        rec_chunks.append(frame['recommended'].fillna(False).to_numpy().astype(bool))
+        app_frames.append(frame.groupby('app_id').agg(
+            app_name=('app_name', 'first'),
+            reviews=('review_id', 'size'),
+            recommended=('recommended', 'sum'),
+            zero_playtime=('author.playtime_at_review', lambda s: int((s.fillna(-1) == 0).sum())),
+            playtime_sum=('author.playtime_at_review', 'sum'),
+        ).reset_index())
+
+    apps = pd.concat(app_frames).groupby('app_id').agg(
+        app_name=('app_name', 'first'),
+        reviews=('reviews', 'sum'),
+        recommended=('recommended', 'sum'),
+        zero_playtime=('zero_playtime', 'sum'),
+        playtime_sum=('playtime_sum', 'sum'),
+    ).reset_index()
+    apps['nonrecommended'] = apps['reviews'] - apps['recommended']
+    apps['recommend_rate'] = apps['recommended'] / apps['reviews']
+    apps['review_share'] = apps['reviews'] / apps['reviews'].sum()
+    apps['mean_playtime_hours'] = apps['playtime_sum'] / apps['reviews'] / 60.0
+    apps = apps.sort_values('reviews', ascending=False)
+
+    review_ids = np.concatenate(id_chunks)
+    users = np.concatenate(user_chunks)
+    playtime = np.concatenate(playtime_chunks)
+    recommended = np.concatenate(rec_chunks)
+    unique_ids, id_counts = np.unique(review_ids, return_counts=True)
+    valid_hours = playtime[np.isfinite(playtime) & (playtime >= 0)] / 60.0
+    edges = PLAYTIME_EDGES_HOURS
+    if len(valid_hours):
+        index = np.digitize(valid_hours, edges[1:-1])
+        bin_counts = np.bincount(index, minlength=len(edges) - 1)
+        rec_mask = recommended[np.isfinite(playtime) & (playtime >= 0)]
+        bin_rec = np.bincount(index, weights=rec_mask.astype(float), minlength=len(edges) - 1)
+    else:
+        bin_counts = np.zeros(len(edges) - 1, dtype=int)
+        bin_rec = np.zeros(len(edges) - 1)
+
+    def label(low, high):
+        return ('<1h' if high == 1 else ('>=5,000h' if high == math.inf else '%g-%gh' % (low, high)))
+
+    bins = [{'bin': label(low, high), 'low_hours': low, 'high_hours': (None if high == math.inf else high),
+             'reviews': int(bin_counts[i]), 'recommended': int(bin_rec[i]),
+             'recommend_rate': (float(bin_rec[i]) / bin_counts[i] if bin_counts[i] else None)}
+            for i, (low, high) in enumerate(zip(edges[:-1], edges[1:]))]
+
+    quantiles = {}
+    if len(valid_hours):
+        for q in (0, .25, .5, .75, .9, .99, 1):
+            quantiles[str(q)] = float(np.quantile(valid_hours, q))
+
+    years = [{'year': int(year), 'reviews': int(year_counts[year][0]),
+              'recommended': int(year_counts[year][1]),
+              'recommend_rate': (float(year_counts[year][1]) / year_counts[year][0] if year_counts[year][0] else None)}
+             for year in sorted(k for k in year_counts if pd.notna(k))]
+
+    total_bytes = sum(f['bytes'] for f in files)
+    report = {
+        'source': STEAM2021_SOURCE,
+        'retrieved_at_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'scope': 'all downloaded parquet shards of the mirror conversion',
+        'files': files,
+        'scale': {
+            'shards': len(files),
+            'parquet_bytes': total_bytes,
+            'parquet_mb': round(total_bytes / 1e6, 1),
+            'parquet_mib': round(total_bytes / 2 ** 20, 1),
+            'rows': int(totals['rows']),
+            'original_zip_bytes': STEAM2021_SOURCE['original_archive_bytes'],
+            'course_threshold_note': 'final.pdf states >99M; unit (MB, MiB, or million rows) is not defined, so no unit is assumed here',
+        },
+        'records': {
+            'distinct_review_id': int(len(unique_ids)),
+            'duplicate_review_id_rows': int(len(review_ids) - len(unique_ids)),
+            'distinct_users': int(len(np.unique(users))),
+            'distinct_apps': int(len(apps)),
+        },
+        'labels': {
+            'recommended_true': int(totals['recommended_true']),
+            'recommended_false': int(totals['rows'] - totals['recommended_true']),
+            'recommend_rate': float(totals['recommended_true']) / totals['rows'] if totals['rows'] else None,
+        },
+        'playtime': {
+            'field_used_for_analysis': 'author.playtime_at_review',
+            'unit': 'minutes (as stored); converted to hours in analysis',
+            'valid_rows': int(len(valid_hours)),
+            'invalid_rows': int(len(playtime) - len(valid_hours)),
+            'zero_minutes_rows': int((playtime == 0).sum()),
+            'negative_or_missing_rows': int((~np.isfinite(playtime)).sum() + (playtime < 0).sum()),
+            'hour_quantiles': quantiles,
+            'forever_gt_at_review': int(totals['forever_gt_at_review']),
+            'forever_eq_at_review': int(totals['forever_eq_at_review']),
+            'forever_lt_at_review': int(totals['forever_lt_at_review']),
+        },
+        'time': {
+            'created_utc': [iso_timestamp(created_min), iso_timestamp(created_max)],
+            'updated_utc': [iso_timestamp(updated_min), iso_timestamp(updated_max)],
+            'timestamp_changed_rows': int(totals['timestamp_changed']),
+            'note': 'created is the review post time; updated changes when a review is edited. Both are UTC seconds.',
+        },
+        'flags': {flag + '_true': int(totals[flag + '_true']) for flag in flags},
+        'nulls': {column: int(count) for column, count in sorted(nulls.items())},
+        'research_notes': [
+            'author.playtime_at_review is recorded at review time; author.playtime_forever is the snapshot value and must not be used as the event-time variable.',
+            'recommended is the binary Steam vote, not a rating scale and not text sentiment.',
+            'the mirror conversion supplies the same columns as the original CSV; the original archive is 7,771,724,101 bytes.',
+            'coverage is limited to reviews the mirror contains; deleted or filtered reviews are not observable.',
+        ],
+    }
+    output.mkdir(parents=True, exist_ok=True)
+    (output / 'audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    apps.to_csv(output / 'apps.csv', index=False, encoding='utf-8')
+    pd.DataFrame(bins).to_csv(output / 'playtime_bins.csv', index=False, encoding='utf-8')
+    pd.DataFrame(years).to_csv(output / 'years.csv', index=False, encoding='utf-8')
+    pd.DataFrame(files).to_csv(output / 'files.csv', index=False, encoding='utf-8')
+    pd.DataFrame([{'language': k, 'reviews': v} for k, v in languages.most_common()]).to_csv(
+        output / 'languages.csv', index=False, encoding='utf-8')
+    print(json.dumps({'rows': report['scale']['rows'], 'apps': report['records']['distinct_apps'],
+                      'recommend_rate': report['labels']['recommend_rate'],
+                      'parquet_mb': report['scale']['parquet_mb']}, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', choices=['ucsd', 'valve', 'ucsd-v2-prefix'])
+    parser.add_argument('source', choices=['ucsd', 'valve', 'ucsd-v2-prefix', 'steam2021'])
     parser.add_argument('--input', required=True, type=Path, help='UCSD v1 directory, Valve capture, or UCSD v2 gzip prefix')
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args()
-    {'ucsd': ucsd, 'valve': valve, 'ucsd-v2-prefix': ucsd_v2_prefix}[args.source](args.input, args.out)
+    {'ucsd': ucsd, 'valve': valve, 'ucsd-v2-prefix': ucsd_v2_prefix, 'steam2021': steam2021}[args.source](args.input, args.out)
 
 
 if __name__ == '__main__':
