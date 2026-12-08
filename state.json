@@ -117,6 +117,13 @@
       "member": "zheruizhang1018",
       "operation": "unblock",
       "task": "P01"
+    },
+    {
+      "at": "2026-12-08T11:16:00+00:00",
+      "id": "285c3b4220214b44be78cad06c4431e1",
+      "member": "zheruizhang1018",
+      "operation": "claim",
+      "task": "P01"
     }
   ],
   "format": 1,
@@ -127,7 +134,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 17,
+  "revision": 18,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -178,7 +185,9 @@
       "checkpoint": null,
       "code_branch": null,
       "completion": null,
-      "contributors": [],
+      "contributors": [
+        "zheruizhang1018"
+      ],
       "deliverables": [
         "记录正式数据的确切来源、版本、实际压缩与解压字节数、记录数及可复查证据",
         "核验评价时长、累计时长、推荐标签、时间及 ID 的口径，并报告按游戏、时期和标签的覆盖、缺失与异常",
@@ -189,7 +198,13 @@
       "handoff": null,
       "id": "P01",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "branch": "work/P01/4d70870768294ba3",
+        "claimed_at": "2026-12-08T11:16:00+00:00",
+        "member": "zheruizhang1018",
+        "start_sha": "7b1e0b64402539e787ea6a429515611bcf856e2c",
+        "token": "4d70870768294ba38050434944707209"
+      },
       "produces": {
         "raw_data": "v1"
       },
@@ -201,7 +216,7 @@
         "steam_project/audit.py",
         "tests/test_audit.py"
       ],
-      "status": "ready",
+      "status": "active",
       "submission": null,
       "title": "核验正式 Steam 数据来源、规模、评价时点与覆盖"
     },
