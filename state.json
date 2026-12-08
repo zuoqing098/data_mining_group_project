@@ -124,6 +124,13 @@
       "member": "zheruizhang1018",
       "operation": "claim",
       "task": "P01"
+    },
+    {
+      "at": "2026-12-08T11:22:11+00:00",
+      "id": "6cd16db11c804ca48e97170fb889e0fd",
+      "member": "zheruizhang1018",
+      "operation": "submit",
+      "task": "P01"
     }
   ],
   "format": 1,
@@ -134,7 +141,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 18,
+  "revision": 19,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -182,8 +189,8 @@
       ],
       "approval": null,
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 还需取得可核验的正式数据文件及来源版本；试采或预览不能完成本卡。",
-      "checkpoint": null,
-      "code_branch": null,
+      "checkpoint": "32d18b31dcc42d0ac99308e561736250bc7efde4",
+      "code_branch": "work/P01/4d70870768294ba3",
       "completion": null,
       "contributors": [
         "zheruizhang1018"
@@ -195,16 +202,137 @@
       ],
       "deps": [],
       "estimate_minutes": 60,
-      "handoff": null,
+      "handoff": {
+        "arrival_notice": "P01 本次范围内已完成：正式数据完整性、字段口径、覆盖与缺失均已登记，证据可复算。仍未核实的是镜像与原始 CSV 的逐值一致性、数据许可、重复 review_id 成因与 2042 年异常时间戳，这些已写入 limitations 并留给 P03/P05。下一步 P03 可用 docs/data/steam2021/apps.csv 与 audit.json 固定字段契约与正式样本方案。",
+        "checks": [
+          {
+            "command": "python -m pytest -q",
+            "exit_code": 0,
+            "result": "48 passed"
+          },
+          {
+            "command": "python -m steam_project.audit steam2021 --input data/raw/steam2021 --out docs/data/steam2021",
+            "exit_code": 0,
+            "result": "rows=21,747,371 apps=315 recommend_rate=0.874708 parquet_mb=4578.3"
+          },
+          {
+            "command": "逐分片 pyarrow.parquet.ParquetFile 校验",
+            "exit_code": 0,
+            "result": "17/17 可读，行数合计 21,747,371，与镜像公布行数一致"
+          },
+          {
+            "command": "manual: 复核 docs/DATA_AUDIT.md 新增节与 docs/data/steam2021/audit.json 一致",
+            "exit_code": 0,
+            "result": "数字一致；99M 未换算、未宣称满足"
+          }
+        ],
+        "completed": [
+          "完整扫描 17 个 parquet 分片（21,747,371 行），登记每片字节数与 SHA-256（docs/data/steam2021/files.csv）",
+          "在 docs/DATA_AUDIT.md 增加“正式数据核验”一节：来源版本、规模、99M 口径歧义、字段与时间口径、覆盖缺失异常",
+          "新增 steam_project.audit steam2021 子命令与 1 项 parquet 测试；48 项测试通过",
+          "输出 docs/data/steam2021/：audit.json、apps.csv、playtime_bins.csv、years.csv、languages.csv、files.csv"
+        ],
+        "input_versions": {},
+        "limitations": [
+          "镜像 parquet 与 Kaggle 原始 CSV 未做逐值比对，只核对字段、行数与列语义",
+          "数据许可未在镜像页声明，公开再分发前需确认",
+          "重复 review_id 的成因（重复抓取或更新）未确认，留待 P03/P05 定去重规则",
+          "timestamp_updated 存在 2042 年等异常值，需在时间敏感性检查处理",
+          "本次只审计数据，未生成分析表，也未运行任何关系或建模分析"
+        ],
+        "next_commands": [
+          "python -m steam_project.audit steam2021 --input data/raw/steam2021 --out docs/data/steam2021",
+          "python -m pytest -q"
+        ],
+        "remaining": [],
+        "upload_review": {
+          "acceptance_results": [
+            {
+              "criterion": "实际文件、来源版本、数据行数和覆盖统计可复查",
+              "evidence": "files.csv 含逐片 SHA-256 与字节数；audit.json 含行数与应用数",
+              "status": "passed"
+            },
+            {
+              "criterion": "评价时与累计时长差异明确",
+              "evidence": "19,276,188 / 2,439,311 / 6,188 三组计数",
+              "status": "passed"
+            },
+            {
+              "criterion": "99M 未被擅自换算",
+              "evidence": "文档只并列两种口径并声明不宣称满足",
+              "status": "passed"
+            }
+          ],
+          "base_sha": "7b1e0b64402539e787ea6a429515611bcf856e2c",
+          "coverage": "complete",
+          "coverage_gaps": [],
+          "gaps": [],
+          "interpretation_assumptions": [
+            "把“实际压缩与解压字节数”理解为原始 zip 字节数与 parquet 分片字节数；未把 99M 换算成任何单位",
+            "本次把 parquet 转换版本视为正式输入，前提是字段与行数与镜像公布一致；与原始 CSV 的逐值一致性未验证"
+          ],
+          "requirement_mapping": [
+            {
+              "deliverable": "docs/DATA_AUDIT.md 来源/规模表 + docs/data/steam2021/files.csv（逐片 SHA-256）",
+              "evidence": "17 片共 4,578,317,191 字节、21,747,371 行；原始 zip 7,771,724,101 字节",
+              "requirement": "记录正式数据的确切来源、版本、实际字节数、记录数及可复查证据",
+              "source": "P01 deliverables 第 1 条",
+              "status": "passed"
+            },
+            {
+              "deliverable": "DATA_AUDIT.md 字段口径与覆盖节；apps.csv 315 行；years.csv 12 行；playtime_bins.csv 11 档",
+              "evidence": "playtime_at_review 缺失 25,682；forever>at_review 19,276,188、反向 6,188；review_id 重复 134,927；updated 最大 2042",
+              "requirement": "核验评价时长、累计时长、推荐标签、时间与 ID 口径，报告按游戏/时期/标签的覆盖、缺失与异常",
+              "source": "P01 deliverables 第 2 条",
+              "status": "passed"
+            },
+            {
+              "deliverable": "DATA_AUDIT.md “与试采和历史库的区别”",
+              "evidence": "对比 Valve 2,400 条、UCSD v1 无评价时时长、2021 数据 315 应用且止于 2021-01；列出 4 项未核实",
+              "requirement": "复核试采覆盖与旧库连接损失，说明与正式数据的区别及尚未核实范围",
+              "source": "P01 deliverables 第 3 条",
+              "status": "passed"
+            },
+            {
+              "deliverable": "完整扫描而非预览；全部 17 片、无抽样",
+              "evidence": "audit.json scope=all downloaded parquet shards；行数与镜像公布一致",
+              "requirement": "实际文件、来源版本、行数与覆盖统计可复查，区分全量扫描、预览与导入样本",
+              "source": "P01 acceptance 第 1 条",
+              "status": "passed"
+            },
+            {
+              "deliverable": "99M 口径段 + playtime 差异段",
+              "evidence": "只登记 7.77 GB / 2,175 万行两个事实并注明两种口径结论相反",
+              "requirement": "明确评价时与累计时长差异；99M 单位未确认时如实登记，不宣称满足",
+              "source": "P01 acceptance 第 2 条",
+              "status": "passed"
+            },
+            {
+              "deliverable": "raw_data v1 发布依据",
+              "evidence": "全部数字来自本地 17 片实际扫描；无镜像公布值冒充实测",
+              "requirement": "从实际正式文件取得证据后方可发布 raw_data",
+              "source": "P01 acceptance 第 3 条",
+              "status": "passed"
+            }
+          ],
+          "reviewed_files": [
+            "docs/DATA_AUDIT.md",
+            "docs/data/steam2021/audit.json",
+            "docs/data/steam2021/apps.csv",
+            "docs/data/steam2021/playtime_bins.csv",
+            "docs/data/steam2021/years.csv",
+            "docs/data/steam2021/languages.csv",
+            "docs/data/steam2021/files.csv",
+            "steam_project/audit.py",
+            "tests/test_audit.py"
+          ],
+          "reviewer": "zheruizhang1018 (+ agent)"
+        },
+        "work_completeness": "complete"
+      },
       "id": "P01",
       "inputs": {},
-      "lease": {
-        "branch": "work/P01/4d70870768294ba3",
-        "claimed_at": "2026-12-08T11:16:00+00:00",
-        "member": "zheruizhang1018",
-        "start_sha": "7b1e0b64402539e787ea6a429515611bcf856e2c",
-        "token": "4d70870768294ba38050434944707209"
-      },
+      "lease": null,
       "produces": {
         "raw_data": "v1"
       },
@@ -216,8 +344,14 @@
         "steam_project/audit.py",
         "tests/test_audit.py"
       ],
-      "status": "active",
-      "submission": null,
+      "status": "review",
+      "submission": {
+        "at": "2026-12-08T11:22:11+00:00",
+        "branch": "work/P01/4d70870768294ba3",
+        "by": "zheruizhang1018",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/2",
+        "sha": "32d18b31dcc42d0ac99308e561736250bc7efde4"
+      },
       "title": "核验正式 Steam 数据来源、规模、评价时点与覆盖"
     },
     "P02": {
