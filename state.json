@@ -138,6 +138,13 @@
       "member": "zheruizhang1018",
       "operation": "unblock",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-08T11:23:01+00:00",
+      "id": "f64cb9922f1f4744896f4b22362efed0",
+      "member": "zheruizhang1018",
+      "operation": "claim",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -148,7 +155,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 20,
+  "revision": 21,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -372,7 +379,9 @@
       "checkpoint": null,
       "code_branch": null,
       "completion": null,
-      "contributors": [],
+      "contributors": [
+        "zheruizhang1018"
+      ],
       "deliverables": [
         "Python与必要依赖版本、最小读取入口、真实运行说明及资源限制"
       ],
@@ -381,7 +390,13 @@
       "handoff": null,
       "id": "P02",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "branch": "work/P02/4fb2969e03924068",
+        "claimed_at": "2026-12-08T11:23:01+00:00",
+        "member": "zheruizhang1018",
+        "start_sha": "7b1e0b64402539e787ea6a429515611bcf856e2c",
+        "token": "4fb2969e0392406888f87ee5cc4623fa"
+      },
       "produces": {
         "environment": "v1"
       },
@@ -391,7 +406,7 @@
         "README.md",
         "requirements.txt"
       ],
-      "status": "ready",
+      "status": "active",
       "submission": null,
       "title": "复验项目环境与最小读取入口"
     },
