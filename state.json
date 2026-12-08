@@ -131,6 +131,13 @@
       "member": "zheruizhang1018",
       "operation": "submit",
       "task": "P01"
+    },
+    {
+      "at": "2026-12-08T11:22:51+00:00",
+      "id": "4d2e04fc1d434987a5775986a061a962",
+      "member": "zheruizhang1018",
+      "operation": "unblock",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -141,7 +148,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 19,
+  "revision": 20,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -378,12 +385,13 @@
       "produces": {
         "environment": "v1"
       },
+      "resolution": "PR #1 已合并（7b1e0b6），框架与依赖清单已在 main",
       "scopes": [
         "docs/environment.md",
         "README.md",
         "requirements.txt"
       ],
-      "status": "blocked",
+      "status": "ready",
       "submission": null,
       "title": "复验项目环境与最小读取入口"
     },
