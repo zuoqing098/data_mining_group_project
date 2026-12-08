@@ -145,6 +145,13 @@
       "member": "zheruizhang1018",
       "operation": "claim",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-08T11:28:18+00:00",
+      "id": "9573cbf02bc646329b64f5a58fe1e488",
+      "member": "zheruizhang1018",
+      "operation": "submit",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -155,7 +162,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 21,
+  "revision": 22,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -376,8 +383,8 @@
       ],
       "approval": null,
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。",
-      "checkpoint": null,
-      "code_branch": null,
+      "checkpoint": "f6c6d938c6b2c83eb67827a5780aeebe58949ea5",
+      "code_branch": "work/P02/4fb2969e03924068",
       "completion": null,
       "contributors": [
         "zheruizhang1018"
@@ -387,16 +394,116 @@
       ],
       "deps": [],
       "estimate_minutes": 45,
-      "handoff": null,
+      "handoff": {
+        "arrival_notice": "P02 范围内已完成：安装、测试、最小读取入口都在干净 venv 复跑并留档。未覆盖：3.11–3.13 解释器、Windows/Linux、干净 venv 内的全量审计。P05 可以直接引用 docs/environment.md 的 environment v1；如果队友机器是 3.13，仍按 requirements.txt 的 pyarrow 21 安装即可。",
+        "checks": [
+          {
+            "command": "python3 -m venv /tmp/p02venv && pip install -r requirements.txt",
+            "exit_code": 0,
+            "result": "成功安装 numpy 2.3.5 / pandas 2.3.3 / pyarrow 26.0.1 等"
+          },
+          {
+            "command": "/tmp/p02venv/bin/python -m pytest -q",
+            "exit_code": 0,
+            "result": "47 passed"
+          },
+          {
+            "command": "/tmp/p02venv/bin/python -m steam_project.audit steam2021 --input <单分片> --out <临时目录>",
+            "exit_code": 0,
+            "result": "单分片读取成功"
+          },
+          {
+            "command": "python -m pip install -r requirements.txt（修复后）",
+            "exit_code": 0,
+            "result": "一次安装成功，pyarrow 解析到 26.0.1"
+          }
+        ],
+        "completed": [
+          "docs/environment.md：实际解释器、依赖版本、干净 venv 安装步骤、最小读取入口、峰值内存与限制",
+          "requirements.txt 增加 pyarrow 的版本标记，使 Python 3.14 可安装；3.11–3.13 仍用 pyarrow 21",
+          "README 的环境段落改为指向 docs/environment.md，不再写死 3.11–3.13"
+        ],
+        "input_versions": {},
+        "limitations": [
+          "本机只有 Python 3.14.6 与 3.9.6，没有 3.11–3.13，因此原有固定组合未在本机复跑",
+          "只在 macOS arm64 验证；Windows 与 Linux 未测试",
+          "干净 venv 内只跑了单分片审计，全量审计（4.9 GB 峰值）是在 Anaconda 3.14 环境完成的",
+          "未修改 requirements 前在 Python 3.14 上 pip install 会失败：pyarrow 21.0.0 无 cp314 wheel，源码编译缺 cmake（已复现，修复后再未复现）"
+        ],
+        "next_commands": [
+          "python3 -m venv .venv && . .venv/bin/activate",
+          "python -m pip install -r requirements.txt",
+          "python -m pytest -q"
+        ],
+        "remaining": [],
+        "upload_review": {
+          "acceptance_results": [
+            {
+              "criterion": "从项目根目录按说明运行审计读取入口与测试",
+              "evidence": "干净 venv 内 pytest 47 passed 与单分片审计 exit 0",
+              "status": "passed"
+            },
+            {
+              "criterion": "记录版本、路径与实际运行结果",
+              "evidence": "environment.md 版本表与实测段落",
+              "status": "passed"
+            },
+            {
+              "criterion": "区分仿真与真实数据",
+              "evidence": "environment.md 第 3 节注明全量真实数据与单分片范围",
+              "status": "passed"
+            }
+          ],
+          "base_sha": "7b1e0b64402539e787ea6a429515611bcf856e2c",
+          "coverage": "complete",
+          "coverage_gaps": [],
+          "gaps": [],
+          "interpretation_assumptions": [
+            "把“复验环境”理解为在一台真实机器上用干净 venv 复跑安装、测试与读取入口，而不是只列出理论版本",
+            "把 requirements.txt 的 pyarrow 引脚视为需要保留给旧解释器，而不是直接上调所有人的版本"
+          ],
+          "requirement_mapping": [
+            {
+              "deliverable": "干净 venv 内安装依赖并运行审计入口",
+              "evidence": "安装成功；单分片审计 exit 0；全量审计在 Anaconda 环境 exit 0",
+              "requirement": "按启动说明复验试采读取与正式源导入，新环境能读取实际小段数据",
+              "source": "P02 验收第 1 条（任务池 P02）",
+              "status": "passed"
+            },
+            {
+              "deliverable": "requirements.txt 的环境标记 + environment.md 的相对路径命令",
+              "evidence": "3.14 venv 一次装成功；文档命令均从仓库根目录执行",
+              "requirement": "依赖可安装，路径不含个人绝对路径",
+              "source": "P02 验收第 1 条",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/environment.md 第 1、3 节",
+              "evidence": "版本表、安装日志、47 项测试、25 秒 / 4.9 GB 实测",
+              "requirement": "记录 Python 与依赖版本、路径及实际运行结果",
+              "source": "P02 交付物",
+              "status": "passed"
+            },
+            {
+              "deliverable": "environment.md 明确标注哪些是真实数据运行",
+              "evidence": "全量 21,747,371 行为真实数据；未把合成测试当作数据验证",
+              "requirement": "区分仿真测试和真实数据验证",
+              "source": "P02 验收第 3 条",
+              "status": "passed"
+            }
+          ],
+          "reviewed_files": [
+            "docs/environment.md",
+            "requirements.txt",
+            "README.md"
+          ],
+          "reviewer": "zheruizhang1018 (+ agent)"
+        },
+        "work_completeness": "complete"
+      },
       "id": "P02",
       "inputs": {},
-      "lease": {
-        "branch": "work/P02/4fb2969e03924068",
-        "claimed_at": "2026-12-08T11:23:01+00:00",
-        "member": "zheruizhang1018",
-        "start_sha": "7b1e0b64402539e787ea6a429515611bcf856e2c",
-        "token": "4fb2969e0392406888f87ee5cc4623fa"
-      },
+      "lease": null,
       "produces": {
         "environment": "v1"
       },
@@ -406,8 +513,14 @@
         "README.md",
         "requirements.txt"
       ],
-      "status": "active",
-      "submission": null,
+      "status": "review",
+      "submission": {
+        "at": "2026-12-08T11:28:18+00:00",
+        "branch": "work/P02/4fb2969e03924068",
+        "by": "zheruizhang1018",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/3",
+        "sha": "f6c6d938c6b2c83eb67827a5780aeebe58949ea5"
+      },
       "title": "复验项目环境与最小读取入口"
     },
     "P03": {
