@@ -1,0 +1,30 @@
+{
+  "id": "P07",
+  "title": "发布四象限统计与阈值敏感性",
+  "deps": [
+    "P04a",
+    "P05"
+  ],
+  "inputs": {
+    "research_protocol": "v1",
+    "analysis_data": "v1"
+  },
+  "produces": {
+    "quadrant_results": "v1"
+  },
+  "estimate_minutes": 60,
+  "scopes": [
+    "reports/formal/quadrants/",
+    "steam_project/formal_quadrants.py",
+    "tests/test_formal_quadrants.py"
+  ],
+  "deliverables": [
+    "按 P04a 的主阈值、并列和对照阈值规则，在 P05 的同一分析版本计算四格计数、比例和覆盖。",
+    "将汇总表、阈值敏感性说明与运行清单放入 reports/formal/quadrants/，供 P11 和展示使用。",
+    "复用现有四象限统计逻辑，在独立运行目录产生并核对所需结果。"
+  ],
+  "acceptance": [
+    "各阈值下四格计数与有效分母闭合，阈值等值、缺失与时长间隔的计算规则可复验。",
+    "规则全列，说明阈值敏感性与中性象限名称，数据不支持的动机推断不作为结论。"
+  ]
+}
