@@ -1,14 +1,62 @@
-## 当前状态（2026-12-09 10:30 UTC+8）
+# 当前交接：zheruizhang1018 本次做到哪一步（2026-12-09 10:35 UTC+8）
 
-**main 已包含**：项目框架、正式数据审计（21,747,371 行）、运行环境复验、数据契约 v1、正式样本配置、`steam_project.formal_import` 导入入口、描述性曲线与四象限结果。
+> 本节由本次执行者手写，记录**代码与结果**的真实进度。relay-state 中的任务状态与本节的偏差见第 4 小节；内容以 main 的提交为准。
 
-**尚未在 relay-state 登记**：本轮 P03–P07 的工作按仓库所有者授权直接合入 main，没有走 claim/submit 流程。P01、P02 停在 `review`，等另一名成员签收。接手前请先 `relay.py status` 核对，不要把本条当成任务状态。
+## 1. 本次完成的交付（按任务）
 
-**正在做**：P08 建模（reviewer-disjoint 60/20/20，基线 + 课程方法），结果写到 `reports/formal/evaluation/`。
+| 任务 | 状态 | 交付物 | 证据 | 提交 |
+|---|---|---|---|---|
+| P01 正式数据审计 | 已提交验收（PR #2 已合并） | docs/DATA_AUDIT.md 新增“正式数据核验”；docs/data/steam2021/ | 17 片全量扫描 21,747,371 行；逐片 SHA-256；99M 口径未擅自换算 | 32d18b3 → ac4019d |
+| P02 运行环境复验 | 已提交验收（PR #3 已合并） | docs/environment.md；requirements.txt 版本标记 | 干净 venv 安装成功、47 项测试通过；修掉 pyarrow 21 无 cp314 wheel 的问题 | f6c6d93 → 3ef1ef4 |
+| P03 数据契约 v1 | 已完成，未走 relay | docs/DATA_CONTRACT.md；configs/formal-sample.json | 纳入顺序与流转计数；字段映射；不能回答的问题 | 3660e91 |
+| P04a 研究协议 v1 | 已完成，未走 relay | docs/RESEARCH_DESIGN.md 第 8 节；configs/formal-research.json | 分箱、阈值、权重、稳健性清单在读结果前固定 | 4bbdedb |
+| P05 正式分析表 | 已完成，未走 relay | steam_project/formal_import.py；tests/test_formal_import.py；reports/formal/data/ | 21,747,371 → 21,586,790 行，流转闭合；约 3 分钟、峰值 4.3 GB | d62b661 |
+| P06 描述性结果 | 已完成，未走 relay | reports/formal/descriptive/（含 3 张图） | 分箱推荐率 + Wilson；评论加权与游戏等权并列 | d62b661 |
+| P07 四象限 | 已完成，未走 relay | reports/formal/quadrants/ | 10h 主阈值 + 2/5/20/50 与游戏内分位敏感性 | d62b661 |
+| P08a/b1 建模与基线 | 部分完成 | reports/formal/evaluation/ | 留出评论者 60/20/20；4 个模型对比（log loss/AUC/AP/Brier） | 4bbdedb |
+| P14a 展示初稿 | 草稿完成 | reports/presentation/steam-playtime-deck.pptx（12 页，带讲稿备注） | 三张源图在 reports/formal/descriptive/figures/ | b4d4de3 |
 
-**下一步**：P08c 比较与解释 → P11 结论矩阵 → P12 章节 / P14 展示与报告（展示 2026-12-15）。
+## 2. 关键结果（可直接用于报告与答辩）
 
-本地数据：`data/raw/steam2021`（4.58 GB，17 片）与 `data/processed/steam2021-curated`（21,586,790 行，含本地用户 ID，不入库）。重建命令见 README。
+- 纳入 21,586,790 条评论、315 个游戏、2010-11 至 2021-01；推荐率 87.5%。
+- 总体推荐率呈倒 U：<1h 66.4% → 10–20h 91.4% → 100h+ 83.9%（评论加权）。
+- 游戏等权后 100h+ 为 91.1%，高于评论加权；同一游戏内部 176 个可比游戏中 143 个在长时端更高（中位 +1.8pp）。
+- 结论：总体下降是游戏组成造成的（辛普森悖论），不是“玩得久就不满意”。
+- 建模：仅时长 AUC 0.615，仅游戏 0.792，游戏+时长 0.811；log loss 0.367 / 0.312 / 0.302。
+
+## 3. 下一位请按这个顺序接手
+
+1. **补 PPT 的姓名、学号与真实分工**（封面第 6 行、最后一页表格的“成员”列目前是“待填”），然后按 7–8 分钟排练一遍。
+2. **P10a 稳健性对照**（尚未开始，答辩最可能被问）：按 configs/formal-research.json 的 R1–R6 逐项跑，输出到 reports/formal/robustness/。
+3. **P08b2/P08c**：加一个随机森林对照（同一划分、同一预算），并把模型解释写成一段可引用文字。
+4. **P11/P12/P14b**：结论矩阵与报告章节（1 月 9 日提交），可直接把 PPT 各页扩写成小节。
+
+## 4. 与 relay-state 的偏差（重要，别被状态误导）
+
+- P01、P02 已 submit，停在 review，代码已合并进 main —— **内容已交付，只差另一名成员 approve 与 complete 登记**。
+- P03–P08 是按成员 zheruizhang1018 的授权直接提交 main 的，**没有 claim、没有 submit、也没有交接记录**。relay 里它们仍显示 ready。
+- 因此：**任务状态请看本节和 git log，不要只看 relay 的 ready/review**。要补齐登记，可由任一成员 claim 后用 pause 或 submit 把检查点写回；不要为了让状态好看而跳过审核。
+- scope 方面：本轮改动落在 docs/、configs/、steam_project/、tests/、reports/ 内的既有任务声明范围内，未新增跨任务接口。
+
+## 5. 未完成与未验证（如实列出）
+
+- RQ4 的 6 项稳健性对照一项都没跑（去极值、剔除 2020、仅英语、仅 Steam 购买、仅未编辑、累计时长替代）。
+- 只有逻辑回归类模型，没有随机森林等“课程方法”对照。
+- 关联模型（样条 + 游戏固定效应）未在本机运行：设计矩阵在 2,000 万行上过重，尚未改为分组二项 GLM。
+- PPT 的成员分工是占位；报告尚未开始。
+- 原始数据只在本机（data/raw/steam2021，4.58 GB，不入库），其他成员需自行下载；步骤写在 README。
+
+## 6. 本地数据与重建命令
+
+    1) 取数（17 片，约 4.68 GB）：按 README 的下载地址逐片取到 data/raw/steam2021/
+    2) 生成分析表（21,586,790 行）：
+       python -m steam_project.formal_import --config configs/formal-sample.json --input data/raw/steam2021 --out data/processed/steam2021-curated --reports reports/formal/data
+    3) 描述与四象限：
+       python -m steam_project.analysis --input data/processed/steam2021-curated/descriptive.parquet --out runs/formal-descriptive --skip-models
+    4) 建模对比：
+       python -m steam_project.analysis --input data/processed/steam2021-curated-model/reviews.parquet --out runs/formal-model
+
+---
 
 # 接手先读：完整性与未完成工作提醒
 
