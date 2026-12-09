@@ -1,0 +1,130 @@
+{
+  "version": "v1",
+  "decided_at": "2026-12-09",
+  "inputs": {
+    "analysis_data": "v1",
+    "data_contract": "v1"
+  },
+  "target_population": "curated reviews.parquet v1: one row per valid review in the 2021 snapshot",
+  "bins_hours": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100,
+    500,
+    1000,
+    5000,
+    null
+  ],
+  "quadrants": {
+    "threshold_hours": 10,
+    "tie_rule": "playtime exactly at the threshold counts as high",
+    "names": [
+      "low_playtime_recommend",
+      "low_playtime_not_recommend",
+      "high_playtime_recommend",
+      "high_playtime_not_recommend"
+    ],
+    "renamed_from": "no psychological labels; the quadrant names only describe observed playtime and vote"
+  },
+  "threshold_sensitivity": [
+    2,
+    5,
+    20,
+    50,
+    "sample_median"
+  ],
+  "metrics": {
+    "rate": "recommendation_rate",
+    "interval": "wilson_95",
+    "effect": "risk_difference_percentage_points",
+    "effect_points": [
+      2,
+      5,
+      20,
+      50
+    ],
+    "uncertainty": "game-cluster and user-cluster bootstrap, 500 resamples, when feasible"
+  },
+  "weights": {
+    "primary": "review",
+    "secondary": "game_equal"
+  },
+  "coverage": {
+    "min_reviews_per_game_descriptive": 100,
+    "min_reviews_per_game_curve": 1000,
+    "min_reviews_per_game_model": 500
+  },
+  "association": {
+    "model": "natural cubic spline on log1p(hours), 4 df, with game fixed effects and review year control",
+    "comparison_points_hours": [
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "stop_rule": "no cross-game comparison in ranges without shared support (at least 5 observations in each class per game)"
+  },
+  "modeling": {
+    "target": "recommended",
+    "sample": "deterministic review_id hash, modulus 5 residue 0",
+    "split": "reviewer-disjoint 70/15/15, fixed seed 20261202",
+    "baselines": [
+      "intercept",
+      "game_only",
+      "playtime_spline_only",
+      "game_plus_playtime_spline"
+    ],
+    "course_method": "random forest on the same split and budget",
+    "metrics": [
+      "log_loss",
+      "brier",
+      "average_precision_for_not_recommended",
+      "roc_auc"
+    ],
+    "calibration": "reliability table by predicted decile"
+  },
+  "robustness": [
+    {
+      "id": "R1",
+      "check": "cap playtime at the 99.9th percentile",
+      "why": "extreme tail drives log scale"
+    },
+    {
+      "id": "R2",
+      "check": "exclude reviews created in 2020",
+      "why": "2020 holds 36% of the snapshot and its recommend rate jumps"
+    },
+    {
+      "id": "R3",
+      "check": "english only",
+      "why": "language mix changes over time"
+    },
+    {
+      "id": "R4",
+      "check": "updated_at equals created_at only",
+      "why": "edits can change the stored vote after the playtime was recorded"
+    },
+    {
+      "id": "R5",
+      "check": "steam_purchase only",
+      "why": "free keys and external purchases may differ"
+    },
+    {
+      "id": "R6",
+      "check": "snapshot playtime instead of at-review playtime",
+      "why": "quantifies the timing error"
+    }
+  ],
+  "reporting_boundaries": [
+    "associations only; no causal claim that playtime changes satisfaction",
+    "the recommend vote is a proxy, not a satisfaction measure",
+    "coverage stops at 2021-01 and 315 apps",
+    "report contrary and non-monotone results without selecting favourable thresholds"
+  ]
+}

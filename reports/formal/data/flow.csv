@@ -1,0 +1,11 @@
+step,rows
+source_rows,21747371
+label_missing,0
+playtime_invalid,25682
+time_invalid,0
+conflicting_rows,0
+exact_duplicate_rows,134899
+kept_rows,21586790
+curated_rows,21586790
+model_rows,4315814
+excluded_total,160581

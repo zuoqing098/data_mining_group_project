@@ -26,6 +26,15 @@ Steam 玩家参与度与口碑评价的关系研究。以 Steam 公开评论的�
 python -m steam_project.import_2021 --input data/raw/steam2021/steam_reviews.csv --out data/processed/steam2021 --hash-modulus 100 --hash-residue 0 --per-app-cap 5000 --max-output-rows 100000
 ```
 
+已取得 17 个 parquet 分片的成员可直接按契约生成分析表（本机全量运行约 3 分钟，峰值 4.3 GB）：
+
+```sh
+python -m steam_project.formal_import --config configs/formal-sample.json \
+  --input data/raw/steam2021 --out data/processed/steam2021-curated --reports reports/formal/data
+```
+
+输出 `reviews.parquet`（21,586,790 行，含本地用户 ID，不入库）与 `reviews-model.parquet`（哈希模 5 子集，4,315,814 行）。聚合证据在 `reports/formal/data/`，流转计数见 `flow.csv`。
+
 以上采样参数用于验证流程。正式运行前依据 `import_coverage.json` 固定纳入游戏、时间与筛选规则，所需游戏可逐个添加 `--app-id`。`--max-source-rows` 只用于限定前缀试读。样本上限和源文件顺序会影响覆盖，逐项报告其影响。用 `import_manifest.json` 说明实际输入规模与扫描范围。正式选样确认后，以生成的本地 `reviews.csv` 作为下方两条分析命令的输入，并设置新运行目录。
 
 ## 复现小规模试采
