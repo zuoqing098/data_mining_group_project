@@ -222,6 +222,13 @@
       "member": "kryptomere",
       "operation": "claim",
       "task": "P00"
+    },
+    {
+      "at": "2026-12-09T06:49:22+00:00",
+      "id": "7313b42d2bc148a3988b311159714222",
+      "member": "kryptomere",
+      "operation": "submit",
+      "task": "P00"
     }
   ],
   "format": 1,
@@ -232,7 +239,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 32,
+  "revision": 33,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -245,8 +252,8 @@
       ],
       "approval": null,
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 开工前确认领取者可以查阅 final.pdf。",
-      "checkpoint": null,
-      "code_branch": null,
+      "checkpoint": "665155bbe04924996f6e4c7d7681cc640cedf868",
+      "code_branch": "work/P00/fd136bfb0bac41f1",
       "completion": null,
       "contributors": [
         "kryptomere"
@@ -260,16 +267,118 @@
       ],
       "deps": [],
       "estimate_minutes": 45,
-      "handoff": null,
+      "handoff": {
+        "arrival_notice": "请另一位成员对照任务说明和本次交付 SHA 验收。 课程方尚未说明 99M 的单位、提交平台与截止时刻。当前复核使用原 PDF 的两页本地渲染图，未上传课程原件。",
+        "checks": [
+          {
+            "command": "人工逐页对照 final.pdf 的两张原始页面渲染图",
+            "exit_code": 0,
+            "result": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。"
+          },
+          {
+            "command": "核对 docs/data/steam2021/files.csv 和 reports/formal/data/flow.csv",
+            "exit_code": 0,
+            "result": "17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。"
+          }
+        ],
+        "completed": [
+          "P00：核对课程原文并映射展示和报告要求"
+        ],
+        "input_versions": {},
+        "limitations": [
+          "课程方尚未说明 99M 的单位、提交平台与截止时刻。当前复核使用原 PDF 的两页本地渲染图，未上传课程原件。"
+        ],
+        "next_commands": [
+          "核对本任务 PR 的准确 SHA；对照任务卡独立验收。"
+        ],
+        "remaining": [],
+        "upload_review": {
+          "acceptance_results": [
+            {
+              "criterion": "另一真实成员可对照 final.pdf 第1页复核全部要求；不再把已取得课程说明写成未知",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "展示日期与时长、问答时长、10%和35%权重准确；报告日期明确保留暂定，不擅自升级为正式通知",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "99M未被擅自解释成99MB、99MiB或9900万条；原始规模证据与分析样本范围分开，不添加所有实验必须全量的要求",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "建模、模型简要原理和实施、效果评估及对比、结果可解释性均标为必需；纯探索与四象限图不能代替",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "展示与最终报告均逐条覆盖内容清单并注明真实成员实际分工；动态接力不等于省略最终贡献说明",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "课程明确要求、小组自行决定和未说明事项分别记录；内部日期不冒充课程规定，未有研究结果不填造统计或模型表现",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            }
+          ],
+          "base_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
+          "coverage": "complete",
+          "coverage_gaps": [],
+          "gaps": [],
+          "interpretation_assumptions": [
+            "课程方尚未说明 99M 的单位、提交平台与截止时刻。当前复核使用原 PDF 的两页本地渲染图，未上传课程原件。"
+          ],
+          "requirement_mapping": [
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "docs/course/REQUIREMENTS.md：以用户提供的 final.pdf 第1页为唯一课程依据，逐条保留原文含义与出处",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "记录总成绩45%=团队展示10%+最终报告35%；展示2026-12-15，约7–8分钟展示与3–4分钟问答；报告暂定2027-01-09",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "记录真实数据集大于99M要求及单位、压缩/解压口径尚未说明的歧义；关联实际来源、字节大小与记录数证据，待确认时不宣称满足",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "建立展示和报告的双份内容映射：标题摘要、背景动机意义、问题、数据来源构成字段、预处理探索、建模原理实施、效果评价对比解释、结论不足改进、实践价值展望、各成员实际分工",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "区分课程日期与建议内部里程碑，列出尚未知的提交格式、确切提交时间和具体授课方法等信息",
+              "source": "relay-state/P00",
+              "status": "passed"
+            }
+          ],
+          "reviewed_files": [
+            "docs/course/REQUIREMENTS.md"
+          ],
+          "reviewer": "kryptomere"
+        },
+        "work_completeness": "complete"
+      },
       "id": "P00",
       "inputs": {},
-      "lease": {
-        "branch": "work/P00/fd136bfb0bac41f1",
-        "claimed_at": "2026-12-09T06:47:51+00:00",
-        "member": "kryptomere",
-        "start_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
-        "token": "fd136bfb0bac41f1ab37f798ac01cc4a"
-      },
+      "lease": null,
       "produces": {
         "course_requirements": "v1"
       },
@@ -277,8 +386,14 @@
       "scopes": [
         "docs/course/"
       ],
-      "status": "active",
-      "submission": null,
+      "status": "review",
+      "submission": {
+        "at": "2026-12-09T06:49:22+00:00",
+        "branch": "work/P00/fd136bfb0bac41f1",
+        "by": "kryptomere",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/6",
+        "sha": "665155bbe04924996f6e4c7d7681cc640cedf868"
+      },
       "title": "核对 final.pdf 并登记课程要求、时间与交付门槛"
     },
     "P01": {
