@@ -194,6 +194,13 @@
       "member": "kryptomere",
       "operation": "request-changes",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:46:12+00:00",
+      "id": "4a7b80de264a45d28185e86c3f33b6bd",
+      "member": "kryptomere",
+      "operation": "claim",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -204,7 +211,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 28,
+  "revision": 29,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -390,7 +397,8 @@
       "code_branch": "work/P02/4fb2969e03924068",
       "completion": null,
       "contributors": [
-        "zheruizhang1018"
+        "zheruizhang1018",
+        "kryptomere"
       ],
       "deliverables": [
         "Python与必要依赖版本、最小读取入口、真实运行说明及资源限制"
@@ -464,7 +472,13 @@
       },
       "id": "P02",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "branch": "work/P02/4468d00a20a944a7",
+        "claimed_at": "2026-12-09T06:46:12+00:00",
+        "member": "kryptomere",
+        "start_sha": "f6c6d938c6b2c83eb67827a5780aeebe58949ea5",
+        "token": "4468d00a20a944a78891edf5961a91e3"
+      },
       "produces": {
         "environment": "v1"
       },
@@ -474,7 +488,7 @@
         "README.md",
         "requirements.txt"
       ],
-      "status": "paused",
+      "status": "active",
       "submission": {
         "at": "2026-12-08T11:28:18+00:00",
         "branch": "work/P02/4fb2969e03924068",
