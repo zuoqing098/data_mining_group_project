@@ -215,6 +215,13 @@
       "member": "kryptomere",
       "operation": "unblock",
       "task": "P00"
+    },
+    {
+      "at": "2026-12-09T06:47:51+00:00",
+      "id": "649802c489eb49c094716aff64efac59",
+      "member": "kryptomere",
+      "operation": "claim",
+      "task": "P00"
     }
   ],
   "format": 1,
@@ -225,7 +232,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 31,
+  "revision": 32,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -241,7 +248,9 @@
       "checkpoint": null,
       "code_branch": null,
       "completion": null,
-      "contributors": [],
+      "contributors": [
+        "kryptomere"
+      ],
       "deliverables": [
         "docs/course/REQUIREMENTS.md：以用户提供的 final.pdf 第1页为唯一课程依据，逐条保留原文含义与出处",
         "记录总成绩45%=团队展示10%+最终报告35%；展示2026-12-15，约7–8分钟展示与3–4分钟问答；报告暂定2027-01-09",
@@ -254,7 +263,13 @@
       "handoff": null,
       "id": "P00",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "branch": "work/P00/fd136bfb0bac41f1",
+        "claimed_at": "2026-12-09T06:47:51+00:00",
+        "member": "kryptomere",
+        "start_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
+        "token": "fd136bfb0bac41f1ab37f798ac01cc4a"
+      },
       "produces": {
         "course_requirements": "v1"
       },
@@ -262,7 +277,7 @@
       "scopes": [
         "docs/course/"
       ],
-      "status": "ready",
+      "status": "active",
       "submission": null,
       "title": "核对 final.pdf 并登记课程要求、时间与交付门槛"
     },
