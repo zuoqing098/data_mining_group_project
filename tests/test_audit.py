@@ -75,6 +75,8 @@ def test_steam2021_audit_keeps_review_time_separate_and_counts_duplicates(tmp_pa
     source = tmp_path / 'raw'
     source.mkdir()
     pq.write_table(table, source / '0000.parquet')
+    extra = pa.Table.from_pylist([row(4, 10, 100, None, 120.0, False)], schema=table.schema)
+    pq.write_table(extra, source / '0001.parquet')
 
     out = tmp_path / 'out'
     steam2021(source, out)
@@ -82,14 +84,17 @@ def test_steam2021_audit_keeps_review_time_separate_and_counts_duplicates(tmp_pa
     apps = list(csv.DictReader((out / 'apps.csv').open(encoding='utf-8')))
     bins = list(csv.DictReader((out / 'playtime_bins.csv').open(encoding='utf-8')))
 
-    assert report['scale']['rows'] == 4
-    assert report['records'] == {'distinct_review_id': 3, 'duplicate_review_id_rows': 1,
+    assert report['scale']['rows'] == 5
+    assert report['records'] == {'distinct_review_id': 4, 'duplicate_review_id_rows': 1,
                                  'distinct_users': 2, 'distinct_apps': 2}
     assert report['labels']['recommended_true'] == 3
     assert report['playtime']['valid_rows'] == 3
-    assert report['playtime']['invalid_rows'] == 1
+    assert report['playtime']['invalid_rows'] == 2
     assert report['playtime']['zero_minutes_rows'] == 1
     assert report['playtime']['forever_gt_at_review'] == 3
     assert report['playtime']['field_used_for_analysis'] == 'author.playtime_at_review'
     assert len(apps) == 2 and apps[0]['app_id'] == '100'
+    assert (apps[0]['reviews'], apps[0]['valid_playtime_reviews']) == ('4', '3')
+    assert float(apps[0]['mean_playtime_hours']) == (600 + 0 + 600) / 3 / 60
+    assert (apps[1]['valid_playtime_reviews'], apps[1]['mean_playtime_hours']) == ('0', '')
     assert bins[0]['bin'] == '<1h' and bins[0]['reviews'] == '1'
