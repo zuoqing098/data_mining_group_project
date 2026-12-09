@@ -73,7 +73,7 @@
   "modeling": {
     "target": "recommended",
     "sample": "deterministic review_id hash, modulus 5 residue 0",
-    "split": "reviewer-disjoint 70/15/15, fixed seed 20261202",
+    "split": "reviewer-disjoint 60/20/20 (GroupShuffleSplit, seed 20261202), as implemented in steam_project.analysis.reviewer_split",
     "baselines": [
       "intercept",
       "game_only",
