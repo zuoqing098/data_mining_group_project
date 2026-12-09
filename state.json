@@ -180,6 +180,13 @@
       "member": "kryptomere",
       "operation": "submit",
       "task": "P01"
+    },
+    {
+      "at": "2026-12-09T06:45:29+00:00",
+      "id": "077ea71e19c84e6b86dfa52edaf264a3",
+      "member": "kryptomere",
+      "operation": "begin-review",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -190,7 +197,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 26,
+  "revision": 27,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -492,7 +499,11 @@
       },
       "id": "P02",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "claimed_at": "2026-12-09T06:45:29+00:00",
+        "member": "kryptomere",
+        "token": "51b3d4897db74957a3be3dc882a4bc62"
+      },
       "produces": {
         "environment": "v1"
       },
@@ -502,7 +513,7 @@
         "README.md",
         "requirements.txt"
       ],
-      "status": "review",
+      "status": "reviewing",
       "submission": {
         "at": "2026-12-08T11:28:18+00:00",
         "branch": "work/P02/4fb2969e03924068",
