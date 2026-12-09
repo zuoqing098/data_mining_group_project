@@ -208,6 +208,13 @@
       "member": "kryptomere",
       "operation": "submit",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:47:38+00:00",
+      "id": "cf48fbb0945c4beead0f9f471bb2a014",
+      "member": "kryptomere",
+      "operation": "unblock",
+      "task": "P00"
     }
   ],
   "format": 1,
@@ -218,7 +225,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 30,
+  "revision": 31,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -251,10 +258,11 @@
       "produces": {
         "course_requirements": "v1"
       },
+      "resolution": "PR #1 已合并；可逐页查阅先前从老师原件渲染的两页完整图像并核对课程要求。",
       "scopes": [
         "docs/course/"
       ],
-      "status": "blocked",
+      "status": "ready",
       "submission": null,
       "title": "核对 final.pdf 并登记课程要求、时间与交付门槛"
     },
