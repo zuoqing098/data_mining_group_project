@@ -35,6 +35,62 @@
 
 剔除缺少身份键、非法标签、未知目标时长或超出采集窗口的行。缺失时长保留为缺失统计。0 是可核查的有效取值。对 `updated_at < created_at`、累计时长异常小于评价时长、极端值分别计数并挂入正式稳健性检查。无年份的 UCSD 日期保持未知。辅助字段缺失不必删除整行，需检查它与推荐或游戏的关系。
 
+## 正式数据 v1（2026-12-09 定稿）
+
+本节把旧契约落到已审计的 Steam Reviews Dataset 2021 上。机器可读版本见 [configs/formal-sample.json](../configs/formal-sample.json)；数据证据见 [正式数据核验](DATA_AUDIT.md#正式数据核验steam-reviews-dataset-2021)。
+
+### 来源与版本
+
+| 项目 | v1 取值 |
+|---|---|
+| 数据 | Steam Reviews Dataset 2021（Kaggle `najzeko`），Hugging Face 镜像的 17 个 parquet 分片 |
+| 分片字节 | 4,578,317,191；原始 zip 7,771,724,101 |
+| 行数 | 21,747,371 |
+| 逐文件指纹 | `docs/data/steam2021/files.csv`（每片 SHA-256） |
+
+### 观测单位与字段映射
+
+一行 = 一条评论记录，唯一键 `review_id`。源字段到标准字段的映射：
+
+| 标准字段 | 源字段 | 规则 |
+|---|---|---|
+| `game_id` | `app_id` | 转字符串，不参与分组划分 |
+| `user_id` | `author.steamid` | 仅本地保存，用于按评论者隔离划分与聚类 |
+| `review_id` | `review_id` | 去重键 |
+| `recommended` | `recommended` | 布尔，原样转 0/1 |
+| `playtime_minutes` | `author.playtime_at_review` | 评价时点，分钟，要求有限且 ≥ 0 |
+| `playtime_basis` | 常量 | `at_review` |
+| `snapshot_minutes` | `author.playtime_forever` | 仅作口径敏感性，不进入主分析 |
+| `created_at` / `updated_at` | `timestamp_created` / `timestamp_updated` | UTC ISO 时间 |
+| `language`、`steam_purchase`、`received_for_free`、`written_during_early_access` | 同名列 | 原样保留 |
+| `game_title` | `app_name` | 显示用，关联一律用 `game_id` |
+
+示例（无个人标识，时长已换算）：一条 `at_review` 为 10.0 小时、`snapshot` 为 15.0 小时、标签为推荐的记录，应记为 `playtime_minutes=600, snapshot_minutes=900, recommended=1`，并标注 `snapshot_before_review=false`。
+
+### 纳入顺序与预期流转
+
+按下列顺序执行，每一步记录被排除的行数：
+
+1. 标签存在：`recommended` 非空（预计排除 0 行）。
+2. 时长有效：`author.playtime_at_review` 有限且 ≥ 0（预计排除 25,682 行）。
+3. 时间可解析且落在 2010-11-19 至 2021-01-23（预计排除 0 行）。
+4. 去重：完全相同的行合并为一条；同一 `review_id` 的实质字段（标签、时长、创建时间）互相冲突时，**整组排除**并计数。审计中的 134,927 条重复行是这一步排除量的上界。
+
+不因异常值删除，而是打标记留作稳健性检查：`snapshot_before_review`（累计时长小于评价时长，6,188 行）与 `updated_after_window`（更新时间晚于 2021-01-31，含 2042 年异常值）。
+
+### 目标总体与权重
+
+主分析的目标总体是**本次快照与纳入规则下可观测的有效评论**，不是全部 Steam 玩家。主估计按评论加权；游戏等权作为第二种总体单独报告，两者不合并成同一个效应。
+
+抽样：描述性分析使用全部纳入行；建模使用 `review_id` 的确定性哈希（模 5 取 0），预计约 434 万行，规则与 `steam_project/import_2021.py` 相同，可复算。
+
+### 不能回答的问题
+
+- 没有评论的玩家不可见，不能推断"不评论的人满意度"。
+- 推荐标签是二元选择，不是满意度量表，也不是文本情感。
+- 时间止于 2021-01，且只覆盖 315 个应用，不能外推到 2021 年之后的 Steam。
+- 数据是第三方镜像转换版本，与 Kaggle 原始 CSV 的逐值一致性未验证。
+
 ## 样本变更和质量检查
 
 1. 下载或采集时保存来源、版本、时间、筛选参数、各游戏与时间窗的返回量、字节及文件摘要。采集确认分页、重复 ID、结束条件和请求失败。匿名限速时降低频率并记录中断。
