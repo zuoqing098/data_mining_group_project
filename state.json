@@ -201,6 +201,13 @@
       "member": "kryptomere",
       "operation": "claim",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:47:27+00:00",
+      "id": "da0621b79952438cb380202153379986",
+      "member": "kryptomere",
+      "operation": "submit",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -211,7 +218,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 29,
+  "revision": 30,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -393,8 +400,8 @@
       ],
       "approval": null,
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。",
-      "checkpoint": "f6c6d938c6b2c83eb67827a5780aeebe58949ea5",
-      "code_branch": "work/P02/4fb2969e03924068",
+      "checkpoint": "c77690c1414b9492cf151ae01942f3da6e25af19",
+      "code_branch": "work/P02/4468d00a20a944a7",
       "completion": null,
       "contributors": [
         "zheruizhang1018",
@@ -406,61 +413,72 @@
       "deps": [],
       "estimate_minutes": 45,
       "handoff": {
-        "arrival_notice": "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。",
+        "arrival_notice": "请另一位成员对照任务说明和本次交付 SHA 验收。 此次独立复验覆盖 Windows x64、CPython 3.12.14。macOS 3.14 的结果引用原提交；未运行 Linux。",
         "checks": [
           {
-            "command": "最小复现",
-            "exit_code": 1,
-            "result": "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。"
+            "command": "Windows x64 / Python 3.12.14，新建 venv，根据 requirements.txt 安装，python -m pip check",
+            "exit_code": 0,
+            "result": "依赖安装成功，pip check 未发现损坏依赖。"
+          },
+          {
+            "command": "python -m pytest -q",
+            "exit_code": 0,
+            "result": "P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。"
+          },
+          {
+            "command": "python -m steam_project.import_2021（真实 CSV 前缀）",
+            "exit_code": 0,
+            "result": "100 行上限时输出 100，扫描整个前缀时输出全部 101 条。"
+          },
+          {
+            "command": "python -m steam_project.audit steam2021（在含 P01 的主分支运行）",
+            "exit_code": 0,
+            "result": "SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。"
           }
         ],
         "completed": [
-          "已独立复验并定位需要修改的内容。"
+          "P02：修正独立提交的读取入口并补充 Windows 复验"
         ],
         "input_versions": {},
         "limitations": [
           "此次独立复验覆盖 Windows x64、CPython 3.12.14。macOS 3.14 的结果引用原提交；未运行 Linux。"
         ],
         "next_commands": [
-          "按返回检查点重新领取，修正后提交新的 PR。"
+          "核对本任务 PR 的准确 SHA；对照任务卡独立验收。"
         ],
-        "remaining": [
-          "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。"
-        ],
+        "remaining": [],
         "upload_review": {
           "acceptance_results": [
             {
               "criterion": "从项目根目录按说明运行审计读取入口与测试",
-              "evidence": "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。",
-              "status": "requires_changes"
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
+              "status": "passed"
             },
             {
               "criterion": "记录 Python 与依赖版本、路径及实际运行结果",
-              "evidence": "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。",
-              "status": "requires_changes"
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
+              "status": "passed"
             },
             {
               "criterion": "区分仿真测试和真实数据验证",
-              "evidence": "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。",
-              "status": "requires_changes"
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
+              "status": "passed"
             }
           ],
-          "base_sha": "f6c6d938c6b2c83eb67827a5780aeebe58949ea5",
+          "base_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
           "coverage": "complete",
           "coverage_gaps": [],
-          "gaps": [
-            "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。"
-          ],
+          "gaps": [],
           "interpretation_assumptions": [
             "此次独立复验覆盖 Windows x64、CPython 3.12.14。macOS 3.14 的结果引用原提交；未运行 Linux。"
           ],
           "requirement_mapping": [
             {
               "deliverable": "docs/environment.md",
-              "evidence": "在提交 f6c6d93 上，47 项测试通过，真实 CSV 前缀成功读入 101 条。环境说明给出的 steam2021 审计子命令在该提交报 invalid choice，合入 P01 后才可用。请补上 P02 单独可运行的 CSV 读取命令，并注明 Parquet 入口的前置提交。",
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
               "requirement": "Python与必要依赖版本、最小读取入口、真实运行说明及资源限制",
               "source": "relay-state/P02",
-              "status": "requires_changes"
+              "status": "passed"
             }
           ],
           "reviewed_files": [
@@ -468,17 +486,11 @@
           ],
           "reviewer": "kryptomere"
         },
-        "work_completeness": "incomplete"
+        "work_completeness": "complete"
       },
       "id": "P02",
       "inputs": {},
-      "lease": {
-        "branch": "work/P02/4468d00a20a944a7",
-        "claimed_at": "2026-12-09T06:46:12+00:00",
-        "member": "kryptomere",
-        "start_sha": "f6c6d938c6b2c83eb67827a5780aeebe58949ea5",
-        "token": "4468d00a20a944a78891edf5961a91e3"
-      },
+      "lease": null,
       "produces": {
         "environment": "v1"
       },
@@ -488,13 +500,13 @@
         "README.md",
         "requirements.txt"
       ],
-      "status": "active",
+      "status": "review",
       "submission": {
-        "at": "2026-12-08T11:28:18+00:00",
-        "branch": "work/P02/4fb2969e03924068",
-        "by": "zheruizhang1018",
-        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/3",
-        "sha": "f6c6d938c6b2c83eb67827a5780aeebe58949ea5"
+        "at": "2026-12-09T06:47:27+00:00",
+        "branch": "work/P02/4468d00a20a944a7",
+        "by": "kryptomere",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/5",
+        "sha": "c77690c1414b9492cf151ae01942f3da6e25af19"
       },
       "title": "复验项目环境与最小读取入口"
     },
