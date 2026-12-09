@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import sys
+from tempfile import NamedTemporaryFile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -18,9 +19,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pyarrow as pa
+import pyarrow.csv as arrow_csv
 import pyarrow.parquet as pq
-
-from .audit import COLUMNS
 
 HASH_PREFIX = "steam2021-review-v1:"
 SOURCE_COLUMNS = ["app_id", "app_name", "review_id", "recommended", "language",
@@ -69,7 +69,8 @@ def scan_filters(paths: list[Path]) -> tuple[np.ndarray, np.ndarray, np.ndarray,
         counts["playtime_invalid"] += int((label_ok & ~playtime_ok).sum())
         counts["time_invalid"] += int((label_ok & playtime_ok & ~time_ok).sum())
         valid = label_ok & playtime_ok & time_ok
-        per_file.append({"file": path.name, "source_rows": int(len(ids)), "valid_rows": int(valid.sum())})
+        per_file.append({"file": path.name, "source_rows": int(len(ids)), "valid_rows": int(valid.sum()),
+                         "bytes": path.stat().st_size, "sha256": sha256_file(path)})
         blocks.append((ids[valid], recommended[valid].astype(np.int8), minutes[valid], created[valid]))
         print(f"scan {path.name}: {len(ids)} rows, {int(valid.sum())} valid", flush=True)
     ids = np.concatenate([b[0] for b in blocks])
@@ -143,12 +144,27 @@ def to_table(frame: pd.DataFrame) -> pa.Table:
     return pa.Table.from_pandas(out, schema=SCHEMA, preserve_index=False, safe=False)
 
 
+def export_private_csv(source: Path, target: Path) -> None:
+    temporary = NamedTemporaryFile(dir=target.parent, suffix=".tmp", delete=False)
+    temp_path = Path(temporary.name)
+    try:
+        with temporary as stream, pq.ParquetFile(source) as table:
+            with arrow_csv.CSVWriter(stream, table.schema_arrow) as writer:
+                for batch in table.iter_batches(batch_size=65536):
+                    writer.write_batch(batch)
+        temp_path.replace(target)
+    finally:
+        temp_path.unlink(missing_ok=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/formal-sample.json")
     parser.add_argument("--input", default="data/raw/steam2021")
     parser.add_argument("--out", default="data/processed/steam2021-curated")
     parser.add_argument("--reports", default="reports/formal/data")
+    parser.add_argument("--write-csv", action="store_true",
+                        help="Also export reviews.csv next to the private curated Parquet table")
     args = parser.parse_args(argv)
 
     paths = sorted(Path(args.input).glob("*.parquet"))
@@ -161,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ids, recommended, minutes, created, per_file, counts = scan_filters(paths)
     keep, dedup = dedup_mask(ids, recommended, minutes, created)
+    del ids, recommended, minutes, created
     print("dedup", dedup, flush=True)
 
     out_dir = Path(args.out)
@@ -196,17 +213,16 @@ def main(argv: list[str] | None = None) -> int:
         if flags.any():
             model_writer.write_table(table.filter(pa.array(flags)))
             model_written += int(flags.sum())
-        grouped = selected.groupby("app_id").agg(app_name=("app_name", "first"),
-                                                 reviews=("review_id", "size"),
-                                                 recommended=("recommended", "sum"),
-                                                 minutes=("author.playtime_at_review", "median"))
-        for app_id, row in grouped.iterrows():
-            entry = coverage.setdefault(str(int(app_id)), [row["app_name"], 0, 0, float(row["minutes"])])
-            entry[1] += int(row["reviews"])
-            entry[2] += int(row["recommended"])
+        for app_id, game in selected.groupby("app_id"):
+            entry = coverage.setdefault(str(int(app_id)), [game["app_name"].iloc[0], 0, 0, []])
+            entry[1] += len(game)
+            entry[2] += int(game["recommended"].sum())
+            entry[3].append(game["author.playtime_at_review"].to_numpy(dtype=np.float64, copy=True))
         print(f"write {path.name}: {len(selected)} kept, total {written}", flush=True)
     full_writer.close()
     model_writer.close()
+    if args.write_csv:
+        export_private_csv(full_path, out_dir / "reviews.csv")
 
     flow = {**counts, **dedup, "curated_rows": written, "model_rows": model_written}
     flow["excluded_total"] = counts["source_rows"] - written
@@ -216,7 +232,8 @@ def main(argv: list[str] | None = None) -> int:
     pd.DataFrame(per_file).to_csv(reports / "source_files.csv", index=False)
     coverage_frame = pd.DataFrame(
         [{"game_id": k, "game_title": v[0], "reviews": v[1], "recommended": v[2],
-          "recommend_rate": v[2] / v[1], "median_playtime_minutes": v[3]} for k, v in coverage.items()]
+          "recommend_rate": v[2] / v[1],
+          "median_playtime_minutes": float(np.median(np.concatenate(v[3])))} for k, v in coverage.items()]
     ).sort_values("reviews", ascending=False)
     coverage_frame["review_share"] = coverage_frame["reviews"] / coverage_frame["reviews"].sum()
     coverage_frame.to_csv(reports / "coverage.csv", index=False)
@@ -225,16 +242,21 @@ def main(argv: list[str] | None = None) -> int:
         "status": "completed",
         "built_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "command": "python -m steam_project.formal_import",
-        "config": args.config, "config_sha256": sha256_file(Path(args.config)),
-        "input_glob": str(Path(args.input) / "*.parquet"),
+        "config": Path(args.config).as_posix(), "config_sha256": sha256_file(Path(args.config)),
+        "config_semantic_sha256": hashlib.sha256(
+            json.dumps(config, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest(),
+        "input_glob": (Path(args.input) / "*.parquet").as_posix(),
         "source_shards": len(paths),
         "flow": flow,
-        "columns": [c for c in COLUMNS if c != "refunded"],
+        "columns": SCHEMA.names,
         "missing_columns": {"refunded": "the 2021 source has no refund field"},
-        "outputs": {"curated_parquet": str(full_path), "curated_rows": written,
-                    "model_parquet": str(model_path), "model_rows": model_written},
+        "outputs": {"curated_parquet": full_path.as_posix(), "curated_rows": written,
+                    "model_parquet": model_path.as_posix(), "model_rows": model_written},
         "private_warning": "curated parquet holds local user ids; it stays out of the repository",
     }
+    if args.write_csv:
+        manifest["outputs"]["curated_csv"] = (out_dir / "reviews.csv").as_posix()
     (reports / "import_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"flow": flow}, ensure_ascii=False), flush=True)
     return 0

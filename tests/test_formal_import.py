@@ -63,3 +63,25 @@ def test_formal_import_applies_filters_dedup_and_writes_aggregates(tmp_path):
     coverage = __import__("pandas").read_csv(reports / "coverage.csv")
     assert len(coverage) == 2
     assert "user_id" not in (reports / "coverage.csv").read_text(encoding="utf-8")
+
+
+def test_coverage_median_uses_all_shards(tmp_path):
+    import pandas as pd
+
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    shard(raw / "0000.parquet", [row(100, 1, 1, True, 0.0)])
+    shard(raw / "0001.parquet", [row(100, 2, 2, True, 20.0),
+                                 row(100, 3, 3, False, 60.0)])
+    config = tmp_path / "sample.json"
+    config.write_text(json.dumps({"sampling": {"modeling": {"modulus": 1, "residue": 0}}}))
+    reports = tmp_path / "reports"
+    assert main(["--config", str(config), "--input", str(raw),
+                 "--out", str(tmp_path / "curated"), "--reports", str(reports), "--write-csv"]) == 0
+    game = pd.read_csv(reports / "coverage.csv").iloc[0]
+    assert game["reviews"] == 3
+    assert game["median_playtime_minutes"] == 20.0
+    manifest = json.loads((reports / "import_manifest.json").read_text(encoding="utf-8"))
+    exported = pd.read_csv(manifest["outputs"]["curated_csv"])
+    assert list(exported.columns) == manifest["columns"]
+    assert exported.playtime_minutes.tolist() == [0.0, 20.0, 60.0]
