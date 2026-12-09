@@ -166,6 +166,13 @@
       "member": "kryptomere",
       "operation": "request-changes",
       "task": "P01"
+    },
+    {
+      "at": "2026-12-09T06:43:12+00:00",
+      "id": "d0f36ebf0b7b4caf8d9e530d92c04c6d",
+      "member": "kryptomere",
+      "operation": "claim",
+      "task": "P01"
     }
   ],
   "format": 1,
@@ -176,7 +183,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 24,
+  "revision": 25,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -228,7 +235,8 @@
       "code_branch": "work/P01/4d70870768294ba3",
       "completion": null,
       "contributors": [
-        "zheruizhang1018"
+        "zheruizhang1018",
+        "kryptomere"
       ],
       "deliverables": [
         "记录正式数据的确切来源、版本、实际压缩与解压字节数、记录数及可复查证据",
@@ -321,7 +329,13 @@
       },
       "id": "P01",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "branch": "work/P01/f5a3c6a12d6342e7",
+        "claimed_at": "2026-12-09T06:43:12+00:00",
+        "member": "kryptomere",
+        "start_sha": "32d18b31dcc42d0ac99308e561736250bc7efde4",
+        "token": "f5a3c6a12d6342e795ffa40dc8ab3b5a"
+      },
       "produces": {
         "raw_data": "v1"
       },
@@ -333,7 +347,7 @@
         "steam_project/audit.py",
         "tests/test_audit.py"
       ],
-      "status": "paused",
+      "status": "active",
       "submission": {
         "at": "2026-12-08T11:22:11+00:00",
         "branch": "work/P01/4d70870768294ba3",
