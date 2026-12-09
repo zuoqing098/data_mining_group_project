@@ -30,7 +30,7 @@ python -m steam_project.import_2021 --input data/raw/steam2021/steam_reviews.csv
 
 ## 复现小规模试采
 
-在仓库根目录用 Python 3.11–3.13 创建独立虚拟环境。测试过的版本为 Python 3.13.9。使用同一快照可重跑分析。再次调用接口将得到新的快照，历史评论也可能因编辑或删除产生差异。
+在仓库根目录用 Python 3.11 及以上创建独立虚拟环境。本机已在 3.14.6 的干净 venv 内复跑安装与测试，实际版本、峰值内存和限制见 [运行环境](docs/environment.md)。使用同一快照可重跑分析。再次调用接口将得到新的快照，历史评论也可能因编辑或删除产生差异。
 
 ```sh
 python -m venv .venv
@@ -69,7 +69,7 @@ python -m steam_project.analysis --input data/processed/ucsd-v1/reviews.csv --ou
 ## 首次使用
 
 1. 克隆共享仓库并在仓库目录打开 agent。Codex 从仓库内的 `.agents/skills/steam-relay/` 发现 skill。成员也可以输入 `$steam-relay`，或让其他 agent 直接读取 [SKILL.md](.agents/skills/steam-relay/SKILL.md)。
-2. Skill 随这个仓库获取和更新。安装范围限定在项目目录。每人准备 Python 3.11–3.13 和 Git，使用自己的账号。
+2. Skill 随这个仓库获取和更新。安装范围限定在项目目录。每人准备 Python 3.11 及以上和 Git，使用自己的账号；依赖安装见 [运行环境](docs/environment.md)。
 3. 使用自己的 GitHub 账号接受仓库邀请。按 [HANDOFF.md](HANDOFF.md) 查询当前任务，先查看受阻原因和领取条件。
 
 ```text
