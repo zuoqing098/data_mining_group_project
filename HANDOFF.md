@@ -93,3 +93,26 @@ python .agents/skills/steam-relay/scripts/relay.py status --task T01
 把 `T01` 替换为实际任务。汇总状态不会显示完整交接，必须继续读取需要接手任务的详情。已有脚本保留交接中的扩展审核字段，但不自动验证其真实性。
 
 原生 `git clone` 本身不会弹出上述提醒。这项行为由读取本仓库入口的 agent 执行；成员独立手动 clone 后，也应先让 agent 读取 `AGENTS.md`。本项目不安装自动 Git 钩子或额外登录插件。
+## 7. 如何补齐 relay 登记（交给任一非本次执行者的成员）
+
+只有 P01、P02 能立刻登记：它们已 submit 且代码已进 main。P03–P07 **不能**马上登记——P03 依赖 P00 与 P01，而 P00 仍 blocked、P01 未 complete；后面 P04a→P05→P06/P07 是串行依赖。所以先完成下面两步，P03 才有条件。
+
+**P01**（检查点 32d18b31dcc42d0ac99308e561736250bc7efde4，PR #2）
+
+    git pull --ff-only
+    python3 .agents/skills/steam-relay/scripts/relay.py begin-review P01 --member <你的成员ID>
+    # 核对 PR #2 的差异与 docs/data/steam2021/audit.json，写 .git/review-P01.json：
+    #   target_sha = 32d18b31dcc42d0ac99308e561736250bc7efde4
+    #   checks 里填你实际跑过的命令与结果
+    python3 .agents/skills/steam-relay/scripts/relay.py approve P01 --member <你的成员ID> --token <begin-review 返回的 token> --evidence .git/review-P01.json
+    # 合并后检查证据 .git/postmerge-P01.json 的 target_sha 必须等于当前 origin/main
+    python3 .agents/skills/steam-relay/scripts/relay.py complete P01 --member <你的成员ID> --evidence .git/postmerge-P01.json
+
+**P02**（检查点 f6c6d938c6b2c83eb67827a5780aeebe58949ea5，PR #3）：同上，把 P01 换成 P02。
+
+注意：approve 的成员不能是提交者 zheruizhang1018；complete 时 origin/main 必须是包含检查点的普通合并，当前是 6206700f3493f96b5834a5316bba136d9b707337。
+
+P00 完成后（需要能查阅 final.pdf 的成员），P03 才可 claim；P03→P04a→P05 需依次完成，P06/P07 才能接。在此之前，P03–P07 的交付以 git log 与本文件为准。
+
+---
+
