@@ -35,8 +35,16 @@ pyarrow>=23; python_version >= "3.14"
 
 ## 3. 最小读取入口
 
+P02 的独立提交 `f6c6d93` 支持用 CSV 做最小读取。将实际数据集的 CSV 或带完整表头的样本放到下列输入路径，从仓库根目录运行，输出选用新的本地目录。
+
 ```sh
-python -m steam_project.audit steam2021 --input data/raw/steam2021 --out docs/data/steam2021
+python -m steam_project.import_2021 --input data/raw/steam2021/steam_reviews.csv --out data/private/p02-smoke --max-source-rows 100
+```
+
+下方 Parquet 审计入口随 P01 提交 `32d18b3` 引入。在包含该提交的主分支上运行。复验时指定新的输出目录，可保留仓库中已经提交的汇总表。
+
+```sh
+python -m steam_project.audit steam2021 --input data/raw/steam2021 --out data/private/p02-parquet-audit
 ```
 
 实测（全量 17 个分片、21,747,371 行、4,578,317,191 字节）：
@@ -58,4 +66,4 @@ python -m steam_project.association --input <分析表.csv> --out <运行目录>
 - 数据本身占 4.58 GB（parquet）或 7.77 GB（原始 zip）；分析表与运行目录另计。
 - 本机 `~/.matplotlib` 不可写，matplotlib 会退化到临时缓存目录。需要出图时设置 `MPLCONFIGDIR`，例如 `export MPLCONFIGDIR=/tmp/mpl`。
 - pip 的默认缓存目录在本机也不可写，安装时加 `--cache-dir /tmp/pipcache` 可避免告警。
-- 未验证 Windows 与 Linux；上述版本组合只在 macOS arm64 上复跑过。
+- 12 月 9 日在 Windows x64、CPython 3.12.14 的新建 venv 中从 PyPI 安装项目依赖，`python -m pip check` 通过，pyarrow 21.0.0、pytest 9.2.0。P02 独立提交的 47 项测试全部通过。用完整的真实 CSV 前缀文件另跑一次，不加行数上限时读入 101 条，输出 101 条。Linux 环境待复验。
