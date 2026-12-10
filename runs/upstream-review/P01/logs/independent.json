@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\.venv\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P01\\independent.py"
+  ],
+  "cwd": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project",
+  "exit_code": 1,
+  "seconds": 1.6205938999773934,
+  "log": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P01\\logs\\independent.log",
+  "stdout_tail": "arithmetic\",\n    \"status\": \"PASS\",\n    \"actual\": true,\n    \"expected\": true\n  },\n  {\n    \"name\": \"bin_total\",\n    \"status\": \"PASS\",\n    \"actual\": 21721689,\n    \"expected\": 21721689\n  },\n  {\n    \"name\": \"year_total\",\n    \"status\": \"PASS\",\n    \"actual\": 21747371,\n    \"expected\": 21747371\n  },\n  {\n    \"name\": \"language_total\",\n    \"status\": \"PASS\",\n    \"actual\": 21747371,\n    \"expected\": 21747371\n  },\n  {\n    \"name\": \"manifest_bytes\",\n    \"status\": \"PASS\",\n    \"actual\": 4578317191,\n    \"expected\": 4578317191\n  },\n  {\n    \"name\": \"synthetic_valid_rows\",\n    \"status\": \"PASS\",\n    \"actual\": 3,\n    \"expected\": 3\n  },\n  {\n    \"name\": \"synthetic_invalid_rows\",\n    \"status\": \"PASS\",\n    \"actual\": 5,\n    \"expected\": 5\n  },\n  {\n    \"name\": \"synthetic_negative_or_missing_no_double_count\",\n    \"status\": \"FAIL\",\n    \"actual\": 6,\n    \"expected\": 5\n  },\n  {\n    \"name\": \"synthetic_cross_shard_mean\",\n    \"status\": \"PASS\",\n    \"actual\": 1.3333333333333333,\n    \"expected\": 1.3333333333333333\n  },\n  {\n    \"name\": \"synthetic_no_valid_mean_blank\",\n    \"status\": \"PASS\",\n    \"actual\": \"\",\n    \"expected\": \"\"\n  },\n  {\n    \"name\": \"actual_shard_bytes\",\n    \"status\": \"PASS\",\n    \"actual\": 50199572,\n    \"expected\": 50199572\n  },\n  {\n    \"name\": \"actual_shard_sha256\",\n    \"status\": \"PASS\",\n    \"actual\": \"3c9c224c551738b04d46c79393d8442b50c3e5d964fe9a03639eb86d393da80d\",\n    \"expected\": \"3c9c224c551738b04d46c79393d8442b50c3e5d964fe9a03639eb86d393da80d\"\n  },\n  {\n    \"name\": \"actual_shard_rows\",\n    \"status\": \"PASS\",\n    \"actual\": 167371,\n    \"expected\": 167371\n  },\n  {\n    \"name\": \"actual_shard_independent_app_counts\",\n    \"status\": \"PASS\",\n    \"actual\": true,\n    \"expected\": true\n  },\n  {\n    \"name\": \"actual_shard_independent_means\",\n    \"status\": \"PASS\",\n    \"actual\": true,\n    \"expected\": true\n  }\n]\n",
+  "stderr_tail": ""
+}

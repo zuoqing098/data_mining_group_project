@@ -1,0 +1,16 @@
+{
+  "thresholds": [
+    "fixed_10h",
+    "fixed_2h",
+    "fixed_5h",
+    "fixed_20h",
+    "fixed_50h",
+    "within_game_q0.5_min20",
+    "within_game_q0.75_min20"
+  ],
+  "quadrants_close": true,
+  "negative_share": true,
+  "negative_among_long": true,
+  "long_among_negative": true,
+  "note": "Aggregate invariants only; no full input reconstruction"
+}

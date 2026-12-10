@@ -1,0 +1,276 @@
+{
+  "api": "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/",
+  "capture_started_utc": "2026-12-02T07:25:22.940337+00:00",
+  "config": {
+    "windows": [
+      [
+        "2023-10-01",
+        "2023-10-31"
+      ],
+      [
+        "2024-10-01",
+        "2024-10-31"
+      ],
+      [
+        "2025-10-01",
+        "2025-10-31"
+      ]
+    ],
+    "apps": {
+      "570": "Dota 2",
+      "620": "Portal 2",
+      "730": "Counter-Strike 2",
+      "105600": "Terraria",
+      "413150": "Stardew Valley",
+      "646570": "Slay the Spire",
+      "1086940": "Baldur's Gate 3",
+      "1245620": "Elden Ring"
+    },
+    "pages_per_cell": 1,
+    "rows_per_page": 100,
+    "filter_offtopic_activity": true
+  },
+  "pages": [
+    {
+      "app_id": "570",
+      "title": "Dota 2",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 22572,
+      "fetched_utc": "2026-12-02T07:25:23.939143+00:00"
+    },
+    {
+      "app_id": "570",
+      "title": "Dota 2",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 18866,
+      "fetched_utc": "2026-12-02T07:25:25.837521+00:00"
+    },
+    {
+      "app_id": "570",
+      "title": "Dota 2",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 20309,
+      "fetched_utc": "2026-12-02T07:25:27.664886+00:00"
+    },
+    {
+      "app_id": "620",
+      "title": "Portal 2",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 3083,
+      "fetched_utc": "2026-12-02T07:25:30.049585+00:00"
+    },
+    {
+      "app_id": "620",
+      "title": "Portal 2",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 3922,
+      "fetched_utc": "2026-12-02T07:25:31.783233+00:00"
+    },
+    {
+      "app_id": "620",
+      "title": "Portal 2",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 2758,
+      "fetched_utc": "2026-12-02T07:25:33.695631+00:00"
+    },
+    {
+      "app_id": "730",
+      "title": "Counter-Strike 2",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 109810,
+      "fetched_utc": "2026-12-02T07:25:35.503340+00:00"
+    },
+    {
+      "app_id": "730",
+      "title": "Counter-Strike 2",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 55059,
+      "fetched_utc": "2026-12-02T07:25:37.299780+00:00"
+    },
+    {
+      "app_id": "730",
+      "title": "Counter-Strike 2",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 82715,
+      "fetched_utc": "2026-12-02T07:25:39.140526+00:00"
+    },
+    {
+      "app_id": "105600",
+      "title": "Terraria",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 13742,
+      "fetched_utc": "2026-12-02T07:25:40.973344+00:00"
+    },
+    {
+      "app_id": "105600",
+      "title": "Terraria",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 8993,
+      "fetched_utc": "2026-12-02T07:25:43.226941+00:00"
+    },
+    {
+      "app_id": "105600",
+      "title": "Terraria",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 9326,
+      "fetched_utc": "2026-12-02T07:25:45.294386+00:00"
+    },
+    {
+      "app_id": "413150",
+      "title": "Stardew Valley",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 7496,
+      "fetched_utc": "2026-12-02T07:25:47.265558+00:00"
+    },
+    {
+      "app_id": "413150",
+      "title": "Stardew Valley",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 13483,
+      "fetched_utc": "2026-12-02T07:25:49.365885+00:00"
+    },
+    {
+      "app_id": "413150",
+      "title": "Stardew Valley",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 10595,
+      "fetched_utc": "2026-12-02T07:25:51.317956+00:00"
+    },
+    {
+      "app_id": "646570",
+      "title": "Slay the Spire",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 1713,
+      "fetched_utc": "2026-12-02T07:25:53.341803+00:00"
+    },
+    {
+      "app_id": "646570",
+      "title": "Slay the Spire",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 1788,
+      "fetched_utc": "2026-12-02T07:25:55.185997+00:00"
+    },
+    {
+      "app_id": "646570",
+      "title": "Slay the Spire",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 1992,
+      "fetched_utc": "2026-12-02T07:25:57.220010+00:00"
+    },
+    {
+      "app_id": "1086940",
+      "title": "Baldur's Gate 3",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 33186,
+      "fetched_utc": "2026-12-02T07:25:59.328608+00:00"
+    },
+    {
+      "app_id": "1086940",
+      "title": "Baldur's Gate 3",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 9025,
+      "fetched_utc": "2026-12-02T07:26:01.331843+00:00"
+    },
+    {
+      "app_id": "1086940",
+      "title": "Baldur's Gate 3",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 6512,
+      "fetched_utc": "2026-12-02T07:26:04.567672+00:00"
+    },
+    {
+      "app_id": "1245620",
+      "title": "Elden Ring",
+      "start": "2023-10-01",
+      "end": "2023-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 12608,
+      "fetched_utc": "2026-12-02T07:26:06.432702+00:00"
+    },
+    {
+      "app_id": "1245620",
+      "title": "Elden Ring",
+      "start": "2024-10-01",
+      "end": "2024-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 10764,
+      "fetched_utc": "2026-12-02T07:26:08.827616+00:00"
+    },
+    {
+      "app_id": "1245620",
+      "title": "Elden Ring",
+      "start": "2025-10-01",
+      "end": "2025-10-31",
+      "page": 1,
+      "rows": 100,
+      "total_matching": 5142,
+      "fetched_utc": "2026-12-02T07:26:10.810090+00:00"
+    }
+  ],
+  "complete_for_configured_requests": true
+}

@@ -1,0 +1,105 @@
+{
+  "source": {
+    "dataset": "Steam Reviews Dataset 2021 (najzeko, Kaggle) via HuggingFace mirror",
+    "page": "https://www.kaggle.com/datasets/najzeko/steam-reviews-2021",
+    "mirror": "https://huggingface.co/datasets/GianLucaSpagnolo/Steam_Reviews_Dataset_2021",
+    "parquet_url": "https://huggingface.co/datasets/GianLucaSpagnolo/Steam_Reviews_Dataset_2021/resolve/refs%2Fconvert%2Fparquet/default/train",
+    "license": "not stated on the mirror page; confirm before redistribution",
+    "original_archive_bytes": 7771724101,
+    "original_archive_note": "zip size reported by the mirror API for Steam_Reviews_Dataset_2021.zip"
+  },
+  "retrieved_at_utc": "2026-12-10T13:13:46+00:00",
+  "scope": "all downloaded parquet shards of the mirror conversion",
+  "files": [
+    {
+      "file": "0016.parquet",
+      "bytes": 50199572,
+      "rows": 167371,
+      "sha256": "3c9c224c551738b04d46c79393d8442b50c3e5d964fe9a03639eb86d393da80d"
+    }
+  ],
+  "scale": {
+    "shards": 1,
+    "parquet_bytes": 50199572,
+    "parquet_mb": 50.2,
+    "parquet_mib": 47.9,
+    "rows": 167371,
+    "original_zip_bytes": 7771724101,
+    "course_threshold_note": "final.pdf states >99M; unit (MB, MiB, or million rows) is not defined, so no unit is assumed here"
+  },
+  "records": {
+    "distinct_review_id": 167371,
+    "duplicate_review_id_rows": 0,
+    "distinct_users": 163723,
+    "distinct_apps": 17
+  },
+  "labels": {
+    "recommended_true": 150433,
+    "recommended_false": 16938,
+    "recommend_rate": 0.8987996725836614
+  },
+  "playtime": {
+    "field_used_for_analysis": "author.playtime_at_review",
+    "unit": "minutes (as stored); converted to hours in analysis",
+    "valid_rows": 167216,
+    "invalid_rows": 155,
+    "zero_minutes_rows": 0,
+    "negative_or_missing_rows": 155,
+    "hour_quantiles": {
+      "0": 0.016666666666666666,
+      "0.25": 5.116666666666666,
+      "0.5": 12.9,
+      "0.75": 30.383333333333333,
+      "0.9": 64.31666666666666,
+      "0.99": 377.7558333333344,
+      "1": 9764.25
+    },
+    "forever_gt_at_review": 138218,
+    "forever_eq_at_review": 28984,
+    "forever_lt_at_review": 14
+  },
+  "time": {
+    "created_utc": [
+      "2016-07-29T01:09:28+00:00",
+      "2021-01-23T17:58:26+00:00"
+    ],
+    "updated_utc": [
+      "2016-07-29T01:09:28+00:00",
+      "2021-01-23T17:58:26+00:00"
+    ],
+    "timestamp_changed_rows": 23780,
+    "note": "created is the review post time; updated changes when a review is edited. Both are UTC seconds."
+  },
+  "flags": {
+    "recommended_true": 150433,
+    "steam_purchase_true": 137137,
+    "received_for_free_true": 6103,
+    "written_during_early_access_true": 10302
+  },
+  "nulls": {
+    "app_id": 0,
+    "app_name": 0,
+    "author.num_games_owned": 0,
+    "author.num_reviews": 0,
+    "author.playtime_at_review": 155,
+    "author.playtime_forever": 0,
+    "author.steamid": 0,
+    "comment_count": 0,
+    "language": 0,
+    "received_for_free": 0,
+    "recommended": 0,
+    "review_id": 0,
+    "steam_purchase": 0,
+    "timestamp_created": 0,
+    "timestamp_updated": 0,
+    "votes_funny": 0,
+    "votes_helpful": 0,
+    "written_during_early_access": 0
+  },
+  "research_notes": [
+    "author.playtime_at_review is recorded at review time; author.playtime_forever is the snapshot value and must not be used as the event-time variable.",
+    "recommended is the binary Steam vote, not a rating scale and not text sentiment.",
+    "the mirror conversion supplies the same columns as the original CSV; the original archive is 7,771,724,101 bytes.",
+    "coverage is limited to reviews the mirror contains; deleted or filtered reviews are not observable."
+  ]
+}

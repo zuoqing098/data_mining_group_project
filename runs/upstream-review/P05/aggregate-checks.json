@@ -1,0 +1,10 @@
+{
+  "flow_closes": true,
+  "coverage_rows": 21586790,
+  "games": 315,
+  "source_shards": 17,
+  "source_rows": 21747371,
+  "source_hashes_equal_audit_manifest": true,
+  "config_semantic_hash_matches": true,
+  "note": "17 source files not present; only 0016 independently rehashed this run"
+}

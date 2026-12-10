@@ -1,0 +1,130 @@
+{
+  "timestamp": "2026-12-10T20:11:01.070275+08:00",
+  "purpose": "P08b2 development preparation only; no training, claim, branch creation or formal file edits",
+  "head": "72c02e28fafec086430ba5dce39d2ae752cc80d2",
+  "branch": "main",
+  "status_before": "?? data/",
+  "status_at_capture": "?? data/\n",
+  "pr10_source_commit": "218ebb1aec58efba7a6c3f7dd97474b2be390a5e",
+  "snapshots": {
+    "pr10-formal-evaluation.snapshot.json": {
+      "source": "configs/formal-evaluation.json",
+      "sha256": "dd8dcb7fe24ad20f67f31429bb8c20eb2f60b224e8aaacf39041ab63e0462daf"
+    },
+    "pr10-evaluation-protocol.snapshot.md": {
+      "source": "docs/EVALUATION_PROTOCOL.md",
+      "sha256": "86b2ac76fe222b1660ff660ac2536e2c725c3682a2b5a93e7c0762e5f86fcd2c"
+    }
+  },
+  "source_sha256": {
+    "steam_project/analysis.py": "f9ce60852f91e4d04c2395dfda2206af9352ed9ea3df14ec8a898259837a8480",
+    "tests/test_analysis.py": "4086a7a4a0f87b0b90f7f4b5240c5dd495276268c013125b83fac72b9ff4c3fe",
+    "runs/p08b2-preflight/data-arrival-split-check.json": "91411e6f2bfd520e9a552cf6d38d5e869869b0a0b75b26e0a34c299d0bc9ab29"
+  },
+  "prior_data_validation": {
+    "purpose": "Existing split reproduction only; not a P08a release or random forest training",
+    "input_sha256": "eaedaf8c52d12b301908bbf39cc5f66458b8f012af601241ed0d65251cceafa9",
+    "rows": 4315814,
+    "partitions": {
+      "train": {
+        "n_reviews": 2590060,
+        "n_reviewers": 2145172,
+        "n_games": 315,
+        "n_recommended": 2263728,
+        "n_not_recommended": 326332
+      },
+      "validation": {
+        "n_reviews": 863264,
+        "n_reviewers": 715058,
+        "n_games": 315,
+        "n_recommended": 754379,
+        "n_not_recommended": 108885
+      },
+      "test": {
+        "n_reviews": 862490,
+        "n_reviewers": 715058,
+        "n_games": 315,
+        "n_recommended": 753941,
+        "n_not_recommended": 108549
+      }
+    },
+    "matches_historical_counts": true,
+    "reviewer_overlaps": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "seed": 20261202
+  },
+  "hardware": {
+    "method": "ctypes kernel32.GlobalMemoryStatusEx; os.cpu_count; shutil.disk_usage",
+    "success": true,
+    "ram_total_bytes": 33846259712,
+    "ram_available_bytes": 8344862720,
+    "logical_cpu_count": 18,
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "disk": {
+      "total": 214748360704,
+      "used": 197166669824,
+      "free": 17581690880
+    }
+  },
+  "environment": {
+    "python": "3.14.7",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "pyarrow": "26.0.1"
+    }
+  },
+  "analytical_memory_estimates_bytes_not_measured_peak": {
+    "full_dense_float32": 5455188896,
+    "train_dense_float32": 3273835840,
+    "full_csr_float32_int32_upper": 86316284,
+    "train_csr_float32_int32_upper": 51801204,
+    "tree_node_struct_bytes": 64,
+    "forest_node_and_binary_value_upper_by_depth": {
+      "8": 4088000,
+      "12": 65528000,
+      "16": 414392000
+    }
+  },
+  "checks_this_turn": [
+    {
+      "command": "git status --short; git branch --show-current; git rev-parse HEAD; git remote get-url origin",
+      "result": "main; HEAD above; only untracked data/; expected origin"
+    },
+    {
+      "command": "git show 218ebb1aec58efba7a6c3f7dd97474b2be390a5e:configs/formal-evaluation.json; git show 218ebb1aec58efba7a6c3f7dd97474b2be390a5e:docs/EVALUATION_PROTOCOL.md",
+      "result": "Read exact Git objects and saved byte-preserving preparation snapshots"
+    },
+    {
+      "command": "python .agents/skills/steam-relay/scripts/relay.py status --task P08b2",
+      "exit_code": 1,
+      "result": "Git operation failed: ls-remote --heads: fatal: unable to access https://github.com/zuoqing098/data_mining_group_project.git/: schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS (0x8009030e). Current remote state not reconfirmed."
+    },
+    {
+      "command": "Get-CimInstance Win32_OperatingSystem; Get-CimInstance Win32_Processor",
+      "result": "PermissionDenied HRESULT 0x80041003; fallback read-only Win32 memory API succeeded"
+    },
+    {
+      "command": "git check-ignore runs/p08b2/preparation.md",
+      "exit_code": 0,
+      "result": "runs/p08b2/preparation.md ignored"
+    },
+    {
+      "command": "Read analysis.py, test_analysis.py, installed sklearn/ensemble/_forest.py and sklearn.tree._tree.NODE_DTYPE",
+      "result": "Source/API inspection only; no estimator constructed or fitted"
+    }
+  ],
+  "not_run": [
+    "Random forest training, including pilot fits",
+    "Model tests in this turn",
+    "Full-data split regeneration in this turn",
+    "Model test-set predictions or scoring",
+    "Claim, submit, push, review or merge"
+  ],
+  "runtime_measurement": null
+}

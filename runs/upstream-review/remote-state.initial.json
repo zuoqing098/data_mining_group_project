@@ -1,0 +1,1054 @@
+{
+  "events": [
+    {
+      "at": "2026-12-02T08:19:34+00:00",
+      "id": "78d01871657e4ec9874def5cce23ab3a",
+      "member": "zuoqing098",
+      "operation": "init"
+    },
+    {
+      "at": "2026-12-02T08:25:28+00:00",
+      "id": "09aec9d28b8542adabeb811f49e7265a",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P00"
+    },
+    {
+      "at": "2026-12-02T08:25:35+00:00",
+      "id": "5ad37492359d414a853fe6582dfc8668",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-02T08:25:42+00:00",
+      "id": "8282cb6acc964edd9d890e58917446a5",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-02T08:35:11+00:00",
+      "id": "94dbf70e8fb747d18a1c833867f658a8",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P03"
+    },
+    {
+      "at": "2026-12-02T08:35:18+00:00",
+      "id": "4fd990b4fd84475ca2312d66abc378fe",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P04a"
+    },
+    {
+      "at": "2026-12-02T08:35:25+00:00",
+      "id": "2758003fd07644d997d5bedf5e3eee4e",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P04b"
+    },
+    {
+      "at": "2026-12-02T08:35:31+00:00",
+      "id": "30838c1f2ac84cb3b72fddf85946769f",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P05"
+    },
+    {
+      "at": "2026-12-02T08:35:38+00:00",
+      "id": "40936c538d9641b7ba4661a93989fbb9",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P06"
+    },
+    {
+      "at": "2026-12-02T08:35:45+00:00",
+      "id": "0206434c54d94a8cb37594c47cf88e06",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P07"
+    },
+    {
+      "at": "2026-12-02T08:35:52+00:00",
+      "id": "17e51effca904484aea153b8e3a3632c",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08a"
+    },
+    {
+      "at": "2026-12-02T08:35:59+00:00",
+      "id": "a9aa1a42f6b7461eae46d20776d9d250",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08b1"
+    },
+    {
+      "at": "2026-12-02T08:36:06+00:00",
+      "id": "0cd609e096424e2ea38172e717d92afe",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08b2"
+    },
+    {
+      "at": "2026-12-02T08:36:12+00:00",
+      "id": "75e2359758b0435baabeb83922b0e486",
+      "member": "zuoqing098",
+      "operation": "add",
+      "task": "P08c"
+    },
+    {
+      "at": "2026-12-02T08:44:58+00:00",
+      "id": "df8d9f3d0cba493089c762fa6ff4748b",
+      "member": "zuoqing098",
+      "operation": "revise",
+      "task": "P04b"
+    },
+    {
+      "at": "2026-12-02T08:45:05+00:00",
+      "id": "5ebb9458c3f84b3e8e4ff9cfb5dfae94",
+      "member": "zuoqing098",
+      "operation": "revise",
+      "task": "P05"
+    },
+    {
+      "at": "2026-12-08T11:15:45+00:00",
+      "id": "736bf17e007341ea9b92e2bafc5523ab",
+      "member": "zheruizhang1018",
+      "operation": "unblock",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-08T11:16:00+00:00",
+      "id": "285c3b4220214b44be78cad06c4431e1",
+      "member": "zheruizhang1018",
+      "operation": "claim",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-08T11:22:11+00:00",
+      "id": "6cd16db11c804ca48e97170fb889e0fd",
+      "member": "zheruizhang1018",
+      "operation": "submit",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-08T11:22:51+00:00",
+      "id": "4d2e04fc1d434987a5775986a061a962",
+      "member": "zheruizhang1018",
+      "operation": "unblock",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-08T11:23:01+00:00",
+      "id": "f64cb9922f1f4744896f4b22362efed0",
+      "member": "zheruizhang1018",
+      "operation": "claim",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-08T11:28:18+00:00",
+      "id": "9573cbf02bc646329b64f5a58fe1e488",
+      "member": "zheruizhang1018",
+      "operation": "submit",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:38:33+00:00",
+      "id": "e87dad0e1b1c484a8298facc0389a45c",
+      "member": "kryptomere",
+      "operation": "begin-review",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-09T06:42:58+00:00",
+      "id": "0d0460b103b5401dbeb2b90c2fa69f7a",
+      "member": "kryptomere",
+      "operation": "request-changes",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-09T06:43:12+00:00",
+      "id": "d0f36ebf0b7b4caf8d9e530d92c04c6d",
+      "member": "kryptomere",
+      "operation": "claim",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-09T06:45:08+00:00",
+      "id": "0a4cc1bcfd8f4231ab566a424cd80e2c",
+      "member": "kryptomere",
+      "operation": "submit",
+      "task": "P01"
+    },
+    {
+      "at": "2026-12-09T06:45:29+00:00",
+      "id": "077ea71e19c84e6b86dfa52edaf264a3",
+      "member": "kryptomere",
+      "operation": "begin-review",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:45:51+00:00",
+      "id": "43b1d0cd91054295af9fbd58174cd405",
+      "member": "kryptomere",
+      "operation": "request-changes",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:46:12+00:00",
+      "id": "4a7b80de264a45d28185e86c3f33b6bd",
+      "member": "kryptomere",
+      "operation": "claim",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:47:27+00:00",
+      "id": "da0621b79952438cb380202153379986",
+      "member": "kryptomere",
+      "operation": "submit",
+      "task": "P02"
+    },
+    {
+      "at": "2026-12-09T06:47:38+00:00",
+      "id": "cf48fbb0945c4beead0f9f471bb2a014",
+      "member": "kryptomere",
+      "operation": "unblock",
+      "task": "P00"
+    },
+    {
+      "at": "2026-12-09T06:47:51+00:00",
+      "id": "649802c489eb49c094716aff64efac59",
+      "member": "kryptomere",
+      "operation": "claim",
+      "task": "P00"
+    },
+    {
+      "at": "2026-12-09T06:49:22+00:00",
+      "id": "7313b42d2bc148a3988b311159714222",
+      "member": "kryptomere",
+      "operation": "submit",
+      "task": "P00"
+    }
+  ],
+  "format": 1,
+  "main": "main",
+  "members": [
+    "zuoqing098",
+    "zheruizhang1018",
+    "kryptomere",
+    "qianchen060816-crypto"
+  ],
+  "revision": 33,
+  "tasks": {
+    "P00": {
+      "acceptance": [
+        "另一真实成员可对照 final.pdf 第1页复核全部要求；不再把已取得课程说明写成未知",
+        "展示日期与时长、问答时长、10%和35%权重准确；报告日期明确保留暂定，不擅自升级为正式通知",
+        "99M未被擅自解释成99MB、99MiB或9900万条；原始规模证据与分析样本范围分开，不添加所有实验必须全量的要求",
+        "建模、模型简要原理和实施、效果评估及对比、结果可解释性均标为必需；纯探索与四象限图不能代替",
+        "展示与最终报告均逐条覆盖内容清单并注明真实成员实际分工；动态接力不等于省略最终贡献说明",
+        "课程明确要求、小组自行决定和未说明事项分别记录；内部日期不冒充课程规定，未有研究结果不填造统计或模型表现"
+      ],
+      "approval": null,
+      "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 开工前确认领取者可以查阅 final.pdf。",
+      "checkpoint": "665155bbe04924996f6e4c7d7681cc640cedf868",
+      "code_branch": "work/P00/fd136bfb0bac41f1",
+      "completion": null,
+      "contributors": [
+        "kryptomere"
+      ],
+      "deliverables": [
+        "docs/course/REQUIREMENTS.md：以用户提供的 final.pdf 第1页为唯一课程依据，逐条保留原文含义与出处",
+        "记录总成绩45%=团队展示10%+最终报告35%；展示2026-12-15，约7–8分钟展示与3–4分钟问答；报告暂定2027-01-09",
+        "记录真实数据集大于99M要求及单位、压缩/解压口径尚未说明的歧义；关联实际来源、字节大小与记录数证据，待确认时不宣称满足",
+        "建立展示和报告的双份内容映射：标题摘要、背景动机意义、问题、数据来源构成字段、预处理探索、建模原理实施、效果评价对比解释、结论不足改进、实践价值展望、各成员实际分工",
+        "区分课程日期与建议内部里程碑，列出尚未知的提交格式、确切提交时间和具体授课方法等信息"
+      ],
+      "deps": [],
+      "estimate_minutes": 45,
+      "handoff": {
+        "arrival_notice": "请另一位成员对照任务说明和本次交付 SHA 验收。 课程方尚未说明 99M 的单位、提交平台与截止时刻。当前复核使用原 PDF 的两页本地渲染图，未上传课程原件。",
+        "checks": [
+          {
+            "command": "人工逐页对照 final.pdf 的两张原始页面渲染图",
+            "exit_code": 0,
+            "result": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。"
+          },
+          {
+            "command": "核对 docs/data/steam2021/files.csv 和 reports/formal/data/flow.csv",
+            "exit_code": 0,
+            "result": "17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。"
+          }
+        ],
+        "completed": [
+          "P00：核对课程原文并映射展示和报告要求"
+        ],
+        "input_versions": {},
+        "limitations": [
+          "课程方尚未说明 99M 的单位、提交平台与截止时刻。当前复核使用原 PDF 的两页本地渲染图，未上传课程原件。"
+        ],
+        "next_commands": [
+          "核对本任务 PR 的准确 SHA；对照任务卡独立验收。"
+        ],
+        "remaining": [],
+        "upload_review": {
+          "acceptance_results": [
+            {
+              "criterion": "另一真实成员可对照 final.pdf 第1页复核全部要求；不再把已取得课程说明写成未知",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "展示日期与时长、问答时长、10%和35%权重准确；报告日期明确保留暂定，不擅自升级为正式通知",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "99M未被擅自解释成99MB、99MiB或9900万条；原始规模证据与分析样本范围分开，不添加所有实验必须全量的要求",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "建模、模型简要原理和实施、效果评估及对比、结果可解释性均标为必需；纯探索与四象限图不能代替",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "展示与最终报告均逐条覆盖内容清单并注明真实成员实际分工；动态接力不等于省略最终贡献说明",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            },
+            {
+              "criterion": "课程明确要求、小组自行决定和未说明事项分别记录；内部日期不冒充课程规定，未有研究结果不填造统计或模型表现",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "status": "passed"
+            }
+          ],
+          "base_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
+          "coverage": "complete",
+          "coverage_gaps": [],
+          "gaps": [],
+          "interpretation_assumptions": [
+            "课程方尚未说明 99M 的单位、提交平台与截止时刻。当前复核使用原 PDF 的两页本地渲染图，未上传课程原件。"
+          ],
+          "requirement_mapping": [
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "docs/course/REQUIREMENTS.md：以用户提供的 final.pdf 第1页为唯一课程依据，逐条保留原文含义与出处",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "记录总成绩45%=团队展示10%+最终报告35%；展示2026-12-15，约7–8分钟展示与3–4分钟问答；报告暂定2027-01-09",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "记录真实数据集大于99M要求及单位、压缩/解压口径尚未说明的歧义；关联实际来源、字节大小与记录数证据，待确认时不宣称满足",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "建立展示和报告的双份内容映射：标题摘要、背景动机意义、问题、数据来源构成字段、预处理探索、建模原理实施、效果评价对比解释、结论不足改进、实践价值展望、各成员实际分工",
+              "source": "relay-state/P00",
+              "status": "passed"
+            },
+            {
+              "deliverable": "docs/course/REQUIREMENTS.md",
+              "evidence": "确认 10% / 35%、约 7–8 分钟展示与约 3–4 分钟问答、暂定报告日期，并逐项核对展示和报告的内容映射。 17 片、4,578,317,191 字节、21,747,371 条输入；分析表 21,586,790 条。",
+              "requirement": "区分课程日期与建议内部里程碑，列出尚未知的提交格式、确切提交时间和具体授课方法等信息",
+              "source": "relay-state/P00",
+              "status": "passed"
+            }
+          ],
+          "reviewed_files": [
+            "docs/course/REQUIREMENTS.md"
+          ],
+          "reviewer": "kryptomere"
+        },
+        "work_completeness": "complete"
+      },
+      "id": "P00",
+      "inputs": {},
+      "lease": null,
+      "produces": {
+        "course_requirements": "v1"
+      },
+      "resolution": "PR #1 已合并；可逐页查阅先前从老师原件渲染的两页完整图像并核对课程要求。",
+      "scopes": [
+        "docs/course/"
+      ],
+      "status": "review",
+      "submission": {
+        "at": "2026-12-09T06:49:22+00:00",
+        "branch": "work/P00/fd136bfb0bac41f1",
+        "by": "kryptomere",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/6",
+        "sha": "665155bbe04924996f6e4c7d7681cc640cedf868"
+      },
+      "title": "核对 final.pdf 并登记课程要求、时间与交付门槛"
+    },
+    "P01": {
+      "acceptance": [
+        "实际文件、来源版本、数据行数和覆盖统计可复查，明确区分源文件扫描范围、预览与导入样本",
+        "明确评价时与累计时长的差异；在 99M 的单位和口径未确认时如实登记，不宣称满足规模要求",
+        "从实际正式文件取得并复核上述证据后方可发布 raw_data；镜像公布值和试采结果只作参考"
+      ],
+      "approval": null,
+      "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 还需取得可核验的正式数据文件及来源版本；试采或预览不能完成本卡。",
+      "checkpoint": "27229c23bf9f1d84b974d82415769984ff911bbc",
+      "code_branch": "work/P01/f5a3c6a12d6342e7",
+      "completion": null,
+      "contributors": [
+        "zheruizhang1018",
+        "kryptomere"
+      ],
+      "deliverables": [
+        "记录正式数据的确切来源、版本、实际压缩与解压字节数、记录数及可复查证据",
+        "核验评价时长、累计时长、推荐标签、时间及 ID 的口径，并报告按游戏、时期和标签的覆盖、缺失与异常",
+        "复核已记录的试采覆盖及历史库连接损失，说明与正式数据的区别及尚未核实的范围"
+      ],
+      "deps": [],
+      "estimate_minutes": 60,
+      "handoff": {
+        "arrival_notice": "请另一位成员对照任务说明和本次交付 SHA 验收。 镜像与 Kaggle CSV 的逐值一致性、上游许可和异常记录成因仍待来源方确认。本次更正的是数据审计表中的游戏平均时长。",
+        "checks": [
+          {
+            "command": "python -m pytest -q",
+            "exit_code": 0,
+            "result": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。"
+          },
+          {
+            "command": "python -m steam_project.audit steam2021（修正前后各全量运行）",
+            "exit_code": 0,
+            "result": "17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。"
+          },
+          {
+            "command": "独立按游戏聚合有效时长并检查 315 个分母与均值",
+            "exit_code": 0,
+            "result": "263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。"
+          }
+        ],
+        "completed": [
+          "P01：按有效评价时长计算各游戏均值"
+        ],
+        "input_versions": {},
+        "limitations": [
+          "镜像与 Kaggle CSV 的逐值一致性、上游许可和异常记录成因仍待来源方确认。本次更正的是数据审计表中的游戏平均时长。"
+        ],
+        "next_commands": [
+          "核对本任务 PR 的准确 SHA；对照任务卡独立验收。"
+        ],
+        "remaining": [],
+        "upload_review": {
+          "acceptance_results": [
+            {
+              "criterion": "实际文件、来源版本、数据行数和覆盖统计可复查，明确区分源文件扫描范围、预览与导入样本",
+              "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+              "status": "passed"
+            },
+            {
+              "criterion": "明确评价时与累计时长的差异；在 99M 的单位和口径未确认时如实登记，不宣称满足规模要求",
+              "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+              "status": "passed"
+            },
+            {
+              "criterion": "从实际正式文件取得并复核上述证据后方可发布 raw_data；镜像公布值和试采结果只作参考",
+              "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+              "status": "passed"
+            }
+          ],
+          "base_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
+          "coverage": "complete",
+          "coverage_gaps": [],
+          "gaps": [],
+          "interpretation_assumptions": [
+            "镜像与 Kaggle CSV 的逐值一致性、上游许可和异常记录成因仍待来源方确认。本次更正的是数据审计表中的游戏平均时长。"
+          ],
+          "requirement_mapping": [
+            {
+              "deliverable": "steam_project/audit.py; tests/test_audit.py; docs/DATA_AUDIT.md; docs/data/steam2021/apps.csv",
+              "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+              "requirement": "记录正式数据的确切来源、版本、实际压缩与解压字节数、记录数及可复查证据",
+              "source": "relay-state/P01",
+              "status": "passed"
+            },
+            {
+              "deliverable": "steam_project/audit.py; tests/test_audit.py; docs/DATA_AUDIT.md; docs/data/steam2021/apps.csv",
+              "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+              "requirement": "核验评价时长、累计时长、推荐标签、时间及 ID 的口径，并报告按游戏、时期和标签的覆盖、缺失与异常",
+              "source": "relay-state/P01",
+              "status": "passed"
+            },
+            {
+              "deliverable": "steam_project/audit.py; tests/test_audit.py; docs/DATA_AUDIT.md; docs/data/steam2021/apps.csv",
+              "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+              "requirement": "复核已记录的试采覆盖及历史库连接损失，说明与正式数据的区别及尚未核实的范围",
+              "source": "relay-state/P01",
+              "status": "passed"
+            }
+          ],
+          "reviewed_files": [
+            "steam_project/audit.py",
+            "tests/test_audit.py",
+            "docs/DATA_AUDIT.md",
+            "docs/data/steam2021/apps.csv"
+          ],
+          "reviewer": "kryptomere"
+        },
+        "work_completeness": "complete"
+      },
+      "id": "P01",
+      "inputs": {},
+      "lease": null,
+      "produces": {
+        "raw_data": "v1"
+      },
+      "resolution": "PR #1 已合并到 main（7b1e0b6），框架进入 main；正式数据已取得 Steam 2021 parquet 分片并完成校验",
+      "scopes": [
+        "docs/DATA_AUDIT.md",
+        "docs/DATA_CONTRACT.md",
+        "docs/data/",
+        "steam_project/audit.py",
+        "tests/test_audit.py"
+      ],
+      "status": "review",
+      "submission": {
+        "at": "2026-12-09T06:45:08+00:00",
+        "branch": "work/P01/f5a3c6a12d6342e7",
+        "by": "kryptomere",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/4",
+        "sha": "27229c23bf9f1d84b974d82415769984ff911bbc"
+      },
+      "title": "核验正式 Steam 数据来源、规模、评价时点与覆盖"
+    },
+    "P02": {
+      "acceptance": [
+        "从项目根目录按说明运行审计读取入口与测试",
+        "记录 Python 与依赖版本、路径及实际运行结果",
+        "区分仿真测试和真实数据验证"
+      ],
+      "approval": null,
+      "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。",
+      "checkpoint": "c77690c1414b9492cf151ae01942f3da6e25af19",
+      "code_branch": "work/P02/4468d00a20a944a7",
+      "completion": null,
+      "contributors": [
+        "zheruizhang1018",
+        "kryptomere"
+      ],
+      "deliverables": [
+        "Python与必要依赖版本、最小读取入口、真实运行说明及资源限制"
+      ],
+      "deps": [],
+      "estimate_minutes": 45,
+      "handoff": {
+        "arrival_notice": "请另一位成员对照任务说明和本次交付 SHA 验收。 此次独立复验覆盖 Windows x64、CPython 3.12.14。macOS 3.14 的结果引用原提交；未运行 Linux。",
+        "checks": [
+          {
+            "command": "Windows x64 / Python 3.12.14，新建 venv，根据 requirements.txt 安装，python -m pip check",
+            "exit_code": 0,
+            "result": "依赖安装成功，pip check 未发现损坏依赖。"
+          },
+          {
+            "command": "python -m pytest -q",
+            "exit_code": 0,
+            "result": "P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。"
+          },
+          {
+            "command": "python -m steam_project.import_2021（真实 CSV 前缀）",
+            "exit_code": 0,
+            "result": "100 行上限时输出 100，扫描整个前缀时输出全部 101 条。"
+          },
+          {
+            "command": "python -m steam_project.audit steam2021（在含 P01 的主分支运行）",
+            "exit_code": 0,
+            "result": "SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。"
+          }
+        ],
+        "completed": [
+          "P02：修正独立提交的读取入口并补充 Windows 复验"
+        ],
+        "input_versions": {},
+        "limitations": [
+          "此次独立复验覆盖 Windows x64、CPython 3.12.14。macOS 3.14 的结果引用原提交；未运行 Linux。"
+        ],
+        "next_commands": [
+          "核对本任务 PR 的准确 SHA；对照任务卡独立验收。"
+        ],
+        "remaining": [],
+        "upload_review": {
+          "acceptance_results": [
+            {
+              "criterion": "从项目根目录按说明运行审计读取入口与测试",
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
+              "status": "passed"
+            },
+            {
+              "criterion": "记录 Python 与依赖版本、路径及实际运行结果",
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
+              "status": "passed"
+            },
+            {
+              "criterion": "区分仿真测试和真实数据验证",
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
+              "status": "passed"
+            }
+          ],
+          "base_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
+          "coverage": "complete",
+          "coverage_gaps": [],
+          "gaps": [],
+          "interpretation_assumptions": [
+            "此次独立复验覆盖 Windows x64、CPython 3.12.14。macOS 3.14 的结果引用原提交；未运行 Linux。"
+          ],
+          "requirement_mapping": [
+            {
+              "deliverable": "docs/environment.md",
+              "evidence": "依赖安装成功，pip check 未发现损坏依赖。 P02 原检查点 47 项通过，含 P01 的主分支 49 项通过。 100 行上限时输出 100，扫描整个前缀时输出全部 101 条。 SHA-256 核对后的 0016.parquet 实际读出 167,371 条，17 个游戏。",
+              "requirement": "Python与必要依赖版本、最小读取入口、真实运行说明及资源限制",
+              "source": "relay-state/P02",
+              "status": "passed"
+            }
+          ],
+          "reviewed_files": [
+            "docs/environment.md"
+          ],
+          "reviewer": "kryptomere"
+        },
+        "work_completeness": "complete"
+      },
+      "id": "P02",
+      "inputs": {},
+      "lease": null,
+      "produces": {
+        "environment": "v1"
+      },
+      "resolution": "PR #1 已合并（7b1e0b6），框架与依赖清单已在 main",
+      "scopes": [
+        "docs/environment.md",
+        "README.md",
+        "requirements.txt"
+      ],
+      "status": "review",
+      "submission": {
+        "at": "2026-12-09T06:47:27+00:00",
+        "branch": "work/P02/4468d00a20a944a7",
+        "by": "kryptomere",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/5",
+        "sha": "c77690c1414b9492cf151ae01942f3da6e25af19"
+      },
+      "title": "复验项目环境与最小读取入口"
+    },
+    "P03": {
+      "acceptance": [
+        "每个核心字段能追溯到 P01 的实际文件及字段核验。口径与 P00 的课程要求相符，未明确的 99M 单位单列。",
+        "用无个人标识的例子说明纳入、排除、去重和时间口径，配置可决定相同输入下的同一分析总体。",
+        "区分正式来源、Valve 试采和 UCSD 快照。合同确定前未读取或比较正式关系结果。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "用 docs/DATA_CONTRACT.md 固定观测单位、来源版本、推荐值、评价时长和累计时长、ID、时间、去重冲突、缺失和异常处理。",
+        "用 configs/formal-sample.json 固定游戏与时间窗、筛选顺序、抽样键与种子、上限、总体、权重及需要记录的流转计数，给 P05 作为输入。",
+        "给 P04a/P04b 交接经过审计的可用字段、覆盖限制和不能回答的问题。"
+      ],
+      "deps": [
+        "P00",
+        "P01"
+      ],
+      "estimate_minutes": 75,
+      "handoff": null,
+      "id": "P03",
+      "inputs": {
+        "course_requirements": "v1",
+        "raw_data": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "data_contract": "v1"
+      },
+      "scopes": [
+        "docs/DATA_CONTRACT.md",
+        "configs/formal-sample.json"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "定稿字段契约和正式样本方案"
+    },
+    "P04a": {
+      "acceptance": [
+        "RQ1–RQ4 均对应具体证据。阈值和分组选取有理由，时长使用评价时点，解释不超出可观测推荐关联。",
+        "固定描述与分层分母，写明权重和重复用户及游戏的处理原则，标出受数据限制的分析。",
+        "在查看正式结果前登记主分析与事后探索的边界，保留与预期相反的结果。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "定稿 docs/RESEARCH_DESIGN.md 的研究问题、目标总体、推荐指标、主要效应量、区间、组成差异和结论边界。",
+        "在 configs/formal-research.json 固定描述分箱、四象限阈值与并列规则、阈值敏感性、最低覆盖和预定稳健性对照，交给 P06/P07 及后续 P09/P10。",
+        "向 P04b 交接主要研究目标、需比较的时长关联形态和结果解释要求。"
+      ],
+      "deps": [
+        "P03"
+      ],
+      "estimate_minutes": 60,
+      "handoff": null,
+      "id": "P04a",
+      "inputs": {
+        "data_contract": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "research_protocol": "v1"
+      },
+      "scopes": [
+        "docs/RESEARCH_DESIGN.md",
+        "configs/formal-research.json"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "确定 RQ1–RQ4 的主分析口径"
+    },
+    "P04b": {
+      "acceptance": [
+        "方法有授课依据和数据适配证据。记录选用与排除的理由，比较设计能区分基础推荐率、游戏组成与时长信息。完成方法选择和同口径验证设计后发布正式评价协议。",
+        "无跨集合用户泄漏的设计与实际可用 ID 一致。特征时点、类别不均衡、指标未定义情况及报告的适用范围均有规则。",
+        "方法、调参和指标在读取正式比较结果前确定，可据以实现共同评估和公平比较。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "依据课程材料与 P03 从数据审计继承的字段、覆盖和时间限制，比较实际可行的课程方法与对照。说明选用方案、排除备选的证据和结果解释方式。",
+        "在 docs/EVALUATION_PROTOCOL.md 与 configs/formal-evaluation.json 固定目标、训练/验证/测试划分、隔离单位、种子、特征可用时点、主要与辅助指标、校准、调参与测试范围。",
+        "明确 P08a 输出的划分、指标和清单格式，以及 P08b1/P08b2 必须返回的同口径聚合结果。",
+        "使用已有课程说明或开发样本核查待定方法。若证据缺口超出本次范围，登记短探查并暂缓定稿，留下供续做的候选路线。"
+      ],
+      "deps": [
+        "P04a"
+      ],
+      "estimate_minutes": 70,
+      "handoff": null,
+      "id": "P04b",
+      "inputs": {
+        "course_requirements": "v1",
+        "data_contract": "v1",
+        "research_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "evaluation_protocol": "v1"
+      },
+      "revision_reason": "按已确认的滚动计划，先依据课程与审计证据选择模型。受影响的是 P08a 和后续模型卡。证据不足时先查证，再定评价协议。",
+      "scopes": [
+        "docs/EVALUATION_PROTOCOL.md",
+        "configs/formal-evaluation.json"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "核实课程方法并定稿共同评价协议"
+    },
+    "P05": {
+      "acceptance": [
+        "输入与产出行数和排除计数闭合，实际数据上的唯一性、时点、非负时长、标签及覆盖核验通过，或记录阻断差异。",
+        "同一已核验输入和配置可复建同口径分析表；公开清单不含个人绝对路径、原始评论、用户标识或逐行样本。",
+        "记录真实扫描范围和样本规模；运行超出工作块时先交接可复现检查点和运行状态。",
+        "交接的统一字段、版本、质量清单和重建命令与 P03 一致。若来源或字段语义需要变更，先登记证据并暂停，按实际影响修订 P03 及相关任务。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "根据 P03 验收的数据来源和样本配置，使用 P02 复验的环境生成组内本地 reviews.csv。来源兼容时复用原流式入口。已验收来源需要其他格式时，可用独立的 formal_import 入口按同一契约转换。",
+        "在 reports/formal/data/ 保存脱敏的导入清单、覆盖和排除流转统计，登记数据与配置指纹、扫描范围、复验命令和约定的相对输出路径。",
+        "交给 P06/P07/P08a 相同的分析表版本、字段、纳入单位、权重规则与质量报告。"
+      ],
+      "deps": [
+        "P02",
+        "P03"
+      ],
+      "estimate_minutes": 90,
+      "handoff": null,
+      "id": "P05",
+      "inputs": {
+        "data_contract": "v1",
+        "environment": "v1",
+        "raw_data": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "analysis_data": "v1"
+      },
+      "revision_reason": "按已确认的滚动计划，根据 P03 验收后的来源选导入入口。P06、P07 和 P08a 继续消费约定的分析表。接手先核对数据契约。",
+      "scopes": [
+        "steam_project/import_2021.py",
+        "tests/test_import_2021.py",
+        "reports/formal/data/",
+        "steam_project/formal_import.py",
+        "tests/test_formal_import.py"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "生成可重建的正式分析表和质量证据"
+    },
+    "P06": {
+      "acceptance": [
+        "图形和数字能追溯到重建的数据、协议和命令。稀疏箱、两类标签及权重不同的总体清晰标注。",
+        "保留非单调或与预期相反的结果；公开表保持聚合。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "按共享分析表和主分析口径输出时长分布、零值和长尾、缺失、标签比例、连续或分箱推荐曲线、样本量与区间，并记录运行清单。",
+        "将汇总表和图放入 reports/formal/descriptive/，为 P09 的总体对照与后续证据汇总注明总体、分母、权重和支持范围。",
+        "复用 steam_project.analysis 的描述入口；若协议需要额外处理，可写入本任务的独立入口。"
+      ],
+      "deps": [
+        "P04a",
+        "P05"
+      ],
+      "estimate_minutes": 60,
+      "handoff": null,
+      "id": "P06",
+      "inputs": {
+        "analysis_data": "v1",
+        "research_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "descriptive_results": "v1"
+      },
+      "scopes": [
+        "reports/formal/descriptive/",
+        "steam_project/formal_descriptive.py",
+        "tests/test_formal_descriptive.py"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "发布连续时长的描述性结果和覆盖证据"
+    },
+    "P07": {
+      "acceptance": [
+        "各阈值下四格计数与有效分母闭合，阈值等值、缺失与时长间隔的计算规则可复验。",
+        "规则全列，说明阈值敏感性与中性象限名称，数据不支持的动机推断不作为结论。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "按 P04a 的主阈值、并列和对照阈值规则，在 P05 的同一分析版本计算四格计数、比例和覆盖。",
+        "将汇总表、阈值敏感性说明与运行清单放入 reports/formal/quadrants/，供 P11 和展示使用。",
+        "复用现有四象限统计逻辑，在独立运行目录产生并核对所需结果。"
+      ],
+      "deps": [
+        "P04a",
+        "P05"
+      ],
+      "estimate_minutes": 60,
+      "handoff": null,
+      "id": "P07",
+      "inputs": {
+        "analysis_data": "v1",
+        "research_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "quadrant_results": "v1"
+      },
+      "scopes": [
+        "reports/formal/quadrants/",
+        "steam_project/formal_quadrants.py",
+        "tests/test_formal_quadrants.py"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "发布四象限统计与阈值敏感性"
+    },
+    "P08a": {
+      "acceptance": [
+        "在实际分析表上复现划分并检查按协议隔离的用户或游戏没有跨集合，同一输入生成稳定指纹。",
+        "指标、正负类、极端情况与评估协议一致，评分接口使用简单可核验结果复验，无逐行预测或 ID 上库。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "复用已有分组划分和指标逻辑，按 P04b 及 P05 实现可复现的划分和统一评分入口；保存可在组内重建的划分。",
+        "给 P08b1/P08b2 同一分析表、划分指纹、种子和评分接口，明确训练、验证和最终测试的使用方式。",
+        "在 reports/formal/evaluation/ 保存版本、重建命令、划分计数、类别覆盖和无泄漏检查的聚合证据。"
+      ],
+      "deps": [
+        "P04b",
+        "P05"
+      ],
+      "estimate_minutes": 80,
+      "handoff": null,
+      "id": "P08a",
+      "inputs": {
+        "analysis_data": "v1",
+        "evaluation_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "evaluation_runner": "v1",
+        "model_split": "v1"
+      },
+      "scopes": [
+        "steam_project/formal_evaluation.py",
+        "tests/test_formal_evaluation.py",
+        "reports/formal/evaluation/"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "实现统一划分与评价入口"
+    },
+    "P08b1": {
+      "acceptance": [
+        "逐一核对预定基线及覆盖，使用共同评分入口，拟合和预处理只用协议允许的分区。",
+        "保存数据、划分、指标和运行指纹。输出格式可直接与 P08b2 比较，保留低表现或失败证据。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "按 P04b 定义复用已有基线，在 P08a 固定划分上运行协议约定的对照，例如无信息、仅游戏、仅时长与组合基线。",
+        "在 reports/formal/baselines/ 留下模型原理、实际方案、共同格式的指标、支持范围、失败项和运行清单，供 P08c 比较。"
+      ],
+      "deps": [
+        "P08a"
+      ],
+      "estimate_minutes": 70,
+      "handoff": null,
+      "id": "P08b1",
+      "inputs": {
+        "analysis_data": "v1",
+        "evaluation_protocol": "v1",
+        "evaluation_runner": "v1",
+        "model_split": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "baseline_results": "v1"
+      },
+      "scopes": [
+        "steam_project/formal_baselines.py",
+        "tests/test_formal_baselines.py",
+        "reports/formal/baselines/"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "在统一划分上运行参考基线"
+    },
+    "P08b2": {
+      "acceptance": [
+        "方法与课程依据吻合，预处理与选择不使用测试结果；数据、划分、评价协议和指标指纹与 P08a 一致。",
+        "输出足以复核模型实施、可比较评价和解释依据。缺少实际运行或输出时登记缺口及下一步，保留失败记录。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "按 P04b 选定的课程模型完成实现、训练及约定的调参和评估，复用 P08a 的划分与共同评分。",
+        "在 reports/formal/course-model/ 记录模型原理、参数与选择依据、输入限制、共同格式的指标及可复查的解释证据和运行清单。"
+      ],
+      "deps": [
+        "P08a"
+      ],
+      "estimate_minutes": 90,
+      "handoff": null,
+      "id": "P08b2",
+      "inputs": {
+        "analysis_data": "v1",
+        "evaluation_protocol": "v1",
+        "evaluation_runner": "v1",
+        "model_split": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "course_model_results": "v1"
+      },
+      "scopes": [
+        "steam_project/formal_model.py",
+        "tests/test_formal_model.py",
+        "reports/formal/course-model/"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "在相同划分上实施课程模型"
+    },
+    "P08c": {
+      "acceptance": [
+        "两类运行均有真实验证，数据、划分、协议与指标可比，不能拼接不同测试集或省略失败方法。",
+        "课程要求的原理、实施、效果、对比和解释逐项有证据；关联和预测表现的解释各自限于可核实的数据与假设。"
+      ],
+      "approval": null,
+      "checkpoint": null,
+      "code_branch": null,
+      "completion": null,
+      "contributors": [],
+      "deliverables": [
+        "在 reports/formal/model-comparison/ 汇总同划分指标与差异、校准、主要局限、模型原理及实施对照。",
+        "结合既定关联方法产出适用的概率差、区间或非线性解释证据，并明确覆盖、拟合限制及可支持的结论。",
+        "保存结论到运行的索引，记录给 P09/P10 的分层、权重、时间和异常检查线索，供 P11 和展示引用。"
+      ],
+      "deps": [
+        "P08b1",
+        "P08b2"
+      ],
+      "estimate_minutes": 80,
+      "handoff": null,
+      "id": "P08c",
+      "inputs": {
+        "analysis_data": "v1",
+        "baseline_results": "v1",
+        "course_model_results": "v1",
+        "evaluation_protocol": "v1",
+        "model_split": "v1",
+        "research_protocol": "v1"
+      },
+      "lease": null,
+      "produces": {
+        "model_evaluation": "v1"
+      },
+      "scopes": [
+        "reports/formal/model-comparison/",
+        "steam_project/association.py",
+        "tests/test_association.py"
+      ],
+      "status": "ready",
+      "submission": null,
+      "title": "比较模型并形成可复核的解释证据"
+    }
+  },
+  "versions": {}
+}

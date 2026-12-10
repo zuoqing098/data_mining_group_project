@@ -1,0 +1,30 @@
+{
+  "id": "P08b1",
+  "title": "在统一划分上运行参考基线",
+  "deps": [
+    "P08a"
+  ],
+  "inputs": {
+    "analysis_data": "v1",
+    "evaluation_protocol": "v1",
+    "model_split": "v1",
+    "evaluation_runner": "v1"
+  },
+  "produces": {
+    "baseline_results": "v1"
+  },
+  "estimate_minutes": 70,
+  "scopes": [
+    "steam_project/formal_baselines.py",
+    "tests/test_formal_baselines.py",
+    "reports/formal/baselines/"
+  ],
+  "deliverables": [
+    "按 P04b 定义复用已有基线，在 P08a 固定划分上运行协议约定的对照，例如无信息、仅游戏、仅时长与组合基线。",
+    "在 reports/formal/baselines/ 留下模型原理、实际方案、共同格式的指标、支持范围、失败项和运行清单，供 P08c 比较。"
+  ],
+  "acceptance": [
+    "逐一核对预定基线及覆盖，使用共同评分入口，拟合和预处理只用协议允许的分区。",
+    "保存数据、划分、指标和运行指纹。输出格式可直接与 P08b2 比较，保留低表现或失败证据。"
+  ]
+}

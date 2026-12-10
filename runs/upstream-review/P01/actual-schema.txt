@@ -1,0 +1,25 @@
+Unnamed: 0: int64
+app_id: int64
+app_name: string
+review_id: int64
+language: string
+review: string
+timestamp_created: int64
+timestamp_updated: int64
+recommended: bool
+votes_helpful: int64
+votes_funny: int64
+weighted_vote_score: double
+comment_count: int64
+steam_purchase: bool
+received_for_free: bool
+written_during_early_access: bool
+author.steamid: int64
+author.num_games_owned: int64
+author.num_reviews: int64
+author.playtime_forever: double
+author.playtime_last_two_weeks: double
+author.playtime_at_review: double
+author.last_played: double
+-- schema metadata --
+huggingface: '{"info": {"features": {"Unnamed: 0": {"dtype": "int64", "_t' + 1296

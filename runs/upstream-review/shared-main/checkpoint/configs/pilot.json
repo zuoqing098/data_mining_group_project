@@ -1,0 +1,16 @@
+{
+  "windows": [["2023-10-01", "2023-10-31"], ["2024-10-01", "2024-10-31"], ["2025-10-01", "2025-10-31"]],
+  "apps": {
+    "570": "Dota 2",
+    "620": "Portal 2",
+    "730": "Counter-Strike 2",
+    "105600": "Terraria",
+    "413150": "Stardew Valley",
+    "646570": "Slay the Spire",
+    "1086940": "Baldur's Gate 3",
+    "1245620": "Elden Ring"
+  },
+  "pages_per_cell": 1,
+  "rows_per_page": 100,
+  "filter_offtopic_activity": true
+}

@@ -1,0 +1,30 @@
+{
+  "id": "P06",
+  "title": "发布连续时长的描述性结果和覆盖证据",
+  "deps": [
+    "P04a",
+    "P05"
+  ],
+  "inputs": {
+    "research_protocol": "v1",
+    "analysis_data": "v1"
+  },
+  "produces": {
+    "descriptive_results": "v1"
+  },
+  "estimate_minutes": 60,
+  "scopes": [
+    "reports/formal/descriptive/",
+    "steam_project/formal_descriptive.py",
+    "tests/test_formal_descriptive.py"
+  ],
+  "deliverables": [
+    "按共享分析表和主分析口径输出时长分布、零值和长尾、缺失、标签比例、连续或分箱推荐曲线、样本量与区间，并记录运行清单。",
+    "将汇总表和图放入 reports/formal/descriptive/，为 P09 的总体对照与后续证据汇总注明总体、分母、权重和支持范围。",
+    "复用 steam_project.analysis 的描述入口；若协议需要额外处理，可写入本任务的独立入口。"
+  ],
+  "acceptance": [
+    "图形和数字能追溯到重建的数据、协议和命令。稀疏箱、两类标签及权重不同的总体清晰标注。",
+    "保留非单调或与预期相反的结果；公开表保持聚合。"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "per_game": {
+    "367520": {
+      "source_rows_scanned": 100,
+      "valid_rows": 100,
+      "hash_eligible_rows": 100,
+      "written_rows": 100,
+      "written_recommended": 97,
+      "written_not_recommended": 3,
+      "written_zero_minutes": 0,
+      "written_long_not_recommended_10h": 1
+    }
+  },
+  "invalid_first_reason": {}
+}

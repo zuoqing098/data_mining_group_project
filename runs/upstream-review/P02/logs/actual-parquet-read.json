@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\.venv\\Scripts\\python.exe",
+    "-m",
+    "steam_project.audit",
+    "steam2021",
+    "--input",
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\raw",
+    "--out",
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\actual-output"
+  ],
+  "cwd": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\checkpoint",
+  "exit_code": 0,
+  "seconds": 1.1622067000134848,
+  "log": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\logs\\actual-parquet-read.log",
+  "stdout_tail": "{\"rows\": 167371, \"apps\": 17, \"recommend_rate\": 0.8987996725836614, \"parquet_mb\": 50.2}\n",
+  "stderr_tail": ""
+}

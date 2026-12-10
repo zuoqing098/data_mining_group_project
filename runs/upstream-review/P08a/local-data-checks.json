@@ -1,0 +1,50 @@
+{
+  "purpose": "Independent review evidence only, not model_split publication",
+  "rows": 4315814,
+  "input_sha256": "eaedaf8c52d12b301908bbf39cc5f66458b8f012af601241ed0d65251cceafa9",
+  "local_reproduced_split_sha256": "ff9a86b351728de68995d369bb53ad304911d0a74e3c4b850062e638d58ed884",
+  "partition_counts": {
+    "train": {
+      "rows": 2590060,
+      "users": 2145172,
+      "games": 315,
+      "positive": 2263728,
+      "negative": 326332
+    },
+    "validation": {
+      "rows": 863264,
+      "users": 715058,
+      "games": 315,
+      "positive": 754379,
+      "negative": 108885
+    },
+    "test": {
+      "rows": 862490,
+      "users": 715058,
+      "games": 315,
+      "positive": 753941,
+      "negative": 108549
+    }
+  },
+  "reviewer_disjoint": true,
+  "partitions_complete_disjoint": true,
+  "published_split_sha256_available": false,
+  "metric_pair": {
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "average_precision_nonrecommended": 1.0,
+    "brier_score": 0.0625,
+    "log_loss": 0.2876820724517809
+  },
+  "metric_pair_expected_log_loss": 0.2876820724517809,
+  "metric_pair_expected_brier": 0.0625,
+  "pair_metric_check": true,
+  "single_class_metrics": {
+    "roc_auc": null,
+    "average_precision": null,
+    "average_precision_nonrecommended": null,
+    "brier_score": 0.3125,
+    "log_loss": 0.8369882167858358
+  },
+  "single_class_undefined_ok": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "P08a",
+  "title": "实现统一划分与评价入口",
+  "deps": [
+    "P04b",
+    "P05"
+  ],
+  "inputs": {
+    "evaluation_protocol": "v1",
+    "analysis_data": "v1"
+  },
+  "produces": {
+    "model_split": "v1",
+    "evaluation_runner": "v1"
+  },
+  "estimate_minutes": 80,
+  "scopes": [
+    "steam_project/formal_evaluation.py",
+    "tests/test_formal_evaluation.py",
+    "reports/formal/evaluation/"
+  ],
+  "deliverables": [
+    "复用已有分组划分和指标逻辑，按 P04b 及 P05 实现可复现的划分和统一评分入口；保存可在组内重建的划分。",
+    "给 P08b1/P08b2 同一分析表、划分指纹、种子和评分接口，明确训练、验证和最终测试的使用方式。",
+    "在 reports/formal/evaluation/ 保存版本、重建命令、划分计数、类别覆盖和无泄漏检查的聚合证据。"
+  ],
+  "acceptance": [
+    "在实际分析表上复现划分并检查按协议隔离的用户或游戏没有跨集合，同一输入生成稳定指纹。",
+    "指标、正负类、极端情况与评估协议一致，评分接口使用简单可核验结果复验，无逐行预测或 ID 上库。"
+  ]
+}

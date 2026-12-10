@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-09T02:23:25.438574+00:00",
+  "input_file_name": "reviews.parquet",
+  "threshold_hours": 10,
+  "seed": 20261202,
+  "python": "3.14.6",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.9.0"
+  },
+  "validation_passed": true,
+  "input_sha256": "eaedaf8c52d12b301908bbf39cc5f66458b8f012af601241ed0d65251cceafa9",
+  "finished_at": "2026-12-09T02:24:34.883325+00:00",
+  "n_input_rows": 4315814,
+  "n_analyzed_rows": 4315814,
+  "playtime_basis": "at_review",
+  "models_status": "completed",
+  "outputs": [
+    "fixed_bins.csv",
+    "fixed_bins_per_game.csv",
+    "per_game_coverage.csv",
+    "playtime_recommendation.png",
+    "prediction_metrics.csv",
+    "quadrant_sensitivity.csv",
+    "quadrant_sensitivity_per_game.csv",
+    "quantile_bins_per_game.csv",
+    "quantile_bins_sensitivity.csv",
+    "summary.json"
+  ]
+}

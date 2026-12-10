@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "started_at": "2026-12-02T07:36:37.000939+00:00",
+  "input_file_name": "reviews.csv",
+  "threshold_hours": 10,
+  "seed": 20261202,
+  "python": "3.13.9",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2"
+  },
+  "validation_passed": true,
+  "input_sha256": "c5f8bd30b3d2928a11c5d4a3d77a3cbacccc91dee2b1abad95c192da1c39a0c5",
+  "finished_at": "2026-12-02T07:36:38.577077+00:00",
+  "n_input_rows": 2400,
+  "n_analyzed_rows": 2400,
+  "playtime_basis": "at_review",
+  "models_status": "completed",
+  "outputs": [
+    "fixed_bins.csv",
+    "fixed_bins_per_game.csv",
+    "per_game_coverage.csv",
+    "playtime_recommendation.png",
+    "prediction_metrics.csv",
+    "quadrant_sensitivity.csv",
+    "quadrant_sensitivity_per_game.csv",
+    "quantile_bins_per_game.csv",
+    "quantile_bins_sensitivity.csv",
+    "summary.json"
+  ]
+}

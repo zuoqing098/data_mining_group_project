@@ -1,0 +1,7 @@
+{
+  "target_sha": "替换为本次实际检查的完整提交SHA",
+  "summary": "写明实际检查的范围和结论",
+  "acceptance": "说明各验收条件如何满足",
+  "checks": [{"command": "实际执行的命令或manual核对事项", "exit_code": 0, "result": "替换为真实结果，不将模板当作验证证据"}],
+  "limitations": []
+}

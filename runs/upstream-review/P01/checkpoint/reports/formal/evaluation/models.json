@@ -1,0 +1,101 @@
+{
+  "status": "completed",
+  "seed": 20261202,
+  "split_unit": "user_id",
+  "temporal_split": false,
+  "interpretation": "Retrospective held-out-reviewer classification; not forecasting or a causal effect.",
+  "playtime_basis": "at_review",
+  "controls": [
+    "game_id"
+  ],
+  "unmeasured_confounding_remains": true,
+  "selection_metric": "validation_log_loss",
+  "candidate_C": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "average_precision_labels": {
+    "average_precision": "recommended",
+    "average_precision_nonrecommended": "not recommended"
+  },
+  "partitions": {
+    "train": {
+      "n_reviews": 2590060,
+      "n_reviewers": 2145172,
+      "n_games": 315,
+      "n_recommended": 2263728,
+      "n_not_recommended": 326332
+    },
+    "validation": {
+      "n_reviews": 863264,
+      "n_reviewers": 715058,
+      "n_games": 315,
+      "n_recommended": 754379,
+      "n_not_recommended": 108885
+    },
+    "test": {
+      "n_reviews": 862490,
+      "n_reviewers": 715058,
+      "n_games": 315,
+      "n_recommended": 753941,
+      "n_not_recommended": 108549
+    }
+  },
+  "test_unseen_game_share": 0.0,
+  "tuning": {
+    "game_only": [
+      {
+        "C": 0.1,
+        "validation_log_loss": 0.3126163281078325,
+        "converged": true
+      },
+      {
+        "C": 1.0,
+        "validation_log_loss": 0.3124940696862732,
+        "converged": true
+      },
+      {
+        "C": 10.0,
+        "validation_log_loss": 0.3124805734515818,
+        "converged": true
+      }
+    ],
+    "playtime_spline": [
+      {
+        "C": 0.1,
+        "validation_log_loss": 0.3668245799650062,
+        "converged": true
+      },
+      {
+        "C": 1.0,
+        "validation_log_loss": 0.3667902862074294,
+        "converged": true
+      },
+      {
+        "C": 10.0,
+        "validation_log_loss": 0.36678980018050095,
+        "converged": true
+      }
+    ],
+    "playtime_spline_game_controls": [
+      {
+        "C": 0.1,
+        "validation_log_loss": 0.3027289657501124,
+        "converged": true
+      },
+      {
+        "C": 1.0,
+        "validation_log_loss": 0.30257280480485965,
+        "converged": true
+      },
+      {
+        "C": 10.0,
+        "validation_log_loss": 0.30266232022058415,
+        "converged": true
+      }
+    ]
+  },
+  "refit_on_train_validation": false,
+  "test_used_for_tuning": false
+}

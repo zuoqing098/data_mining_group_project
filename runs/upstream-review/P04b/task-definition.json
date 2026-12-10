@@ -1,0 +1,41 @@
+{
+  "acceptance": [
+    "方法有授课依据和数据适配证据。记录选用与排除的理由，比较设计能区分基础推荐率、游戏组成与时长信息。完成方法选择和同口径验证设计后发布正式评价协议。",
+    "无跨集合用户泄漏的设计与实际可用 ID 一致。特征时点、类别不均衡、指标未定义情况及报告的适用范围均有规则。",
+    "方法、调参和指标在读取正式比较结果前确定，可据以实现共同评估和公平比较。"
+  ],
+  "approval": null,
+  "checkpoint": null,
+  "code_branch": null,
+  "completion": null,
+  "contributors": [],
+  "deliverables": [
+    "依据课程材料与 P03 从数据审计继承的字段、覆盖和时间限制，比较实际可行的课程方法与对照。说明选用方案、排除备选的证据和结果解释方式。",
+    "在 docs/EVALUATION_PROTOCOL.md 与 configs/formal-evaluation.json 固定目标、训练/验证/测试划分、隔离单位、种子、特征可用时点、主要与辅助指标、校准、调参与测试范围。",
+    "明确 P08a 输出的划分、指标和清单格式，以及 P08b1/P08b2 必须返回的同口径聚合结果。",
+    "使用已有课程说明或开发样本核查待定方法。若证据缺口超出本次范围，登记短探查并暂缓定稿，留下供续做的候选路线。"
+  ],
+  "deps": [
+    "P04a"
+  ],
+  "estimate_minutes": 70,
+  "handoff": null,
+  "id": "P04b",
+  "inputs": {
+    "course_requirements": "v1",
+    "data_contract": "v1",
+    "research_protocol": "v1"
+  },
+  "lease": null,
+  "produces": {
+    "evaluation_protocol": "v1"
+  },
+  "revision_reason": "按已确认的滚动计划，先依据课程与审计证据选择模型。受影响的是 P08a 和后续模型卡。证据不足时先查证，再定评价协议。",
+  "scopes": [
+    "docs/EVALUATION_PROTOCOL.md",
+    "configs/formal-evaluation.json"
+  ],
+  "status": "ready",
+  "submission": null,
+  "title": "核实课程方法并定稿共同评价协议"
+}

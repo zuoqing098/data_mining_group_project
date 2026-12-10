@@ -1,0 +1,54 @@
+{
+  "version": "v1 proposed",
+  "task": "P04b",
+  "course_evidence": {"file": "5-集成学习.pdf", "pdf_pages": [20, 21], "printed_pages": [19, 20], "method": "random forest"},
+  "population": {
+    "contract": "formal-sample.json",
+    "target": "recommended",
+    "positive_value": 1,
+    "basis": "at_review",
+    "sampling": {"key": "review_id", "namespace": "steam2021-review-v1:", "digest": "sha256", "first_bytes": 8, "byte_order": "big", "modulus": 5, "residue": 0},
+    "observed_rows": 4315814
+  },
+  "split": {
+    "implementation": "steam_project.analysis.reviewer_split",
+    "group": "user_id",
+    "group_dtype": "str",
+    "method": "GroupShuffleSplit",
+    "test_fraction_of_groups": 0.2,
+    "test_seed": 20261202,
+    "validation_fraction_of_remaining_groups": 0.25,
+    "validation_seed": 20261203,
+    "reference_rows": {"train": 2590060, "validation": 863264, "test": 862490},
+    "reference_users": {"train": 2145172, "validation": 715058, "test": 715058}
+  },
+  "input_features": {
+    "game": {"source": "game_id", "type": "categorical_string", "encoding": "train_only_one_hot", "unknown": "ignore"},
+    "hours": {"source": "playtime_minutes", "unit": "minutes_at_review", "transform": "log1p(minutes/60)"}
+  },
+  "models": {
+    "train_prevalence": {"features": [], "probability": "mean_training_target"},
+    "game_only": {"features": ["game"], "estimator": "logistic"},
+    "playtime_spline": {"features": ["hours"], "estimator": "spline_logistic"},
+    "playtime_spline_game_controls": {"features": ["hours", "game"], "estimator": "spline_logistic"},
+    "random_forest": {
+      "features": ["hours", "game"], "estimator": "RandomForestClassifier",
+      "fixed": {"n_estimators": 100, "min_samples_leaf": 100, "max_features": "sqrt", "criterion": "gini", "bootstrap": true, "max_samples": null, "class_weight": null, "random_state": 20261202, "n_jobs": 2},
+      "candidates": [{"max_depth": 8}, {"max_depth": 12}, {"max_depth": 16}]
+    }
+  },
+  "logistic": {"candidate_C": [0.1, 1, 10], "solver": "lbfgs", "max_iter": 2000, "spline": {"n_knots": 4, "degree": 3, "include_bias": false, "extrapolation": "linear"}},
+  "selection": {"dataset": "validation", "minimize": "log_loss", "max_trials_per_tuned_model": 3, "tie_break": "first_listed_successful_candidate", "refit_on_train_validation": false},
+  "scoring": {
+    "probability": "P(recommended=1)",
+    "primary": "log_loss",
+    "auxiliary": ["brier_score", "roc_auc", "average_precision_nonrecommended", "average_precision"],
+    "negative_class_ap": {"label": "1-y", "score": "1-p"},
+    "calibration": {"edges_from": "validation_predictions", "quantiles": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], "interpolation": "linear", "tie_rule": "searchsorted_left_after_deduplication", "omit_empty_bins": true}
+  },
+  "exchange": {
+    "manifest": ["input_sha256", "split_sha256", "config_sha256", "code_commit", "software_versions", "partition_counts", "pairwise_reviewer_overlap", "feature_list", "tuning_trials", "selected_candidate", "fit_status", "runtime_seconds"],
+    "metric_columns": ["model", "validation_log_loss", "n_test", "log_loss", "brier_score", "roc_auc", "average_precision_nonrecommended", "average_precision"],
+    "calibration_columns": ["model", "bin", "lower", "upper", "n", "sum_predicted", "n_recommended", "mean_predicted", "observed_rate"]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\.venv\\Scripts\\python.exe",
+    "-m",
+    "steam_project.import_2021",
+    "--input",
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\actual-prefix.csv",
+    "--out",
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\csv-output",
+    "--max-source-rows",
+    "100"
+  ],
+  "cwd": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\checkpoint",
+  "exit_code": 0,
+  "seconds": 0.17498949996661395,
+  "log": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\logs\\actual-csv-read.log",
+  "stdout_tail": "{\"status\": \"completed\", \"source_scan_complete\": false, \"source_rows_scanned\": 100, \"output_rows\": 100, \"source_size_bytes\": 60271}\n",
+  "stderr_tail": ""
+}

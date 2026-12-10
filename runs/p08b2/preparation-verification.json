@@ -1,0 +1,31 @@
+{
+  "purpose": "Preparation artifact checks only; not model tests",
+  "checks": {
+    "snapshots_match_hashes": true,
+    "inspected_source_files_unchanged": true,
+    "no_tracked_diff": true,
+    "branch_unchanged": true,
+    "status_unchanged": true,
+    "candidate_order": true,
+    "preparation_utf8_valid": true
+  },
+  "files": [
+    {
+      "path": "runs\\p08b2\\pr10-evaluation-protocol.snapshot.md",
+      "bytes": 7668
+    },
+    {
+      "path": "runs\\p08b2\\pr10-formal-evaluation.snapshot.json",
+      "bytes": 3365
+    },
+    {
+      "path": "runs\\p08b2\\preparation-evidence.json",
+      "bytes": 4968
+    },
+    {
+      "path": "runs\\p08b2\\preparation.md",
+      "bytes": 20713
+    }
+  ],
+  "not_run": "No training or model test execution"
+}

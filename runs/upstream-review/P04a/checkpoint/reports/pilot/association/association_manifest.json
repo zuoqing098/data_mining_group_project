@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "validation_passed": true,
+  "started_at": "2026-12-02T07:36:41.667560+00:00",
+  "input_file_name": "reviews.csv",
+  "packages": {
+    "statsmodels": "0.14.5",
+    "patsy": "1.0.1",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3"
+  },
+  "input_sha256": "c5f8bd30b3d2928a11c5d4a3d77a3cbacccc91dee2b1abad95c192da1c39a0c5",
+  "finished_at": "2026-12-02T07:36:42.962769+00:00",
+  "model_status": "fitted",
+  "outputs": [
+    "adjusted_common_support_curve.csv",
+    "adjusted_common_support_curve.png",
+    "adjusted_risk_differences.csv",
+    "adjusted_supported_points.csv",
+    "association_game_eligibility.csv",
+    "association_summary.json",
+    "association_support.csv"
+  ]
+}

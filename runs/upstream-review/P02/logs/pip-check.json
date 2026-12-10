@@ -1,0 +1,14 @@
+{
+  "command": [
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pip",
+    "check"
+  ],
+  "cwd": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\checkpoint",
+  "exit_code": 0,
+  "seconds": 1.1605814000358805,
+  "log": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P02\\logs\\pip-check.log",
+  "stdout_tail": "No broken requirements found.\n",
+  "stderr_tail": ""
+}

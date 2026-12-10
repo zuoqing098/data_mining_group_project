@@ -1,0 +1,16 @@
+{
+  "bin_rows_sum": 21586790,
+  "bin_positive_sum": 18870841,
+  "rates_equal_counts": true,
+  "wilson_matches": true,
+  "per_game_columns": [
+    "bin",
+    "game_id",
+    "n_reviews",
+    "n_recommended",
+    "scheme",
+    "recommendation_rate"
+  ],
+  "per_game_counts_equal_pooled": true,
+  "per_game_equal_weight_rates_match": true
+}

@@ -1,0 +1,65 @@
+{
+  "playtime_basis": "at_review",
+  "coverage": {
+    "n_reviews": 21586790,
+    "n_games": 315,
+    "n_reviewers": 12396897,
+    "n_repeated_user_game_rows": 429,
+    "n_reviewers_with_multiple_rows": 3954088,
+    "zero_playtime_rows": 0,
+    "games_with_at_least_20_reviews": 315,
+    "largest_game_review_share": 0.07614101031232527,
+    "playtime_hours_quantiles": {
+      "0": 0.016666666666666666,
+      "0.25": 9.3,
+      "0.5": 31.316666666666666,
+      "0.75": 114.53333333333333,
+      "0.9": 362.78333333333336,
+      "0.99": 1743.3666666666666,
+      "1": 53801.71666666667
+    },
+    "n_recommended": 18870841,
+    "recommendation_rate": 0.8741846749794666,
+    "wilson_low": 0.8740447068712738,
+    "wilson_high": 0.8743245099122532,
+    "equal_game_recommendation_rate": 0.8432757776140002,
+    "equal_game_bootstrap_low": 0.823803378243394,
+    "equal_game_bootstrap_high": 0.8613042258006082
+  },
+  "models": {
+    "status": "skipped",
+    "reason": "explicit --skip-models"
+  },
+  "caveats": [
+    "Population is the supplied curated reviews, not all Steam users or owners; upstream sampling matters.",
+    "Recommendation is an observed reviewer label, not a direct satisfaction measure.",
+    "This is observational association; long playtime does not establish liking, addiction, or a causal effect.",
+    "Wilson intervals approximate independent rows; repeated reviewers and games create dependence.",
+    "Equal-game bootstrap intervals resample games only; reviewers spanning games remain a dependency.",
+    "Each bin's equal-game mean uses games represented in that bin; its game composition can change.",
+    "Fixed thresholds are descriptive conventions; quantile thresholds are exploratory sensitivity analyses.",
+    "Equal-to-cutoff rows count as long, including ties at within-game quantile cutoffs.",
+    "Full-data descriptive summaries are distinct from held-out-reviewer prediction metrics.",
+    "A finite selected sample cannot establish absence or prevalence in the wider Steam population.",
+    "Playtime-at-review still does not identify temporal changes within a reviewer or causal effects."
+  ],
+  "fixed_bin_edges_hours": [
+    0,
+    1,
+    5,
+    10,
+    20,
+    50,
+    100,
+    null
+  ],
+  "quantile_bin_edges_hours": [
+    0.0,
+    9.3,
+    31.316666666666666,
+    114.53333333333333,
+    null
+  ],
+  "long_rule": "hours >= threshold; short is strictly below threshold",
+  "within_game_quantile_minimum_reviews": 20
+}

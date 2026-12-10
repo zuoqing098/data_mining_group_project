@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_formal_import.py",
+    "--basetemp",
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P05\\pytest-tmp"
+  ],
+  "cwd": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P05\\checkpoint",
+  "exit_code": 0,
+  "seconds": 1.6357073000399396,
+  "log": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\P05\\logs\\pytest-formal-import.log",
+  "stdout_tail": "..                                                                       [100%]\n2 passed in 0.87s\n",
+  "stderr_tail": ""
+}

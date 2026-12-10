@@ -1,0 +1,97 @@
+{
+  "version": "v1",
+  "decided_at": "2026-12-09",
+  "source": {
+    "dataset": "Steam Reviews Dataset 2021 (najzeko) via HuggingFace mirror parquet conversion",
+    "input_glob": "data/raw/steam2021/*.parquet",
+    "source_rows": 21747371,
+    "source_parquet_bytes": 4578317191,
+    "original_zip_bytes": 7771724101,
+    "evidence": [
+      "reports/formal/data/source_files.csv",
+      "docs/data/steam2021/audit.json"
+    ]
+  },
+  "population": {
+    "unit": "one review record identified by review_id",
+    "time_window_utc": [
+      "2010-11-19T20:17:16Z",
+      "2021-01-23T18:24:47Z"
+    ],
+    "playtime_field": "author.playtime_at_review",
+    "playtime_basis": "at_review",
+    "label_field": "recommended"
+  },
+  "filters": [
+    {
+      "step": "label_present",
+      "rule": "recommended is not null",
+      "expected_drop": 0
+    },
+    {
+      "step": "playtime_valid",
+      "rule": "author.playtime_at_review is finite and >= 0",
+      "expected_drop": 25682
+    },
+    {
+      "step": "time_parsed",
+      "rule": "timestamp_created parses and lies inside the time window",
+      "expected_drop": 0
+    },
+    {
+      "step": "dedup_review_id",
+      "rule": "exact duplicate rows collapse to one; a review_id whose retained rows disagree on label, playtime or created time is excluded entirely",
+      "expected_drop": 134927,
+      "note": "the duplicate count is an upper bound on the drop because conflicting ids lose every copy"
+    }
+  ],
+  "flags_instead_of_drops": [
+    {
+      "flag": "snapshot_before_review",
+      "rule": "author.playtime_forever < author.playtime_at_review",
+      "expected_rows": 6188
+    },
+    {
+      "flag": "updated_after_window",
+      "rule": "timestamp_updated greater than 2021-01-31T00:00:00Z",
+      "note": "includes timestamps stored as far future as 2042"
+    }
+  ],
+  "sampling": {
+    "descriptive": {
+      "method": "census",
+      "modulus": 1,
+      "residue": 0,
+      "expected_rows": 21721689
+    },
+    "modeling": {
+      "method": "deterministic_hash",
+      "hash_rule": "big-endian first 8 bytes SHA256('steam2021-review-v1:' + str(review_id)), modulo modulus",
+      "modulus": 5,
+      "residue": 0,
+      "expected_rows": 4344337,
+      "rationale": "keeps files small enough for the model runs while staying a fixed, reproducible subset"
+    }
+  },
+  "weights": {
+    "primary": "review_weighted",
+    "secondary": "game_equal_weight",
+    "note": "the two weights answer different target populations and are never reported as one estimate"
+  },
+  "coverage": {
+    "min_reviews_per_game_descriptive": 100,
+    "min_reviews_per_game_modeling": 500,
+    "observed_apps": 315
+  },
+  "dedup_and_missing": {
+    "missing_playtime": "excluded from playtime analyses and counted in the flow table",
+    "zero_playtime": "kept as a valid value (the source has none below one minute)",
+    "conflicting_review_id": "exclude every row of that id and count it"
+  },
+  "outputs": {
+    "curated_local_parquet": "data/processed/steam2021-curated/reviews.parquet",
+    "public_flow_table": "reports/formal/data/flow.csv",
+    "public_coverage": "reports/formal/data/coverage.csv",
+    "private_note": "the curated parquet holds local user ids and never enters the repository"
+  }
+}

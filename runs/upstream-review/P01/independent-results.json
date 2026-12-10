@@ -1,0 +1,122 @@
+[
+  {
+    "name": "app_count",
+    "status": "PASS",
+    "actual": 315,
+    "expected": 315
+  },
+  {
+    "name": "published_sum_reviews",
+    "status": "PASS",
+    "actual": 21747371,
+    "expected": 21747371
+  },
+  {
+    "name": "published_sum_recommended",
+    "status": "PASS",
+    "actual": 19022610,
+    "expected": 19022610
+  },
+  {
+    "name": "published_sum_valid_playtime_reviews",
+    "status": "PASS",
+    "actual": 21721689,
+    "expected": 21721689
+  },
+  {
+    "name": "all_app_mean_arithmetic",
+    "status": "PASS",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "name": "all_app_recommend_rate_arithmetic",
+    "status": "PASS",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "name": "bin_total",
+    "status": "PASS",
+    "actual": 21721689,
+    "expected": 21721689
+  },
+  {
+    "name": "year_total",
+    "status": "PASS",
+    "actual": 21747371,
+    "expected": 21747371
+  },
+  {
+    "name": "language_total",
+    "status": "PASS",
+    "actual": 21747371,
+    "expected": 21747371
+  },
+  {
+    "name": "manifest_bytes",
+    "status": "PASS",
+    "actual": 4578317191,
+    "expected": 4578317191
+  },
+  {
+    "name": "synthetic_valid_rows",
+    "status": "PASS",
+    "actual": 3,
+    "expected": 3
+  },
+  {
+    "name": "synthetic_invalid_rows",
+    "status": "PASS",
+    "actual": 5,
+    "expected": 5
+  },
+  {
+    "name": "synthetic_negative_or_missing_no_double_count",
+    "status": "FAIL",
+    "actual": 6,
+    "expected": 5
+  },
+  {
+    "name": "synthetic_cross_shard_mean",
+    "status": "PASS",
+    "actual": 1.3333333333333333,
+    "expected": 1.3333333333333333
+  },
+  {
+    "name": "synthetic_no_valid_mean_blank",
+    "status": "PASS",
+    "actual": "",
+    "expected": ""
+  },
+  {
+    "name": "actual_shard_bytes",
+    "status": "PASS",
+    "actual": 50199572,
+    "expected": 50199572
+  },
+  {
+    "name": "actual_shard_sha256",
+    "status": "PASS",
+    "actual": "3c9c224c551738b04d46c79393d8442b50c3e5d964fe9a03639eb86d393da80d",
+    "expected": "3c9c224c551738b04d46c79393d8442b50c3e5d964fe9a03639eb86d393da80d"
+  },
+  {
+    "name": "actual_shard_rows",
+    "status": "PASS",
+    "actual": 167371,
+    "expected": 167371
+  },
+  {
+    "name": "actual_shard_independent_app_counts",
+    "status": "PASS",
+    "actual": true,
+    "expected": true
+  },
+  {
+    "name": "actual_shard_independent_means",
+    "status": "PASS",
+    "actual": true,
+    "expected": true
+  }
+]

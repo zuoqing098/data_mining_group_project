@@ -1,0 +1,22 @@
+{
+  "completed": ["写明本次已经完成且可查看的工作"],
+  "remaining": ["写明仍未通过的验收项；正式submit时此列表必须为空"],
+  "next_commands": ["写明接手后第一条具体操作或运行命令"],
+  "checks": [{"command": "实际执行的检查命令；人工核对注明manual", "exit_code": null, "result": "如实记录结果；未执行时说明未执行"}],
+  "limitations": ["写明已知问题；没有则用空列表"],
+  "upload_review": {
+    "reviewer": "替换为实际成员ID及辅助agent",
+    "base_sha": "替换为本次审核对照的完整SHA",
+    "reviewed_files": [],
+    "coverage": "incomplete",
+    "requirement_mapping": [
+      {"requirement": "逐项写明原始要求及后续更正", "source": "需求来源及具体位置", "deliverable": "对应交付或缺项", "evidence": "实际证据或尚无证据", "status": "not_run"}
+    ],
+    "coverage_gaps": ["模板尚未核对任务要求与交付"],
+    "interpretation_assumptions": [],
+    "acceptance_results": [],
+    "gaps": ["模板尚未填写，不能当作已审核记录"]
+  },
+  "work_completeness": "incomplete",
+  "arrival_notice": "替换为遗漏要求、理解偏差、未完成工作及下一步；接手agent必须先提醒成员"
+}

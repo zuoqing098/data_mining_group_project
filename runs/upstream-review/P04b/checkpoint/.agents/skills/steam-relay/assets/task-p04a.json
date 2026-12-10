@@ -1,0 +1,28 @@
+{
+  "id": "P04a",
+  "title": "确定 RQ1–RQ4 的主分析口径",
+  "deps": [
+    "P03"
+  ],
+  "inputs": {
+    "data_contract": "v1"
+  },
+  "produces": {
+    "research_protocol": "v1"
+  },
+  "estimate_minutes": 60,
+  "scopes": [
+    "docs/RESEARCH_DESIGN.md",
+    "configs/formal-research.json"
+  ],
+  "deliverables": [
+    "定稿 docs/RESEARCH_DESIGN.md 的研究问题、目标总体、推荐指标、主要效应量、区间、组成差异和结论边界。",
+    "在 configs/formal-research.json 固定描述分箱、四象限阈值与并列规则、阈值敏感性、最低覆盖和预定稳健性对照，交给 P06/P07 及后续 P09/P10。",
+    "向 P04b 交接主要研究目标、需比较的时长关联形态和结果解释要求。"
+  ],
+  "acceptance": [
+    "RQ1–RQ4 均对应具体证据。阈值和分组选取有理由，时长使用评价时点，解释不超出可观测推荐关联。",
+    "固定描述与分层分母，写明权重和重复用户及游戏的处理原则，标出受数据限制的分析。",
+    "在查看正式结果前登记主分析与事后探索的边界，保留与预期相反的结果。"
+  ]
+}

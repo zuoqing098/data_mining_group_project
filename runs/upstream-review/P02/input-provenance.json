@@ -1,0 +1,6 @@
+{
+  "file": "0016.parquet",
+  "sha256": "3c9c224c551738b04d46c79393d8442b50c3e5d964fe9a03639eb86d393da80d",
+  "rows": 167371,
+  "csv_note": "101-row prefix exported from actual mirror parquet, NOT independently downloaded Kaggle CSV"
+}

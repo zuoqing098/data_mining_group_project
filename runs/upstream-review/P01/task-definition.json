@@ -1,0 +1,134 @@
+{
+  "acceptance": [
+    "实际文件、来源版本、数据行数和覆盖统计可复查，明确区分源文件扫描范围、预览与导入样本",
+    "明确评价时与累计时长的差异；在 99M 的单位和口径未确认时如实登记，不宣称满足规模要求",
+    "从实际正式文件取得并复核上述证据后方可发布 raw_data；镜像公布值和试采结果只作参考"
+  ],
+  "approval": null,
+  "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 还需取得可核验的正式数据文件及来源版本；试采或预览不能完成本卡。",
+  "checkpoint": "27229c23bf9f1d84b974d82415769984ff911bbc",
+  "code_branch": "work/P01/f5a3c6a12d6342e7",
+  "completion": null,
+  "contributors": [
+    "zheruizhang1018",
+    "kryptomere"
+  ],
+  "deliverables": [
+    "记录正式数据的确切来源、版本、实际压缩与解压字节数、记录数及可复查证据",
+    "核验评价时长、累计时长、推荐标签、时间及 ID 的口径，并报告按游戏、时期和标签的覆盖、缺失与异常",
+    "复核已记录的试采覆盖及历史库连接损失，说明与正式数据的区别及尚未核实的范围"
+  ],
+  "deps": [],
+  "estimate_minutes": 60,
+  "handoff": {
+    "arrival_notice": "请另一位成员对照任务说明和本次交付 SHA 验收。 镜像与 Kaggle CSV 的逐值一致性、上游许可和异常记录成因仍待来源方确认。本次更正的是数据审计表中的游戏平均时长。",
+    "checks": [
+      {
+        "command": "python -m pytest -q",
+        "exit_code": 0,
+        "result": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。"
+      },
+      {
+        "command": "python -m steam_project.audit steam2021（修正前后各全量运行）",
+        "exit_code": 0,
+        "result": "17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。"
+      },
+      {
+        "command": "独立按游戏聚合有效时长并检查 315 个分母与均值",
+        "exit_code": 0,
+        "result": "263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。"
+      }
+    ],
+    "completed": [
+      "P01：按有效评价时长计算各游戏均值"
+    ],
+    "input_versions": {},
+    "limitations": [
+      "镜像与 Kaggle CSV 的逐值一致性、上游许可和异常记录成因仍待来源方确认。本次更正的是数据审计表中的游戏平均时长。"
+    ],
+    "next_commands": [
+      "核对本任务 PR 的准确 SHA；对照任务卡独立验收。"
+    ],
+    "remaining": [],
+    "upload_review": {
+      "acceptance_results": [
+        {
+          "criterion": "实际文件、来源版本、数据行数和覆盖统计可复查，明确区分源文件扫描范围、预览与导入样本",
+          "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+          "status": "passed"
+        },
+        {
+          "criterion": "明确评价时与累计时长的差异；在 99M 的单位和口径未确认时如实登记，不宣称满足规模要求",
+          "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+          "status": "passed"
+        },
+        {
+          "criterion": "从实际正式文件取得并复核上述证据后方可发布 raw_data；镜像公布值和试采结果只作参考",
+          "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+          "status": "passed"
+        }
+      ],
+      "base_sha": "112e598e206673ef9d34f76746ce260b854a5baa",
+      "coverage": "complete",
+      "coverage_gaps": [],
+      "gaps": [],
+      "interpretation_assumptions": [
+        "镜像与 Kaggle CSV 的逐值一致性、上游许可和异常记录成因仍待来源方确认。本次更正的是数据审计表中的游戏平均时长。"
+      ],
+      "requirement_mapping": [
+        {
+          "deliverable": "steam_project/audit.py; tests/test_audit.py; docs/DATA_AUDIT.md; docs/data/steam2021/apps.csv",
+          "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+          "requirement": "记录正式数据的确切来源、版本、实际压缩与解压字节数、记录数及可复查证据",
+          "source": "relay-state/P01",
+          "status": "passed"
+        },
+        {
+          "deliverable": "steam_project/audit.py; tests/test_audit.py; docs/DATA_AUDIT.md; docs/data/steam2021/apps.csv",
+          "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+          "requirement": "核验评价时长、累计时长、推荐标签、时间及 ID 的口径，并报告按游戏、时期和标签的覆盖、缺失与异常",
+          "source": "relay-state/P01",
+          "status": "passed"
+        },
+        {
+          "deliverable": "steam_project/audit.py; tests/test_audit.py; docs/DATA_AUDIT.md; docs/data/steam2021/apps.csv",
+          "evidence": "原检查点通过 48 项，当前主分支通过 49 项；修正后 49 项以及独立缺失时长回归样例通过。 17 个实际分片 SHA-256 均与清单和源站一致。总计 21,747,371 条、315 款游戏，21,721,689 条有效时长。 263 款游戏的均值更正，最大约 1.019 小时。各游戏评论数与推荐数、全局审计及其余汇总表核对一致。",
+          "requirement": "复核已记录的试采覆盖及历史库连接损失，说明与正式数据的区别及尚未核实的范围",
+          "source": "relay-state/P01",
+          "status": "passed"
+        }
+      ],
+      "reviewed_files": [
+        "steam_project/audit.py",
+        "tests/test_audit.py",
+        "docs/DATA_AUDIT.md",
+        "docs/data/steam2021/apps.csv"
+      ],
+      "reviewer": "kryptomere"
+    },
+    "work_completeness": "complete"
+  },
+  "id": "P01",
+  "inputs": {},
+  "lease": null,
+  "produces": {
+    "raw_data": "v1"
+  },
+  "resolution": "PR #1 已合并到 main（7b1e0b6），框架进入 main；正式数据已取得 Steam 2021 parquet 分片并完成校验",
+  "scopes": [
+    "docs/DATA_AUDIT.md",
+    "docs/DATA_CONTRACT.md",
+    "docs/data/",
+    "steam_project/audit.py",
+    "tests/test_audit.py"
+  ],
+  "status": "review",
+  "submission": {
+    "at": "2026-12-09T06:45:08+00:00",
+    "branch": "work/P01/f5a3c6a12d6342e7",
+    "by": "kryptomere",
+    "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/4",
+    "sha": "27229c23bf9f1d84b974d82415769984ff911bbc"
+  },
+  "title": "核验正式 Steam 数据来源、规模、评价时点与覆盖"
+}

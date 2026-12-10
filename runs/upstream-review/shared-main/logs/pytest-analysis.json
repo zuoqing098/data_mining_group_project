@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_analysis.py",
+    "--basetemp",
+    "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\shared-main\\pytest-tmp"
+  ],
+  "cwd": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\shared-main\\checkpoint",
+  "exit_code": 0,
+  "seconds": 3.2612426999839954,
+  "log": "C:\\Users\\QC\\Desktop\\2026五\\数据挖掘\\steam project\\data_mining_group_project\\runs\\upstream-review\\shared-main\\logs\\pytest-analysis.log",
+  "stdout_tail": "................                                                         [100%]\n16 passed in 2.14s\n",
+  "stderr_tail": ""
+}

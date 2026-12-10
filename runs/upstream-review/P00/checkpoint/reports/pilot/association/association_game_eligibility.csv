@@ -1,0 +1,9 @@
+game_id,n_reviews,n_recommended,n_not_recommended,eligible_for_glm
+105600,300,285,15,True
+1086940,300,291,9,True
+1245620,300,285,15,True
+413150,300,292,8,True
+570,300,217,83,True
+620,300,296,4,False
+646570,300,290,10,True
+730,300,219,81,True
