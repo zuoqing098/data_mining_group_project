@@ -11,6 +11,7 @@ Steam 玩家参与度与口碑评价的关系研究。以 Steam 公开评论的�
 **还没做**：P08b2 随机森林对照、RQ4 的 6 项稳健性对照、报告章节、PPT 的姓名与分工。
 
 **下一步**：见 [HANDOFF.md](HANDOFF.md) 第 1 节（谁做到哪一步）、第 3 节（下一位的接手顺序）、第 7 节（如何补 relay 登记）。任务状态以 HANDOFF 与 git log 为准；relay-state 里 P00/P01/P02 停在 review，P03 之后尚未登记。
+
 ## 研究入口
 
 - [课程要求与验收](docs/course/REQUIREMENTS.md)以 `final.pdf` 为唯一来源，覆盖规模、模型评估、展示、报告和成员分工。
