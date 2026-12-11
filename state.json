@@ -236,6 +236,13 @@
       "member": "zheruizhang1018",
       "operation": "begin-review",
       "task": "P00"
+    },
+    {
+      "at": "2026-12-11T09:30:18+00:00",
+      "id": "ab857cd1c2474b5fb84ab43433c2f774",
+      "member": "zheruizhang1018",
+      "operation": "approve",
+      "task": "P00"
     }
   ],
   "format": 1,
@@ -246,7 +253,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 34,
+  "revision": 35,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -257,7 +264,44 @@
         "展示与最终报告均逐条覆盖内容清单并注明真实成员实际分工；动态接力不等于省略最终贡献说明",
         "课程明确要求、小组自行决定和未说明事项分别记录；内部日期不冒充课程规定，未有研究结果不填造统计或模型表现"
       ],
-      "approval": null,
+      "approval": {
+        "at": "2026-12-11T09:30:18+00:00",
+        "by": "zheruizhang1018",
+        "evidence": {
+          "acceptance": "1) 45% = 展示 10% + 报告 35%，日期 2026-12-15 与暂定 2027-01-09，7–8 分钟展示 + 3–4 分钟问答，均与原文一致；2) 交付内容十条（标题摘要、背景意义、问题描述、数据集介绍、预处理与探索、建模原理实施评估对比可解释性、结论不足改进、实践价值展望、成员分工）逐条覆盖；3) 99M 原文未定义单位，文档保留歧义并同时登记字节数与行数，未擅自换算；4) 展示与报告双份映射与“注明各成员分工”要求对应；5) 教师要求、小组决定、原文未说明三类分开记录，未把内部节点写成课程规定。",
+          "checks": [
+            {
+              "command": "shasum -a 256 final.pdf",
+              "exit_code": 0,
+              "result": "04af8eea1a0f4325b785f7c3d73f299b8f5c060887a4b74bc0171d4935c95af0，字节数 57,038，与文档“同伴复核依据”一致"
+            },
+            {
+              "command": "python3 + pypdf 提取 final.pdf 两页正文后逐条对照",
+              "exit_code": 0,
+              "result": "评分权重、日期、时长、99M、十条内容、分工要求、第 2 页天池与 Kaggle 均与文档一致"
+            },
+            {
+              "command": "核对文档引用的数据证据 docs/data/steam2021/files.csv 与 reports/formal/data/flow.csv",
+              "exit_code": 0,
+              "result": "4,578,317,191 字节、21,747,371 行、315 游戏、清洗后 21,586,790 行与分析记录一致"
+            },
+            {
+              "command": "python3 .agents/skills/steam-relay/scripts/relay.py status --task P00",
+              "exit_code": 0,
+              "result": "review，PR #6，checkpoint 665155b"
+            }
+          ],
+          "limitations": [
+            "99M 的单位与压缩口径仍未由课程方说明，文档只并列事实，未宣称达标",
+            "Kaggle ZIP 的 3,193,406,910 字节为文档此前的记录，本次复核未重新下载该归档",
+            "展示与报告的实际内容尚未产出，本轮只核对“要求被正确记录”"
+          ],
+          "summary": "对照老师原件 final.pdf（57,038 字节，SHA-256 04af8eea…）逐页核对 docs/course/REQUIREMENTS.md 的重写稿：第 1 页评分、日期、交付内容清单与分工要求，第 2 页数据渠道推荐，逐条与原文比对。",
+          "target_sha": "665155bbe04924996f6e4c7d7681cc640cedf868"
+        },
+        "inputs": {},
+        "sha": "665155bbe04924996f6e4c7d7681cc640cedf868"
+      },
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 开工前确认领取者可以查阅 final.pdf。",
       "checkpoint": "665155bbe04924996f6e4c7d7681cc640cedf868",
       "code_branch": "work/P00/fd136bfb0bac41f1",
@@ -385,11 +429,7 @@
       },
       "id": "P00",
       "inputs": {},
-      "lease": {
-        "claimed_at": "2026-12-11T09:26:20+00:00",
-        "member": "zheruizhang1018",
-        "token": "56a73c114f654b04b3a1983f7fdbe2a5"
-      },
+      "lease": null,
       "produces": {
         "course_requirements": "v1"
       },
@@ -397,7 +437,7 @@
       "scopes": [
         "docs/course/"
       ],
-      "status": "reviewing",
+      "status": "review",
       "submission": {
         "at": "2026-12-09T06:49:22+00:00",
         "branch": "work/P00/fd136bfb0bac41f1",
