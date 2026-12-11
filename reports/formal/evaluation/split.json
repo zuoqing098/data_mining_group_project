@@ -1,0 +1,47 @@
+{
+  "seed": 20261202,
+  "unit": "user_id",
+  "rule": "GroupShuffleSplit(test_size=0.2, seed) then 0.25 of the remainder -> 60/20/20",
+  "input_rows": 4315814,
+  "partitions": {
+    "train": {
+      "rows": 2590060,
+      "users": 2145172,
+      "games": 315,
+      "recommended": 2263728,
+      "not_recommended": 326332
+    },
+    "validation": {
+      "rows": 863264,
+      "users": 715058,
+      "games": 315,
+      "recommended": 754379,
+      "not_recommended": 108885
+    },
+    "test": {
+      "rows": 862490,
+      "users": 715058,
+      "games": 315,
+      "recommended": 753941,
+      "not_recommended": 108549
+    }
+  },
+  "fingerprints": {
+    "train": "54ce77f0acb3fdec726c321dc8da7dc2c7d2452f9d12fbcf632e81a1927014a1",
+    "validation": "9c274799338bbd26081a5ef4666835546624ac2a88d2db822c6d5d728347e373",
+    "test": "dc10d7153f8417e73a7003833ca5914e7c79628bd9a9e3b1cc00918e7ef6e8f1"
+  },
+  "reviewer_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "no_reviewer_leak": true,
+  "fingerprint": "434f9dfd66816a9aebc5241641857389",
+  "rows_by_partition": {
+    "train": 2590060,
+    "validation": 863264,
+    "test": 862490
+  },
+  "reproduce": "python -m steam_project.formal_evaluation --input <curated parquet> --out reports/formal/evaluation"
+}
