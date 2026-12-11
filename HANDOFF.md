@@ -13,7 +13,8 @@
 | P05 正式分析表 | 已完成，未走 relay | steam_project/formal_import.py；tests/test_formal_import.py；reports/formal/data/ | 21,747,371 → 21,586,790 行，流转闭合；约 3 分钟、峰值 4.3 GB | d62b661 |
 | P06 描述性结果 | 已完成，未走 relay | reports/formal/descriptive/（含 3 张图） | 分箱推荐率 + Wilson；评论加权与游戏等权并列 | d62b661 |
 | P07 四象限 | 已完成，未走 relay | reports/formal/quadrants/ | 10h 主阈值 + 2/5/20/50 与游戏内分位敏感性 | d62b661 |
-| P08a/b1 建模与基线 | 部分完成 | reports/formal/evaluation/ | 留出评论者 60/20/20；4 个模型对比（log loss/AUC/AP/Brier） | 4bbdedb |
+| P08a 划分与评分入口 | 已完成（2026-12-11 补齐） | steam_project/formal_evaluation.py；tests/test_formal_evaluation.py；reports/formal/evaluation/split.json | 60/20/20，test 862,490，reviewer 重叠 0，指纹 434f9dfd… | c36d903 |
+| P08b1 建模与基线 | 部分完成 | reports/formal/evaluation/ | 4 个模型对比（log loss/AUC/AP/Brier） | 4bbdedb |
 | P14a 展示初稿 | 草稿完成 | reports/presentation/steam-playtime-deck.pptx（12 页，带讲稿备注） | 三张源图在 reports/formal/descriptive/figures/ | b4d4de3 |
 
 ## 2. 关键结果（可直接用于报告与答辩）
@@ -41,7 +42,7 @@
 ## 5. 未完成与未验证（如实列出）
 
 - RQ4 的 6 项稳健性对照一项都没跑（去极值、剔除 2020、仅英语、仅 Steam 购买、仅未编辑、累计时长替代）。
-- 只有逻辑回归类模型，没有随机森林等“课程方法”对照。
+- 只有逻辑回归类模型，没有随机森林等“课程方法”对照（P08b2 待做，做法见 docs/HANDOFF-P08-RELAY.md 第 4 节）。
 - 关联模型（样条 + 游戏固定效应）未在本机运行：设计矩阵在 2,000 万行上过重，尚未改为分组二项 GLM。
 - PPT 的成员分工是占位；报告尚未开始。
 - 原始数据只在本机（data/raw/steam2021，4.58 GB，不入库），其他成员需自行下载；步骤写在 README。
@@ -115,4 +116,3 @@ python .agents/skills/steam-relay/scripts/relay.py status --task T01
 P00 完成后（需要能查阅 final.pdf 的成员），P03 才可 claim；P03→P04a→P05 需依次完成，P06/P07 才能接。在此之前，P03–P07 的交付以 git log 与本文件为准。
 
 ---
-
