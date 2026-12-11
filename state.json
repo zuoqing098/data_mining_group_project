@@ -229,6 +229,13 @@
       "member": "kryptomere",
       "operation": "submit",
       "task": "P00"
+    },
+    {
+      "at": "2026-12-11T09:26:20+00:00",
+      "id": "6aa11491415d4621ae1727cc06e20814",
+      "member": "zheruizhang1018",
+      "operation": "begin-review",
+      "task": "P00"
     }
   ],
   "format": 1,
@@ -239,7 +246,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 33,
+  "revision": 34,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -378,7 +385,11 @@
       },
       "id": "P00",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "claimed_at": "2026-12-11T09:26:20+00:00",
+        "member": "zheruizhang1018",
+        "token": "56a73c114f654b04b3a1983f7fdbe2a5"
+      },
       "produces": {
         "course_requirements": "v1"
       },
@@ -386,7 +397,7 @@
       "scopes": [
         "docs/course/"
       ],
-      "status": "review",
+      "status": "reviewing",
       "submission": {
         "at": "2026-12-09T06:49:22+00:00",
         "branch": "work/P00/fd136bfb0bac41f1",
