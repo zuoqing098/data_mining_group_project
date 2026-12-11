@@ -6,7 +6,7 @@
 
 - 代码和结果都已经在 main：数据审计、契约、分析表、描述与四象限、逻辑回归基线、答辩 PPT。
 - 还差：P08b2 随机森林、RQ4 稳健性、报告。
-- relay 登记落后：只有 P00/P01/P02 进过流程（都在 review），P03 之后没登记。
+- relay 登记落后：P00 已于 2026-12-11 完成并发布 course_requirements v1；P01/P02 仍在 review；P03 之后没登记。
 - P08a 的“划分与评分入口”已经在 2026-12-11 补齐，见第 3 节。
 
 ## 1. 先修凭据（必须人工在终端做一次，agent 不能替）
@@ -30,28 +30,18 @@
 
 看到删除成功即可。之后 agent 里的 push 就能正常工作了。
 
-## 2. 补登记（P00 / P01 / P02）
+## 2. 补登记（只需 P01 / P02）
 
-顺序很重要：先 P00，再 P01、P02。**approve 的人不能是提交者**，所以：
+**approve 的人不能是提交者**，所以：
 
 | 任务 | 提交者 | 谁能审 |
 |---|---|---|
-| P00 | kryptomere | 你、zuoqing098、qianchen060816-crypto |
 | P01 | zheruizhang1018 | 你、kryptomere、qianchen060816-crypto |
 | P02 | zheruizhang1018 | 同上 |
 
-### 2.1 P00（先合并 PR #6）
+### 2.1 P00 已完成，不用再做
 
-    1. 打开 https://github.com/zuoqing098/data_mining_group_project/pull/6
-    2. 点 Merge pull request -> Confirm merge（普通 merge，不要 squash）
-    3. 回终端：
-
-        git pull --ff-only
-        python3 .agents/skills/steam-relay/scripts/relay.py begin-review P00 --member <你的ID>
-        # 写 .git/review-P00.json，target_sha 填 665155bbe04924996f6e4c7d7681cc640cedf868
-        python3 .agents/skills/steam-relay/scripts/relay.py approve P00 --member <你的ID> --token <上一步返回的token> --evidence .git/review-P00.json
-        # 写 .git/postmerge-P00.json，target_sha 填 git rev-parse origin/main
-        python3 .agents/skills/steam-relay/scripts/relay.py complete P00 --member <你的ID> --evidence .git/postmerge-P00.json
+2026-12-11 已由 zheruizhang1018 对照 final.pdf（57,038 字节，SHA-256 04af8eea…）审查通过，PR #6 以普通 merge 进入 main（a62f1e5），任务已 complete，发布 course_requirements v1。
 
 ### 2.2 P01 与 P02（代码早已合并，只需审 + 登记）
 
