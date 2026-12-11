@@ -243,6 +243,13 @@
       "member": "zheruizhang1018",
       "operation": "approve",
       "task": "P00"
+    },
+    {
+      "at": "2026-12-11T09:30:40+00:00",
+      "id": "13afc045a7c343ae9c5b4685d2c10824",
+      "member": "zheruizhang1018",
+      "operation": "complete",
+      "task": "P00"
     }
   ],
   "format": 1,
@@ -253,7 +260,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 35,
+  "revision": 36,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -305,7 +312,36 @@
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 开工前确认领取者可以查阅 final.pdf。",
       "checkpoint": "665155bbe04924996f6e4c7d7681cc640cedf868",
       "code_branch": "work/P00/fd136bfb0bac41f1",
-      "completion": null,
+      "completion": {
+        "at": "2026-12-11T09:30:40+00:00",
+        "by": "zheruizhang1018",
+        "evidence": {
+          "acceptance": "合并后检查通过：检查点已进入远端 main；合并后的课程要求文档与审查时一致；仓库 52 项测试通过。",
+          "checks": [
+            {
+              "command": "git merge-base --is-ancestor 665155b origin/main",
+              "exit_code": 0,
+              "result": "返回 0，检查点已进入 main"
+            },
+            {
+              "command": "git diff --stat 665155b a62f1e5 -- docs/course/REQUIREMENTS.md",
+              "exit_code": 0,
+              "result": "无差异，合并未改动受审内容"
+            },
+            {
+              "command": "python3 -m pytest -q",
+              "exit_code": 0,
+              "result": "52 passed"
+            }
+          ],
+          "limitations": [
+            "99M 的单位与口径仍需课程方确认，本次完成登记不改变该未决事项"
+          ],
+          "summary": "合并后复核 P00：PR #6 以普通 merge 进入 main（a62f1e5），受审检查点 665155b 是 main 的祖先，main 上的 docs/course/REQUIREMENTS.md 与受审版本无差异。",
+          "target_sha": "a62f1e50ddd45745dee201b440bad5a0109dfc95"
+        },
+        "main_sha": "a62f1e50ddd45745dee201b440bad5a0109dfc95"
+      },
       "contributors": [
         "kryptomere"
       ],
@@ -437,7 +473,7 @@
       "scopes": [
         "docs/course/"
       ],
-      "status": "review",
+      "status": "done",
       "submission": {
         "at": "2026-12-09T06:49:22+00:00",
         "branch": "work/P00/fd136bfb0bac41f1",
@@ -1101,5 +1137,7 @@
       "title": "比较模型并形成可复核的解释证据"
     }
   },
-  "versions": {}
+  "versions": {
+    "course_requirements": "v1"
+  }
 }
