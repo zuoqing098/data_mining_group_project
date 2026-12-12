@@ -278,6 +278,13 @@
       "member": "qianchen060816-crypto",
       "operation": "begin-review",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-12T08:49:09+00:00",
+      "id": "f6916e6f85ca4eb1a7fbf1090bbe465c",
+      "member": "qianchen060816-crypto",
+      "operation": "approve",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -288,7 +295,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 40,
+  "revision": 41,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -714,7 +721,49 @@
         "记录 Python 与依赖版本、路径及实际运行结果",
         "区分仿真测试和真实数据验证"
       ],
-      "approval": null,
+      "approval": {
+        "at": "2026-12-12T08:49:09+00:00",
+        "by": "qianchen060816-crypto",
+        "evidence": {
+          "acceptance": "PASS：原始 P02 要求均有实际证据。项目测试49项通过，真实 Parquet 分片读取成功，CSV 前缀读取入口成功，依赖检查通过；合成测试与真实数据验证已明确区分。未将完整17分片复跑或完整源文件扫描误报为本任务必需交付。",
+          "checks": [
+            {
+              "command": "pytest -q -p no:cacheprovider --basetemp runs/upstream-review/P02/pytest-tmp",
+              "exit_code": 0,
+              "result": "49 passed in 5.22s。"
+            },
+            {
+              "command": "python -m steam_project.audit steam2021 --input runs/upstream-review/P02/raw --out runs/upstream-review/P02/actual-output",
+              "exit_code": 0,
+              "result": "真实 Parquet 分片读取成功：167371 行、17 个应用、推荐率 0.8987996725836614。"
+            },
+            {
+              "command": "python -m steam_project.import_2021 --input runs/upstream-review/P02/actual-prefix.csv --out runs/upstream-review/P02/csv-output --max-source-rows 100",
+              "exit_code": 0,
+              "result": "实际 CSV 前缀读取成功：扫描100行并输出100行；明确不是完整 Kaggle CSV 验证。"
+            },
+            {
+              "command": "python -m pip check",
+              "exit_code": 0,
+              "result": "No broken requirements found."
+            },
+            {
+              "command": "python -m pip list --format=json",
+              "exit_code": 0,
+              "result": "运行环境及依赖版本已记录于既有 environment.log。"
+            }
+          ],
+          "limitations": [
+            "真实数据核验使用已有实际分片而非完整源文件；这符合 P02 最小读取入口范围。",
+            "CSV 检查是本地转换前缀，不宣称完成独立 Kaggle 原始 CSV 全量验证。",
+            "合并后检查尚未进行；需在 approve 后普通合并 PR #5，再生成 postmerge 证据并 complete。"
+          ],
+          "summary": "独立核对 P02 提交及既有复现材料，范围限于最小环境、读取入口、真实数据小段读取和测试。",
+          "target_sha": "c77690c1414b9492cf151ae01942f3da6e25af19"
+        },
+        "inputs": {},
+        "sha": "c77690c1414b9492cf151ae01942f3da6e25af19"
+      },
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。",
       "checkpoint": "c77690c1414b9492cf151ae01942f3da6e25af19",
       "code_branch": "work/P02/4468d00a20a944a7",
@@ -806,11 +855,7 @@
       },
       "id": "P02",
       "inputs": {},
-      "lease": {
-        "claimed_at": "2026-12-12T08:45:43+00:00",
-        "member": "qianchen060816-crypto",
-        "token": "4075a0cc3e0546bc87a66cf7ac4782b4"
-      },
+      "lease": null,
       "produces": {
         "environment": "v1"
       },
@@ -820,7 +865,7 @@
         "README.md",
         "requirements.txt"
       ],
-      "status": "reviewing",
+      "status": "review",
       "submission": {
         "at": "2026-12-09T06:47:27+00:00",
         "branch": "work/P02/4468d00a20a944a7",
