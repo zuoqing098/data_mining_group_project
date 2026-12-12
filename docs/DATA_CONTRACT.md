@@ -7,7 +7,7 @@
 | Valve `IUserReviewsService/GetAppReviews/v1/` | 已跑通的独立试采和来源对照。使用 `author.playtime_at_review` 与 `voted_up` | `configs/pilot.json` 固定试采参数。`steam_project.fetch` 保存响应、请求单元和时间戳。正式研究另建配置，保留试采版本。 [接口文档](https://partner.steamgames.com/doc/webapi/IUserReviewsService?l=english) |
 | UCSD v1 评论与用户游戏 | 历史敏感性对照。按同一 `user_id × item_id` 连接后得到累计游玩时长 | 下载 `australian_user_reviews.json.gz` 和 `australian_users_items.json.gz`。审计同时读取 `bundle_data.json.gz` 和 v2 `steam_games.json.gz` 作来源盘点。 [UCSD 下载页](https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data) |
 | UCSD v2 评论 | 评估字段和备选可行性。当前抽查无法确认推荐标签及 `hours` 的时点 | `steam_reviews.json.gz` 可用 HTTP Range 取得压缩前缀用于模式审计。完整压缩包约 1.3 GB。 [UCSD 下载页](https://cseweb.ucsd.edu/~jmcauley/datasets.html#steam_data) |
-| Steam Reviews Dataset 2021 | 正式主库优先候选。具备评价时长、累计时长、推荐、创建及更新时间 | `steam_reviews.csv`，Kaggle v1 公布解压 CSV 为 8,171,787,229 字节，镜像压缩包为 3,193,406,910 字节，镜像统计 21,747,371 行。字段已用预览核验，整库尚未下载、逐行核验或建模。 [Kaggle 原源](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) · [镜像规模](https://datasets-server.huggingface.co/size?dataset=GianLucaSpagnolo%2FSteam_Reviews_Dataset_2021) |
+| Steam Reviews Dataset 2021 | 正式数据源。具备评价时长、累计时长、推荐、创建及更新时间 | 已核验镜像的 17 个 Parquet 分片，共 21,747,371 行。Kaggle v1 下载包为 3,193,406,910 字节，包内目录标注 CSV 解压后为 8,171,787,229 字节。两种来源的文件规模分开记录。[Kaggle 原源](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) · [镜像规模](https://datasets-server.huggingface.co/size?dataset=GianLucaSpagnolo%2FSteam_Reviews_Dataset_2021) |
 
 共享仓库公开。只上传代码、配置、审计统计、说明和经过复核的聚合结果。原始评论、用户标识、用户级分析表和真实文本编码留在本机或小组明确约定的数据位置。第三方平台注明的许可、数据本身的使用条件及课程提交要求需要在重新发布之前各自核对。
 
@@ -15,7 +15,7 @@
 
 正式候选 CSV 用 `steam_project.import_2021` 流式审计及导入。源表的 `app_id`、`author.steamid`、`review_id`、`recommended`、`author.playtime_at_review` 直接映射到下表字段。`import_manifest.json` 记录实际字节、扫描行数与筛选规则，`import_coverage.json` 记录游戏覆盖及排除。输出上限只约束本地分析样本，来源统计按实际扫描范围呈现。按源文件先后达到上限的组需检查选择偏差，正式采样规则单独登记。 [运行方法](../README.md#正式数据导入)
 
-## 分析表
+## 试采与历史数据的通用字段
 
 一行对应一个可区分的评论者和游戏。在本仓库的采集范围内，同一条评价可由 Valve `recommendationid` 跨分页识别。游戏 ID 和用户 ID 均以字符串保存，避免长整数被表格软件转换为浮点数。删除完全重复的观察。发现同一评论 ID 的时长、标签、创建时间等实质字段冲突，或同一用户游戏对有多个无法可靠区分的评论，排除该组并记录计数。不同来源的行分开存储、分开运行。
 
@@ -44,7 +44,7 @@
 | 项目 | v1 取值 |
 |---|---|
 | 数据 | Steam Reviews Dataset 2021（Kaggle `najzeko`），Hugging Face 镜像的 17 个 parquet 分片 |
-| 分片字节 | 4,578,317,191；原始 zip 7,771,724,101 |
+| 输入规模 | 实际分析的 17 个分片共 4,578,317,191 字节。配置中 `original_zip_bytes` 的 7,771,724,101 字节来自镜像接口的 ZIP 元数据，详见 [P01 核验](DATA_AUDIT.md) |
 | 行数 | 21,747,371 |
 | 逐文件指纹 | `docs/data/steam2021/files.csv`（每片 SHA-256） |
 
@@ -54,7 +54,7 @@
 
 | 标准字段 | 源字段 | 规则 |
 |---|---|---|
-| `game_id` | `app_id` | 转字符串，不参与分组划分 |
+| `game_id` | `app_id` | 转字符串，用于游戏内比较。模型划分按评论者隔离 |
 | `user_id` | `author.steamid` | 仅本地保存，用于按评论者隔离划分与聚类 |
 | `review_id` | `review_id` | 去重键 |
 | `recommended` | `recommended` | 布尔，原样转 0/1 |
@@ -73,14 +73,12 @@
 
 1. 标签存在：`recommended` 非空（预计排除 0 行）。
 2. 时长有效：`author.playtime_at_review` 有限且 ≥ 0（预计排除 25,682 行）。
-3. 时间可解析且落在 2010-11-19 至 2021-01-23（预计排除 0 行）。
-4. 去重：完全相同的行合并为一条；同一 `review_id` 的实质字段（标签、时长、创建时间）互相冲突时，**整组排除**并计数。审计中的 134,927 条重复行是这一步排除量的上界。
+3. 创建时间落在 2010-11-19 20:17:16 至 2021-01-23 18:24:47 之间（UTC，含两端）。更新时间不参与筛选。
+4. 在通过前三步的记录中，按 `review_id` 去重。同一编号的标签、评价时长和创建时间一致时，按分片文件名升序、片内原顺序保留第一条。三项中任一项冲突时，**整组排除**并计数。P01 的 134,927 是筛选前的重复副本数。若有冲突组，排除量还须计入组内首条。
 
-不因异常值删除，而是打标记留作稳健性检查：`snapshot_before_review`（累计时长小于评价时长，6,188 行）与 `updated_after_window`（更新时间晚于 2021-01-31，含 2042 年异常值）。
+保留两种异常记录并打标记，供稳健性检查使用。`snapshot_before_review` 表示累计时长小于评价时长（原始审计中有 6,188 行）。`updated_after_window` 表示更新时间晚于 2021-01-31 00:00:00 UTC，含 2042 年异常值。
 
-### 目标总体与权重
-
-以下为 12 月 9 日对已提交规则的复验。原始设计保存在提交 `3660e91`；以下计数由实际输入重建，供 P05 交接。P01 的数据审计已经包含描述性统计，项目没有证据可证明所有正式数据结果都在契约定稿后才被查看。
+### 处理示例与实测流转
 
 | 无个人标识的输入例子 | v1 处理 |
 |---|---|
@@ -89,11 +87,19 @@
 | 同一评论编号有两条有效记录，推荐选择互相矛盾 | 整组排除，计入冲突行数。 |
 | 更新时间晚于 2021 年 1 月 31 日，创建时间仍在窗口内 | 保留并设置更新时间异常标记。主分析取发表评价时的时长。 |
 
-17 个已核验分片共有 21,747,371 行。时长筛选排除 25,682 行，再去掉 134,899 个重复副本，冲突组排除 0 行。正式总体为 21,586,790 条，模 5 等于 0 的建模子集为 4,315,814 条。配置中的 `expected_rows` 为设计时估计；实际交接值见[样本流转](../reports/formal/data/flow.csv)。课程的“99M”仍待授课方解释，参考[课程原文核对](course/REQUIREMENTS.md)。
+17 个分片共有 21,747,371 行。时长筛选排除 25,682 行，再去掉 134,899 个重复副本。标签缺失、创建时间越界、冲突组各排除 0 行。正式总体为 21,586,790 条，建模子集为 4,315,814 条。配置中的 `expected_rows` 与 `expected_drop` 保留设计时估计，P05 复建以[实测流转](../reports/formal/data/flow.csv)逐步核对。课程的“99M”单位仍待授课方解释，见[课程原文核对](course/REQUIREMENTS.md)。
+
+### 目标总体与权重
 
 主分析的目标总体是**本次快照与纳入规则下可观测的有效评论**，不是全部 Steam 玩家。主估计按评论加权；游戏等权作为第二种总体单独报告，两者不合并成同一个效应。
 
-抽样：描述性分析使用全部纳入行；建模使用 `review_id` 的确定性哈希（模 5 取 0），预计约 434 万行，规则与 `steam_project/import_2021.py` 相同，可复算。
+纳入[审计清单](data/steam2021/apps.csv)中的全部 315 个游戏。描述性分析保留所有合格评论。建模时，将固定前缀 `steam2021-review-v1:` 与十进制评论编号拼接，按 UTF-8 编码，计算 SHA-256，将前 8 字节按大端序转成无符号整数，保留模 5 余 0 的记录。无随机种子、单游戏截断或全局行数上限。`coverage` 中的门槛用于检查游戏覆盖，导入时不据此删行。见[正式导入入口](../steam_project/formal_import.py)。
+
+### 契约与分析的时间顺序
+
+P01 在 `32d18b3` 已展示原始评论的粗分箱推荐率，属于探索性描述。12 月 9 日北京时间 10:10:53，`3660e91` 提交正式总体与抽样配置。[导入记录](../reports/formal/data/import_manifest.json)中的配置摘要与该提交一致，分析表于 10:18:14 生成，[正式描述分析](../reports/formal/descriptive/analysis_manifest.json)于 10:20 启动。两项记录均随 `d62b661` 入库。
+
+这次复核沿用原有样本定义。上述时间能核实已登记的正式分析顺序，无法证明此前无人看过任何关联。P04a、P04b 应区分已有探索和预先约定，明确标注查看结果后新增的判断。
 
 ### 不能回答的问题
 
