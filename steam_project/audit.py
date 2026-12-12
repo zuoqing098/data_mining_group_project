@@ -370,12 +370,14 @@ def steam2021(directory, output):
         user_chunks.append(frame['author.steamid'].to_numpy())
         playtime_chunks.append(at_review.to_numpy())
         rec_chunks.append(frame['recommended'].fillna(False).to_numpy().astype(bool))
+        frame['valid_minutes'] = at_review.where(np.isfinite(at_review) & (at_review >= 0))
         app_frames.append(frame.groupby('app_id').agg(
             app_name=('app_name', 'first'),
             reviews=('review_id', 'size'),
             recommended=('recommended', 'sum'),
             zero_playtime=('author.playtime_at_review', lambda s: int((s.fillna(-1) == 0).sum())),
-            playtime_sum=('author.playtime_at_review', 'sum'),
+            playtime_sum=('valid_minutes', 'sum'),
+            valid_playtime_reviews=('valid_minutes', 'count'),
         ).reset_index())
 
     apps = pd.concat(app_frames).groupby('app_id').agg(
@@ -384,11 +386,13 @@ def steam2021(directory, output):
         recommended=('recommended', 'sum'),
         zero_playtime=('zero_playtime', 'sum'),
         playtime_sum=('playtime_sum', 'sum'),
+        valid_playtime_reviews=('valid_playtime_reviews', 'sum'),
     ).reset_index()
     apps['nonrecommended'] = apps['reviews'] - apps['recommended']
     apps['recommend_rate'] = apps['recommended'] / apps['reviews']
     apps['review_share'] = apps['reviews'] / apps['reviews'].sum()
-    apps['mean_playtime_hours'] = apps['playtime_sum'] / apps['reviews'] / 60.0
+    denominator = apps['valid_playtime_reviews']
+    apps['mean_playtime_hours'] = apps['playtime_sum'] / denominator.where(denominator > 0) / 60.0
     apps = apps.sort_values('reviews', ascending=False)
 
     review_ids = np.concatenate(id_chunks)
