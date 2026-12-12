@@ -285,6 +285,13 @@
       "member": "qianchen060816-crypto",
       "operation": "approve",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-12T08:52:45+00:00",
+      "id": "b171299f40154b1fb84e0fffcda290bc",
+      "member": "qianchen060816-crypto",
+      "operation": "complete",
+      "task": "P02"
     }
   ],
   "format": 1,
@@ -295,7 +302,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 41,
+  "revision": 42,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -767,7 +774,32 @@
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。",
       "checkpoint": "c77690c1414b9492cf151ae01942f3da6e25af19",
       "code_branch": "work/P02/4468d00a20a944a7",
-      "completion": null,
+      "completion": {
+        "at": "2026-12-12T08:52:45+00:00",
+        "by": "qianchen060816-crypto",
+        "evidence": {
+          "acceptance": "远端 refs/heads/main 当前指向 8e7da7ea9da16fb5b645d562d503c011a001fda0，即 PR #5 的 merge_commit_sha；该合并提交包含获批 checkpoint c77690c1414b9492cf151ae01942f3da6e25af19。",
+          "checks": [
+            {
+              "command": "GitHub API GET /repos/zuoqing098/data_mining_group_project/git/ref/heads/main",
+              "exit_code": 0,
+              "result": "refs/heads/main -> 8e7da7ea9da16fb5b645d562d503c011a001fda0。"
+            },
+            {
+              "command": "GitHub PR #5 merge verification",
+              "exit_code": 0,
+              "result": "PR #5 merged=true，merge_commit_sha=8e7da7ea9da16fb5b645d562d503c011a001fda0；获批 checkpoint c77690c1414b9492cf151ae01942f3da6e25af19 已进入该合并提交。"
+            }
+          ],
+          "limitations": [
+            "本机 git fetch 仍受 .git/FETCH_HEAD 权限限制；远端 main SHA 由 GitHub API 直接核实。",
+            "本证据仅记录合并后检查，不重复 P02 内容审查。"
+          ],
+          "summary": "P02 PR #5 已由 GitHub 网页以普通 merge 合并；核对远端 main ref 与合并提交，并确认获批 checkpoint 已进入 main。",
+          "target_sha": "8e7da7ea9da16fb5b645d562d503c011a001fda0"
+        },
+        "main_sha": "8e7da7ea9da16fb5b645d562d503c011a001fda0"
+      },
       "contributors": [
         "zheruizhang1018",
         "kryptomere"
@@ -865,7 +897,7 @@
         "README.md",
         "requirements.txt"
       ],
-      "status": "review",
+      "status": "done",
       "submission": {
         "at": "2026-12-09T06:47:27+00:00",
         "branch": "work/P02/4468d00a20a944a7",
@@ -1279,6 +1311,7 @@
   },
   "versions": {
     "course_requirements": "v1",
+    "environment": "v1",
     "raw_data": "v1"
   }
 }
