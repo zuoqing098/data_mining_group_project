@@ -306,6 +306,13 @@
       "member": "kryptomere",
       "operation": "submit",
       "task": "P03"
+    },
+    {
+      "at": "2026-12-12T10:44:58+00:00",
+      "id": "dcb8a383e7fc4c9380ade720b0602309",
+      "member": "qianchen060816-crypto",
+      "operation": "begin-review",
+      "task": "P03"
     }
   ],
   "format": 1,
@@ -316,7 +323,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 44,
+  "revision": 45,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -1056,7 +1063,11 @@
         "course_requirements": "v1",
         "raw_data": "v1"
       },
-      "lease": null,
+      "lease": {
+        "claimed_at": "2026-12-12T10:44:58+00:00",
+        "member": "qianchen060816-crypto",
+        "token": "9468a2a05ba64a27b097df5414f9fb62"
+      },
       "produces": {
         "data_contract": "v1"
       },
@@ -1064,7 +1075,7 @@
         "docs/DATA_CONTRACT.md",
         "configs/formal-sample.json"
       ],
-      "status": "review",
+      "status": "reviewing",
       "submission": {
         "at": "2026-12-12T09:31:22+00:00",
         "branch": "work/P03/21bd37c7312e4c5c",
