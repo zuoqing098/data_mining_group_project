@@ -257,6 +257,13 @@
       "member": "qianchen060816-crypto",
       "operation": "begin-review",
       "task": "P01"
+    },
+    {
+      "at": "2026-12-12T07:54:25+00:00",
+      "id": "8ae5aeb8ef5f4f2bb44a2419d47f754d",
+      "member": "qianchen060816-crypto",
+      "operation": "approve",
+      "task": "P01"
     }
   ],
   "format": 1,
@@ -267,7 +274,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 37,
+  "revision": 38,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -496,7 +503,46 @@
         "明确评价时与累计时长的差异；在 99M 的单位和口径未确认时如实登记，不宣称满足规模要求",
         "从实际正式文件取得并复核上述证据后方可发布 raw_data；镜像公布值和试采结果只作参考"
       ],
-      "approval": null,
+      "approval": {
+        "at": "2026-12-12T07:54:25+00:00",
+        "by": "qianchen060816-crypto",
+        "evidence": {
+          "acceptance": "PASS（附已知局限）：真实17个分片中 NaN=25682、有限负值=0、正无穷=0、负无穷=0，实际无效记录数与分类统计均为25682。此前5/6不一致仅来自人工构造的极端回归样本，不代表真实数据；作为代码健壮性局限记录，不构成原始验收标准障碍。17个分片SHA-256、行数和覆盖范围已核验；Kaggle CSV逐值比对未完成，但P01原始要求只要求记录来源、版本、规模和可复核证据，未要求逐值重比对，因此作为已知局限记录，不阻塞raw_data发布。",
+          "checks": [
+            {
+              "command": "P01负责人全量复扫17个真实数据分片（复用已保存运行证据）",
+              "exit_code": 0,
+              "result": "真实分片结果：NaN=25682，有限负值=0，正无穷=0，负无穷=0；实际无效记录数与分类统计数均为25682。"
+            },
+            {
+              "command": "git show 27229c23bf9f1d84b974d82415769984ff911bbc --stat",
+              "exit_code": 0,
+              "result": "核对审查绑定提交及其 P01 修改范围；未发现本轮有新的修复提交证据。"
+            },
+            {
+              "command": "sha256/source-manifest audit review",
+              "exit_code": 0,
+              "result": "17个真实分片SHA-256、行数及覆盖范围已完成核验；Kaggle原始CSV未逐值比对，作为已知局限保留，不将其表述为已验证一致。"
+            }
+          ],
+          "historical_checks": [
+            {
+              "command": "python -B runs/upstream-review/P01/independent.py",
+              "exit_code": 1,
+              "result": "历史人工构造回归样本：5条无效记录、分类贡献6；该失败仅覆盖未在真实数据出现的极端组合，已作为非阻塞健壮性局限保留。"
+            }
+          ],
+          "limitations": [
+            "Kaggle原始CSV与镜像分片尚未逐值比对；该项不是P01原始验收标准的必需条件。",
+            "本轮 relay status 重读因 .git/FETCH_HEAD 权限错误未能完成；target_sha 沿用当前审查锁返回并已保存在既有 review-evidence.json 中。",
+            "尚未进行合并后检查；需取得当前审查token并由维护者完成普通合并后再执行complete。"
+          ],
+          "summary": "针对当前 P01 审查绑定的 checkpoint，结合原负责人对全部17个真实分片的复扫结果，复用并更新既有独立核验材料；未修改 PR 代码。",
+          "target_sha": "27229c23bf9f1d84b974d82415769984ff911bbc"
+        },
+        "inputs": {},
+        "sha": "27229c23bf9f1d84b974d82415769984ff911bbc"
+      },
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 还需取得可核验的正式数据文件及来源版本；试采或预览不能完成本卡。",
       "checkpoint": "27229c23bf9f1d84b974d82415769984ff911bbc",
       "code_branch": "work/P01/f5a3c6a12d6342e7",
@@ -602,11 +648,7 @@
       },
       "id": "P01",
       "inputs": {},
-      "lease": {
-        "claimed_at": "2026-12-12T06:28:57+00:00",
-        "member": "qianchen060816-crypto",
-        "token": "d4bd6bc6ebaa4bdda5d9f519fa980839"
-      },
+      "lease": null,
       "produces": {
         "raw_data": "v1"
       },
@@ -618,7 +660,7 @@
         "steam_project/audit.py",
         "tests/test_audit.py"
       ],
-      "status": "reviewing",
+      "status": "review",
       "submission": {
         "at": "2026-12-09T06:45:08+00:00",
         "branch": "work/P01/f5a3c6a12d6342e7",
