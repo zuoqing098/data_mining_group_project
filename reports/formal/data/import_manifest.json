@@ -1,9 +1,10 @@
 {
   "status": "completed",
-  "built_at_utc": "2026-12-09T02:18:14+00:00",
+  "built_at_utc": "2026-12-09T07:01:59+00:00",
   "command": "python -m steam_project.formal_import",
   "config": "configs/formal-sample.json",
-  "config_sha256": "5a12457d37f8af3e68921b7fa77326ed71575c993a0c6c1f08998d1308e59711",
+  "config_sha256": "e6307920932863678a0826a810e3839adad10c4ecc5158cab79843c890d2ef2a",
+  "config_semantic_sha256": "2f377bb960859f2e810a41bc41ea97be14c346e70b873a36bf08371aff19e13e",
   "input_glob": "data/raw/steam2021/*.parquet",
   "source_shards": 17,
   "flow": {
@@ -32,7 +33,9 @@
     "game_title",
     "snapshot_minutes",
     "received_for_free",
-    "written_during_early_access"
+    "written_during_early_access",
+    "snapshot_before_review",
+    "updated_after_window"
   ],
   "missing_columns": {
     "refunded": "the 2021 source has no refund field"
@@ -41,7 +44,8 @@
     "curated_parquet": "data/processed/steam2021-curated/reviews.parquet",
     "curated_rows": 21586790,
     "model_parquet": "data/processed/steam2021-curated-model/reviews.parquet",
-    "model_rows": 4315814
+    "model_rows": 4315814,
+    "curated_csv": "data/processed/steam2021-curated/reviews.csv"
   },
   "private_warning": "curated parquet holds local user ids; it stays out of the repository"
 }
