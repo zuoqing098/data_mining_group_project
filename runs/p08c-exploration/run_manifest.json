@@ -1,0 +1,24 @@
+{
+  "status": "exploratory_complete",
+  "formal": false,
+  "purpose": "Compare already-produced logistic baselines with the already-produced P08b2 random-forest run without retraining.",
+  "split_fingerprint": "434f9dfd66816a9aebc5241641857389",
+  "n_test": 862490,
+  "inputs": {
+    "baseline_metrics": "reports/formal/evaluation/prediction_metrics.csv",
+    "random_forest_manifest": "runs/p08b2/experimental-rf-20261212/run_manifest.json"
+  },
+  "checks": {
+    "same_test_rows": true,
+    "same_split_fingerprint": true,
+    "same_metrics": ["log_loss", "brier_score", "roc_auc", "average_precision", "average_precision_nonrecommended"],
+    "rf_parameter_protocol_match": false,
+    "rf_parameter_difference": "exploratory run used n_estimators=100 and min_samples_leaf=100; formal protocol requires 300 and 200"
+  },
+  "outputs": ["comparison_summary.csv", "interpretation.md"],
+  "limitations": [
+    "No row-level predictions are available for either model in this directory.",
+    "Calibration curves, per-game errors, feature importance, and paired uncertainty cannot be computed from aggregate metrics alone.",
+    "The random-forest comparison is exploratory until rerun with formal parameters after P08a publication."
+  ]
+}

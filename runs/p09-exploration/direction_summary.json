@@ -1,0 +1,13 @@
+{
+  "source": "reports\\formal\\descriptive\\fixed_bins_per_game.csv",
+  "low_bin": "[1,5)",
+  "high_bin": "[50,100)",
+  "minimum_reviews_per_bin": 20,
+  "n_games_in_source": 315,
+  "n_estimable": 277,
+  "n_not_estimable": 38,
+  "n_positive_high_minus_low": 271,
+  "n_negative_high_minus_low": 6,
+  "n_equal": 0,
+  "interpretation": "descriptive bin contrast; not a game-specific logistic slope or causal effect"
+}
