@@ -299,6 +299,13 @@
       "member": "kryptomere",
       "operation": "claim",
       "task": "P03"
+    },
+    {
+      "at": "2026-12-12T09:31:22+00:00",
+      "id": "b7bbbc1129904d6eb004a6f3768b3d01",
+      "member": "kryptomere",
+      "operation": "submit",
+      "task": "P03"
     }
   ],
   "format": 1,
@@ -309,7 +316,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 43,
+  "revision": 44,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -921,8 +928,8 @@
         "区分正式来源、Valve 试采和 UCSD 快照。合同确定前未读取或比较正式关系结果。"
       ],
       "approval": null,
-      "checkpoint": null,
-      "code_branch": null,
+      "checkpoint": "7142bdf9defe9b73a8a7d7e301fae1f1d93a624a",
+      "code_branch": "work/P03/21bd37c7312e4c5c",
       "completion": null,
       "contributors": [
         "kryptomere"
@@ -937,19 +944,119 @@
         "P01"
       ],
       "estimate_minutes": 75,
-      "handoff": null,
+      "handoff": {
+        "arrival_notice": "P03 待独立同伴验收。请检查正式 PR #11（#7 仅留作提案记录）的 7142bdf9defe9b73a8a7d7e301fae1f1d93a624a，特别留意 P01 先前探索与正式 v1 分析的时间界限。批准、普通合并、合并后验证和 complete 后才发布 data_contract v1，随后核对 P04a、P05。",
+        "checks": [
+          {
+            "command": "manual 核对 P00、P01、P03 原卡、docs/course/REQUIREMENTS.md、docs/DATA_AUDIT.md、docs/DATA_CONTRACT.md、configs/formal-sample.json、steam_project/formal_import.py",
+            "exit_code": 0,
+            "result": "核对字段、来源、样本、UTC 边界、权重、异常处理、覆盖和保密范围。镜像 ZIP、Kaggle ZIP 和实际分片分列。"
+          },
+          {
+            "command": "git log --reverse main -- reports/formal 及 git show 3660e91:configs/formal-sample.json，核对 d62b661 的导入与分析清单",
+            "exit_code": 0,
+            "result": "12 月 9 日北京时间 10:10:53 先提交契约，10:18:14 生成分析表，10:20 开始登记的正式描述分析。配置 Git 原始字节的 SHA-256 与入表清单一致。原始探索在 32d18b3 已存在。"
+          },
+          {
+            "command": "python -B ../verify_contract.py <本地17片目录>（本次本地独立核验，未入库）",
+            "exit_code": 0,
+            "result": "逐片比对 docs/data/steam2021/files.csv 的 SHA-256、字节、行数，核对主键和标签非空、字段与 315 个游戏。运行 formal_import.scan_filters、dedup_mask、model_flags，核对冲突样例、唯一性、flow.csv、导入清单。正式表 21,586,790 条、建模表 4,315,814 条，逐条编号与本机两份已生成表的顺序均一致。"
+          },
+          {
+            "command": "python -B -m pytest -q -p no:cacheprovider --basetemp=../pytest-p03-final",
+            "exit_code": 0,
+            "result": "52 passed。包括正式导入、重复样例和评分入口。"
+          },
+          {
+            "command": "git diff --check 8e7da7e...7142bdf && git diff --stat 8e7da7e...7142bdf；人工检查每项改动与提交祖先",
+            "exit_code": 0,
+            "result": "保留 8a3d0fb 和领取起点。相对 main 仅 docs/DATA_CONTRACT.md 有改动，新增 26 行、删除 9 行。无程序、样本配置、个人数据或无关文件。"
+          },
+          {
+            "command": "GitHub API 核对 PR #11 及 /files，核对工作分支和提交",
+            "exit_code": 0,
+            "result": "PR #11 与本次任务分支均指向 7142bdf。基准 8e7da7e，只有 docs/DATA_CONTRACT.md，文件对象 aacc757a578e9c19a593ab8c1d964a76226d0919。旧提案 #7 沿用更早的比较起点。"
+          }
+        ],
+        "completed": [
+          "在已完成 P00、P01、P02 的 main 上保留 #7 原提交并补充 v1 契约证据。",
+          "核对 17 个分片，重算正式总体和建模子集，配置与样本规则未改。"
+        ],
+        "input_versions": {
+          "course_requirements": "v1",
+          "raw_data": "v1"
+        },
+        "limitations": [
+          "P01 已公开原始数据粗分箱。正式结果的时间顺序以 v1 总体的导入与分析清单为依据，无法证明无人事先查看过其他统计。",
+          "课程 99M 的单位未说明。未对 Kaggle CSV 与镜像逐值比较。未重新训练模型或生成下游图表。"
+        ],
+        "next_commands": [
+          "python .agents/skills/steam-relay/scripts/relay.py status --task P03",
+          "python .agents/skills/steam-relay/scripts/relay.py begin-review P03 --member <另一位成员的ID>",
+          "核对正式 PR #11 与 work/P03/21bd37c7312e4c5c 的提交均为 7142bdf9defe9b73a8a7d7e301fae1f1d93a624a。请独立复核契约时间顺序、配置摘要、流转和测试，按实测证据验收。"
+        ],
+        "remaining": [],
+        "upload_review": {
+          "acceptance_results": [
+            {
+              "criterion": "字段追溯、课程规模约束",
+              "evidence": "17 片、4,578,317,191 字节、21,747,371 行。files.csv、audit.json 和各分片字段均已核对。 99M 单列。",
+              "status": "passed"
+            },
+            {
+              "criterion": "匿名示例、相同输入下的分析总体",
+              "evidence": "核对 315 款游戏，排除时长无效 25,682 条、重复副本 134,899 条，冲突排除 0 条。复算两份样本并逐条对照编号。",
+              "status": "passed"
+            },
+            {
+              "criterion": "三种来源区分，核验契约与正式关系结果先后",
+              "evidence": "32d18b3 为原始数据粗分箱。3660e91 早于 d62b661 的正式样本导入与分析时间，配置摘要未变。交接时不主张全程盲态。 配置与正式入表清单的 SHA-256 均为 5a12457d37f8af3e68921b7fa77326ed71575c993a0c6c1f08998d1308e59711。",
+              "status": "passed"
+            }
+          ],
+          "base_sha": "8e7da7ea9da16fb5b645d562d503c011a001fda0",
+          "coverage": "complete",
+          "coverage_gaps": [],
+          "gaps": [],
+          "interpretation_assumptions": [
+            "正式关系结果指在 P03 固定的 v1 分析总体上生成的结果。P01 原始数据粗分箱属在先探索，已显式披露。判断仅覆盖可复核的运行记录。"
+          ],
+          "requirement_mapping": [
+            {
+              "deliverable": "正式数据 v1 表列出来源、单位与映射，分开记录两份 ZIP 和实测分片。99M 未擅自换算。",
+              "evidence": "17 片、4,578,317,191 字节、21,747,371 行。files.csv、audit.json 和各分片字段均已核对。",
+              "requirement": "明确正式输入、字段、时点、ID 与规模口径",
+              "source": "P00 课程核对和 P01 正式审计，P03 交付项 1",
+              "status": "passed"
+            },
+            {
+              "deliverable": "沿用 formal-sample.json，补明零时长、去重、冲突、时间窗、确定性哈希、无截断及配置估计与实测的区别。",
+              "evidence": "核对 315 款游戏，排除时长无效 25,682 条、重复副本 134,899 条，冲突排除 0 条。复算两份样本并逐条对照编号。",
+              "requirement": "用可复现规则定义总体、筛选、权重、抽样和流转",
+              "source": "P03 交付项 1、2，原配置 3660e91",
+              "status": "passed"
+            },
+            {
+              "deliverable": "区分 Valve 试采、UCSD 快照、2021 正式分析。说明可观测总体、外推限制和 P01 已有探索，保留 v1 样本定义。",
+              "evidence": "32d18b3 为原始数据粗分箱。3660e91 早于 d62b661 的正式样本导入与分析时间，配置摘要未变。交接时不主张全程盲态。",
+              "requirement": "向 P04a、P04b、P05 交代字段限制、来源差异及正式样本确定顺序",
+              "source": "P03 交付项 3、验收项 3，docs/RESEARCH_DESIGN.md",
+              "status": "passed"
+            }
+          ],
+          "reviewed_files": [
+            "docs/DATA_CONTRACT.md"
+          ],
+          "reviewer": "kryptomere（Codex 辅助自查，待独立同伴验收）"
+        },
+        "work_completeness": "complete"
+      },
       "id": "P03",
       "inputs": {
         "course_requirements": "v1",
         "raw_data": "v1"
       },
-      "lease": {
-        "branch": "work/P03/21bd37c7312e4c5c",
-        "claimed_at": "2026-12-12T09:24:04+00:00",
-        "member": "kryptomere",
-        "start_sha": "8e7da7ea9da16fb5b645d562d503c011a001fda0",
-        "token": "21bd37c7312e4c5c888bfc6fe5185f06"
-      },
+      "lease": null,
       "produces": {
         "data_contract": "v1"
       },
@@ -957,8 +1064,14 @@
         "docs/DATA_CONTRACT.md",
         "configs/formal-sample.json"
       ],
-      "status": "active",
-      "submission": null,
+      "status": "review",
+      "submission": {
+        "at": "2026-12-12T09:31:22+00:00",
+        "branch": "work/P03/21bd37c7312e4c5c",
+        "by": "kryptomere",
+        "pr": "https://github.com/zuoqing098/data_mining_group_project/pull/11",
+        "sha": "7142bdf9defe9b73a8a7d7e301fae1f1d93a624a"
+      },
       "title": "定稿字段契约和正式样本方案"
     },
     "P04a": {
