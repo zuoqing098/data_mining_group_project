@@ -9,15 +9,11 @@
   "bins_hours": [
     0,
     1,
-    2,
     5,
     10,
     20,
     50,
     100,
-    500,
-    1000,
-    5000,
     null
   ],
   "quadrants": {
@@ -31,54 +27,99 @@
     ],
     "renamed_from": "no psychological labels; the quadrant names only describe observed playtime and vote"
   },
-  "threshold_sensitivity": [
-    2,
-    5,
-    20,
-    50,
-    "sample_median"
-  ],
-  "metrics": {
-    "rate": "recommendation_rate",
-    "interval": "wilson_95",
-    "effect": "risk_difference_percentage_points",
-    "effect_points": [
+  "threshold_sensitivity": {
+    "fixed_hours": [
       2,
       5,
       20,
       50
     ],
-    "uncertainty": "game-cluster and user-cluster bootstrap, 500 resamples, when feasible"
+    "within_game_quantiles": [
+      0.5,
+      0.75
+    ],
+    "min_reviews_per_game_for_quantiles": 20,
+    "quantile_interpolation": "linear"
+  },
+  "metrics": {
+    "rate": "recommendation_rate",
+    "interval": "wilson_95",
+    "effect": "risk_difference_percentage_points",
+    "effect_points": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      100.0
+    ],
+    "uncertainty": {
+      "review_rate": "Wilson 95%, row-level approximation",
+      "equal_game_rate": "percentile interval, 500 game bootstrap draws, seed 20261202; omit below two games",
+      "adjusted_contrasts": "reviewer-cluster sandwich covariance and 95% delta-method interval"
+    }
   },
   "weights": {
     "primary": "review",
     "secondary": "game_equal"
   },
   "coverage": {
-    "min_reviews_per_game_descriptive": 100,
-    "min_reviews_per_game_curve": 1000,
-    "min_reviews_per_game_model": 500
+    "descriptive": "all observed games with valid reviews; each bin includes games observed in it",
+    "quadrant_fixed": "all valid reviews",
+    "model_min_total_reviews": 500,
+    "model_min_total_reviewers": 50
   },
   "association": {
-    "model": "natural cubic spline on log1p(hours), 4 df, with game fixed effects and review year control",
-    "comparison_points_hours": [
-      2,
-      5,
-      10,
-      20,
-      50
+    "model": "logistic GLM, cubic B-spline (df=4) on log1p(hours), game fixed effects; year control for 2 to 20 year levels",
+    "fallback_order": [
+      "quadratic_log1p",
+      "linear_log1p",
+      "not_estimable"
     ],
-    "stop_rule": "no cross-game comparison in ranges without shared support (at least 5 observations in each class per game)"
+    "comparison_points_hours": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      100.0
+    ],
+    "paired_hours_high_low": [
+      [
+        10.0,
+        2.0
+      ],
+      [
+        20.0,
+        10.0
+      ],
+      [
+        50.0,
+        10.0
+      ]
+    ],
+    "min_game_reviews": 30,
+    "min_game_reviews_per_class": 5,
+    "min_stratum_reviews": 20,
+    "within_stratum_quantiles": [
+      0.05,
+      0.95
+    ],
+    "min_neighbor_reviews": 5,
+    "neighborhood_factor": 1.5,
+    "min_games_with_support_at_both_points": 2
   },
   "modeling": {
     "target": "recommended",
     "sample": "deterministic review_id hash, modulus 5 residue 0",
     "split": "reviewer-disjoint 60/20/20 (GroupShuffleSplit, seed 20261202), as implemented in steam_project.analysis.reviewer_split",
     "baselines": [
-      "intercept",
+      "train_prevalence",
       "game_only",
-      "playtime_spline_only",
-      "game_plus_playtime_spline"
+      "playtime_spline",
+      "playtime_spline_game_controls"
     ],
     "course_method": "random forest on the same split and budget",
     "metrics": [
@@ -126,5 +167,11 @@
     "the recommend vote is a proxy, not a satisfaction measure",
     "coverage stops at 2021-01 and 315 apps",
     "report contrary and non-monotone results without selecting favourable thresholds"
-  ]
+  ],
+  "revision": "v1.1 proposed",
+  "provenance": {
+    "formal_descriptive_results": "d62b661",
+    "documented_v1": "4bbdedb",
+    "revision_basis": "post-result reconciliation against published tables and code"
+  }
 }
