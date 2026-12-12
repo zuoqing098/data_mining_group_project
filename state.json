@@ -292,6 +292,13 @@
       "member": "qianchen060816-crypto",
       "operation": "complete",
       "task": "P02"
+    },
+    {
+      "at": "2026-12-12T09:24:04+00:00",
+      "id": "41ffd9b035d140ae96c38db27c27c794",
+      "member": "kryptomere",
+      "operation": "claim",
+      "task": "P03"
     }
   ],
   "format": 1,
@@ -302,7 +309,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 42,
+  "revision": 43,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -917,7 +924,9 @@
       "checkpoint": null,
       "code_branch": null,
       "completion": null,
-      "contributors": [],
+      "contributors": [
+        "kryptomere"
+      ],
       "deliverables": [
         "用 docs/DATA_CONTRACT.md 固定观测单位、来源版本、推荐值、评价时长和累计时长、ID、时间、去重冲突、缺失和异常处理。",
         "用 configs/formal-sample.json 固定游戏与时间窗、筛选顺序、抽样键与种子、上限、总体、权重及需要记录的流转计数，给 P05 作为输入。",
@@ -934,7 +943,13 @@
         "course_requirements": "v1",
         "raw_data": "v1"
       },
-      "lease": null,
+      "lease": {
+        "branch": "work/P03/21bd37c7312e4c5c",
+        "claimed_at": "2026-12-12T09:24:04+00:00",
+        "member": "kryptomere",
+        "start_sha": "8e7da7ea9da16fb5b645d562d503c011a001fda0",
+        "token": "21bd37c7312e4c5c888bfc6fe5185f06"
+      },
       "produces": {
         "data_contract": "v1"
       },
@@ -942,7 +957,7 @@
         "docs/DATA_CONTRACT.md",
         "configs/formal-sample.json"
       ],
-      "status": "ready",
+      "status": "active",
       "submission": null,
       "title": "定稿字段契约和正式样本方案"
     },
