@@ -320,6 +320,13 @@
       "member": "qianchen060816-crypto",
       "operation": "approve",
       "task": "P03"
+    },
+    {
+      "at": "2026-12-12T10:53:18+00:00",
+      "id": "ba6dac5f56b34451973b239756ec4afe",
+      "member": "qianchen060816-crypto",
+      "operation": "complete",
+      "task": "P03"
     }
   ],
   "format": 1,
@@ -330,7 +337,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 46,
+  "revision": 47,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -984,7 +991,32 @@
       },
       "checkpoint": "7142bdf9defe9b73a8a7d7e301fae1f1d93a624a",
       "code_branch": "work/P03/21bd37c7312e4c5c",
-      "completion": null,
+      "completion": {
+        "at": "2026-12-12T10:53:18+00:00",
+        "by": "qianchen060816-crypto",
+        "evidence": {
+          "acceptance": "远端 refs/heads/main 指向 PR #11 的 merge commit，获批 checkpoint 已进入 main。",
+          "checks": [
+            {
+              "command": "GitHub API GET /repos/zuoqing098/data_mining_group_project/git/ref/heads/main",
+              "exit_code": 0,
+              "result": "refs/heads/main -> 6195389c65354ec804b0547a41b1f7c0505a1b86"
+            },
+            {
+              "command": "GitHub PR #11 merge verification",
+              "exit_code": 0,
+              "result": "PR #11 merged=true; merge_commit_sha=6195389c65354ec804b0547a41b1f7c0505a1b86; approved checkpoint 7142bdf9defe9b73a8a7d7e301fae1f1d93a624a 已包含于该合并提交。"
+            }
+          ],
+          "limitations": [
+            "本机 git fetch 仍受 .git/FETCH_HEAD 权限限制；远端 main SHA 通过 GitHub API 核实。",
+            "本证据仅记录合并后检查，不重复 P03 内容审核与 approve。"
+          ],
+          "summary": "P03 PR #11 已在 GitHub 以普通 merge 合并；远端 main 已更新并包含获批 checkpoint。",
+          "target_sha": "6195389c65354ec804b0547a41b1f7c0505a1b86"
+        },
+        "main_sha": "6195389c65354ec804b0547a41b1f7c0505a1b86"
+      },
       "contributors": [
         "kryptomere"
       ],
@@ -1118,7 +1150,7 @@
         "docs/DATA_CONTRACT.md",
         "configs/formal-sample.json"
       ],
-      "status": "review",
+      "status": "done",
       "submission": {
         "at": "2026-12-12T09:31:22+00:00",
         "branch": "work/P03/21bd37c7312e4c5c",
@@ -1493,6 +1525,7 @@
   },
   "versions": {
     "course_requirements": "v1",
+    "data_contract": "v1",
     "environment": "v1",
     "raw_data": "v1"
   }
