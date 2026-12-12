@@ -313,6 +313,13 @@
       "member": "qianchen060816-crypto",
       "operation": "begin-review",
       "task": "P03"
+    },
+    {
+      "at": "2026-12-12T10:46:55+00:00",
+      "id": "bb552c15e275480584dd12eecf2f957c",
+      "member": "qianchen060816-crypto",
+      "operation": "approve",
+      "task": "P03"
     }
   ],
   "format": 1,
@@ -323,7 +330,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 45,
+  "revision": 46,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -934,7 +941,47 @@
         "用无个人标识的例子说明纳入、排除、去重和时间口径，配置可决定相同输入下的同一分析总体。",
         "区分正式来源、Valve 试采和 UCSD 快照。合同确定前未读取或比较正式关系结果。"
       ],
-      "approval": null,
+      "approval": {
+        "at": "2026-12-12T10:46:55+00:00",
+        "by": "qianchen060816-crypto",
+        "evidence": {
+          "acceptance": "PASS（保留已知局限）：P03 的字段映射、观测单位、评价时点、纳入顺序、去重冲突、样本流转、来源区分和下游交接均与 P00/P01 已发布约束一致。17个分片的实际规模、有效记录和建模子集有可复核证据；99M单位及Kaggle逐值比对继续作为局限记录，未被擅自解释或扩大为本任务硬性要求。",
+          "checks": [
+            {
+              "command": "GitHub API fetch PR #11 and changed files",
+              "exit_code": 0,
+              "result": "PR #11 作者为 kryptomere，状态 open，head 与 relay checkpoint 均为 7142bdf9defe9b73a8a7d7e301fae1f1d93a624a；仅修改 docs/DATA_CONTRACT.md，分支为 work/P03/21bd37c7312e4c5c。"
+            },
+            {
+              "command": "manual review of docs/DATA_CONTRACT.md at checkpoint",
+              "exit_code": 0,
+              "result": "核对正式 Steam 2021 来源、字段映射、at_review 时长、推荐标签、UTC时间窗、无个人标识示例、缺失/异常规则、Valve/UCSD/正式源区分及分析总体边界。"
+            },
+            {
+              "command": "manual review of configs/formal-sample.json at checkpoint",
+              "exit_code": 0,
+              "result": "核对 v1 配置的筛选顺序、去重冲突规则、确定性抽样键与模5规则、权重、覆盖和流转计数；实际行数作为复建结果记录，不把 expected_rows 估计值当成实际值。"
+            },
+            {
+              "command": "review of submitted 17-shard verification and pytest evidence",
+              "exit_code": 0,
+              "result": "交接证据记录17个分片 SHA/字节/行数核验、有效正式总体 21,586,790 行、建模子集 4,315,814 行及 52 passed；这些证据与 P01/P02 已发布输入和 P03 交付范围一致。"
+            }
+          ],
+          "limitations": [
+            "课程要求中的 99M 单位仍未由课程方明确；P03 仅如实保留歧义。",
+            "Kaggle 原始 CSV 与镜像 Parquet 尚未逐值比对；P03 未将其宣称为已完成。",
+            "本证据不替代合并后检查；需普通合并 PR #11 后生成 postmerge-P03.json。"
+          ],
+          "summary": "独立核对 P03 正式提交、PR #11、数据契约和正式样本配置；未修改提交内容。",
+          "target_sha": "7142bdf9defe9b73a8a7d7e301fae1f1d93a624a"
+        },
+        "inputs": {
+          "course_requirements": "v1",
+          "raw_data": "v1"
+        },
+        "sha": "7142bdf9defe9b73a8a7d7e301fae1f1d93a624a"
+      },
       "checkpoint": "7142bdf9defe9b73a8a7d7e301fae1f1d93a624a",
       "code_branch": "work/P03/21bd37c7312e4c5c",
       "completion": null,
@@ -1063,11 +1110,7 @@
         "course_requirements": "v1",
         "raw_data": "v1"
       },
-      "lease": {
-        "claimed_at": "2026-12-12T10:44:58+00:00",
-        "member": "qianchen060816-crypto",
-        "token": "9468a2a05ba64a27b097df5414f9fb62"
-      },
+      "lease": null,
       "produces": {
         "data_contract": "v1"
       },
@@ -1075,7 +1118,7 @@
         "docs/DATA_CONTRACT.md",
         "configs/formal-sample.json"
       ],
-      "status": "reviewing",
+      "status": "review",
       "submission": {
         "at": "2026-12-12T09:31:22+00:00",
         "branch": "work/P03/21bd37c7312e4c5c",
