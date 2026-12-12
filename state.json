@@ -250,6 +250,13 @@
       "member": "zheruizhang1018",
       "operation": "complete",
       "task": "P00"
+    },
+    {
+      "at": "2026-12-12T06:28:57+00:00",
+      "id": "e0e114edaffb4947829f77d81f10767f",
+      "member": "qianchen060816-crypto",
+      "operation": "begin-review",
+      "task": "P01"
     }
   ],
   "format": 1,
@@ -260,7 +267,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 36,
+  "revision": 37,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -595,7 +602,11 @@
       },
       "id": "P01",
       "inputs": {},
-      "lease": null,
+      "lease": {
+        "claimed_at": "2026-12-12T06:28:57+00:00",
+        "member": "qianchen060816-crypto",
+        "token": "d4bd6bc6ebaa4bdda5d9f519fa980839"
+      },
       "produces": {
         "raw_data": "v1"
       },
@@ -607,7 +618,7 @@
         "steam_project/audit.py",
         "tests/test_audit.py"
       ],
-      "status": "review",
+      "status": "reviewing",
       "submission": {
         "at": "2026-12-09T06:45:08+00:00",
         "branch": "work/P01/f5a3c6a12d6342e7",
