@@ -264,6 +264,13 @@
       "member": "qianchen060816-crypto",
       "operation": "approve",
       "task": "P01"
+    },
+    {
+      "at": "2026-12-12T08:12:56+00:00",
+      "id": "4eb5ca1448104d588fc9e4329b661370",
+      "member": "qianchen060816-crypto",
+      "operation": "complete",
+      "task": "P01"
     }
   ],
   "format": 1,
@@ -274,7 +281,7 @@
     "kryptomere",
     "qianchen060816-crypto"
   ],
-  "revision": 38,
+  "revision": 39,
   "tasks": {
     "P00": {
       "acceptance": [
@@ -546,7 +553,31 @@
       "blocked_reason": "评审并合并 PR #1 后，从包含项目框架的远端 main 领取。 还需取得可核验的正式数据文件及来源版本；试采或预览不能完成本卡。",
       "checkpoint": "27229c23bf9f1d84b974d82415769984ff911bbc",
       "code_branch": "work/P01/f5a3c6a12d6342e7",
-      "completion": null,
+      "completion": {
+        "at": "2026-12-12T08:12:56+00:00",
+        "by": "qianchen060816-crypto",
+        "evidence": {
+          "acceptance": "合并后 origin/main 为 70b76b0bee26d7973c2bb603066c728f1ec12edd，已确认 P01 获批提交 27229c23bf9f1d84b974d82415769984ff911bbc 是其祖先；未重复审查或修改 PR 内容。",
+          "checks": [
+            {
+              "command": "git rev-parse origin/main",
+              "exit_code": 0,
+              "result": "70b76b0bee26d7973c2bb603066c728f1ec12edd"
+            },
+            {
+              "command": "git merge-base --is-ancestor 27229c23bf9f1d84b974d82415769984ff911bbc origin/main",
+              "exit_code": 0,
+              "result": "获批 checkpoint 已包含在合并后的 origin/main 中。"
+            }
+          ],
+          "limitations": [
+            "本证据仅记录合并后祖先关系；不重复 P01 内容审查。"
+          ],
+          "summary": "P01 PR #4 已由 GitHub 网页以普通 merge 合并；本证据核对合并后的 origin/main 是否包含已批准 checkpoint。",
+          "target_sha": "70b76b0bee26d7973c2bb603066c728f1ec12edd"
+        },
+        "main_sha": "70b76b0bee26d7973c2bb603066c728f1ec12edd"
+      },
       "contributors": [
         "zheruizhang1018",
         "kryptomere"
@@ -660,7 +691,7 @@
         "steam_project/audit.py",
         "tests/test_audit.py"
       ],
-      "status": "review",
+      "status": "done",
       "submission": {
         "at": "2026-12-09T06:45:08+00:00",
         "branch": "work/P01/f5a3c6a12d6342e7",
@@ -1191,6 +1222,7 @@
     }
   },
   "versions": {
-    "course_requirements": "v1"
+    "course_requirements": "v1",
+    "raw_data": "v1"
   }
 }
