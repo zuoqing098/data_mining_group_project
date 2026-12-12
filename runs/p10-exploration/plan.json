@@ -1,0 +1,16 @@
+{
+  "status": "framework_ready_experiments_blocked",
+  "subtasks": {
+    "P10a": ["R1", "R3", "R4", "missing_value_and_dedup_checks", "extreme_value_checks"],
+    "P10b": ["comment_weight_vs_equal_game", "one_review_per_user", "user/game clustering uncertainty"],
+    "P10c": ["R2", "time_alignment", "R5", "R6"]
+  },
+  "baseline": {
+    "descriptive_manifest": "reports/formal/descriptive/analysis_manifest.json",
+    "descriptive_summary": "reports/formal/descriptive/summary.json",
+    "fixed_bins": "reports/formal/descriptive/fixed_bins.csv",
+    "quadrant_sensitivity": "reports/formal/quadrants/quadrant_sensitivity.csv"
+  },
+  "required_fields": ["review_id", "user_id", "game_id", "recommended", "playtime_minutes", "playtime_basis", "created_at", "updated_at", "language", "steam_purchase", "snapshot_minutes"],
+  "rule": "Freeze filters before reading effect direction; retain unsupported checks and affected rows."
+}

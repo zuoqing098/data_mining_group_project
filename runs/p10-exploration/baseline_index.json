@@ -1,0 +1,12 @@
+{
+  "source": "existing formal outputs; no recomputation",
+  "descriptive": {
+    "fixed_bins": "reports/formal/descriptive/fixed_bins.csv",
+    "fixed_bins_per_game": "reports/formal/descriptive/fixed_bins_per_game.csv",
+    "quantile_sensitivity": "reports/formal/descriptive/quantile_bins_sensitivity.csv",
+    "manifest": "reports/formal/descriptive/analysis_manifest.json"
+  },
+  "quadrants": "reports/formal/quadrants/quadrant_sensitivity.csv",
+  "models": "reports/formal/evaluation/prediction_metrics.csv",
+  "reuse_rule": "These are baselines only; each R1-R6 run must report the same estimand and denominator."
+}

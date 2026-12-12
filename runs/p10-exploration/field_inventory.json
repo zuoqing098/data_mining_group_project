@@ -1,0 +1,6 @@
+{
+  "known_curated_contract_fields": ["review_id", "game_id", "user_id", "recommended", "playtime_minutes", "playtime_basis", "created_at", "updated_at", "language", "steam_purchase", "snapshot_minutes"],
+  "local_model_parquet_fields_verified_in_prior_P08b2_run": ["review_id", "game_id", "user_id", "recommended", "playtime_minutes", "playtime_basis"],
+  "model_parquet_missing_for_robustness": ["created_at", "updated_at", "language", "steam_purchase", "snapshot_minutes", "edited_history"],
+  "implication": "The local model parquet supports only playtime-based checks after dependency restoration; R2-R6 and edit-history checks require the complete curated analysis table or source shards."
+}
